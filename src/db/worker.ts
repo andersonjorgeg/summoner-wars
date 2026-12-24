@@ -1,5 +1,6 @@
 import sqlite3InitModule from '@sqlite.org/sqlite-wasm'
 import metasJson from '../metas.json'
+import regrasJson from '../regras.json'
 import * as repo from './repo'
 
 const ARQUIVO = '/sw-runas.db'
@@ -14,7 +15,8 @@ function abrir() {
 
 function preparar() {
   repo.criarEsquema(db)
-  repo.semear(db, metasJson)
+  repo.semear(db, metasJson, regrasJson)
+  repo.nomearCopias(db)
 }
 
 async function iniciar() {
@@ -57,7 +59,10 @@ const metodos: Record<string, (arg: any) => unknown> = {
   carregar: () => repo.carregar(db),
   salvarMonstro: (m) => repo.salvarMonstro(db, m),
   excluirMonstro: (id) => repo.excluirMonstro(db, id),
-  substituirMonstros: (lista) => repo.substituirMonstros(db, lista),
+  substituirMonstros: (lista) => {
+    repo.substituirMonstros(db, lista)
+    repo.nomearCopias(db)
+  },
   salvarPapel: ({ chave, papel }) => repo.salvarPapel(db, chave, papel),
   exportar: () => pool.exportFile(ARQUIVO),
   importar: importarBanco,

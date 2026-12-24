@@ -17,10 +17,23 @@ export function aplica(regra: string | null, vaga: Pick<Vaga, 'elemento' | 'pape
   return m[2] === '!=' ? !lista.includes(atual) : lista.includes(atual)
 }
 
-/** A monster-specific goal wins over a general one on the same field. */
-export function metasDaVaga(time: Pick<Time, 'metasGerais'>, vaga: Vaga): Meta[] {
+/** "Kro A" and "Kro B" are copies of Kro: the game never allows both in one team. */
+export const especie = (nome: string) => normalizar(nome).replace(/ [a-z]$/, '')
+
+const aceita = (vaga: Vaga, nome: string) =>
+  vaga.opcoes.some((o) => normalizar(o) === normalizar(nome) || normalizar(o) === especie(nome))
+
+/**
+ * A monster-specific goal wins over a general one on the same field. The user's rules for the
+ * monster fill a slot without goals and replace the source's value on the same field.
+ */
+export function metasDaVaga(time: Pick<Time, 'metasGerais'>, vaga: Vaga, regras: Record<string, Meta[]> = {}, nome?: string): Meta[] {
   const especificos = new Set(vaga.metas.map((m) => m.campo))
-  return [...vaga.metas, ...time.metasGerais.filter((m) => !especificos.has(m.campo) && aplica(m.aplica_a, vaga))]
+  const daFonte = [...vaga.metas, ...time.metasGerais.filter((m) => !especificos.has(m.campo) && aplica(m.aplica_a, vaga))]
+  const minhas = nome ? regras[normalizar(nome)] : undefined
+  if (!minhas?.length) return daFonte
+  if (!daFonte.length) return minhas
+  return daFonte.map((m) => (m.tipo !== 'exemplo' && minhas.find((r) => r.campo === m.campo)) || m)
 }
 
 export type Resultado =
@@ -52,11 +65,10 @@ export function avaliar(meta: Meta, monstro: Monstro, outro?: Monstro | null): R
 export function escalar(time: Time, monstros: Monstro[], escolhas: Record<number, number> = {}) {
   const usados = new Set<string>()
   const escalado = new Map<number, Monstro>()
-  const serve = (vaga: Vaga, m: Monstro) =>
-    vaga.opcoes.some((o) => normalizar(o) === normalizar(m.nome)) && !usados.has(normalizar(m.nome))
+  const serve = (vaga: Vaga, m: Monstro) => aceita(vaga, m.nome) && !usados.has(especie(m.nome))
   const por = (posicao: number, m: Monstro) => {
     escalado.set(posicao, m)
-    usados.add(normalizar(m.nome))
+    usados.add(especie(m.nome))
   }
 
   if (time.avulsos) {
@@ -75,7 +87,8 @@ export function escalar(time: Time, monstros: Monstro[], escolhas: Record<number
   for (const vaga of [...time.membros].sort((a, b) => a.opcoes.length - b.opcoes.length)) {
     if (escalado.has(vaga.posicao)) continue
     for (const opcao of vaga.opcoes) {
-      const m = monstros.find((x) => normalizar(x.nome) === normalizar(opcao) && serve(vaga, x))
+      const serveOpcao = (x: Monstro) => [normalizar(x.nome), especie(x.nome)].includes(normalizar(opcao))
+      const m = monstros.find((x) => serveOpcao(x) && serve(vaga, x))
       if (m) {
         por(vaga.posicao, m)
         break

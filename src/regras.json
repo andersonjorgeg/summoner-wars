@@ -1,0 +1,451 @@
+{
+ "versao": 1,
+ "fontes": {
+  "gig": {
+   "nome": "SW-Database, Giants Abyss (atualizado jul/2024, time iniciante)",
+   "url": "https://sw-database.com/post/giants-abyss-guide",
+   "data": "2024-07"
+  },
+  "drag": {
+   "nome": "SW-Database, Dragons Abyss (atualizado jul/2024, time iniciante)",
+   "url": "https://sw-database.com/post/dragons-abyss-guide",
+   "data": "2024-07"
+  },
+  "toa26": {
+   "nome": "SW Starters, ToA (dez/2026)",
+   "url": "https://swstarters.com/guides/summoners-war-toa-guide/",
+   "data": "2026-12"
+  },
+  "toa25": {
+   "nome": "SWMasters, ToA (2025)",
+   "url": "https://www.swmasters.com/blog/toah-guide",
+   "data": "2025"
+  },
+  "pc": {
+   "nome": "Mobi.gg, Punisher's Crypt (2026, velocidade do time de exemplo)",
+   "url": "https://mobi.gg/en/tips/summoners-war-pc12-team/",
+   "data": "2026"
+  }
+ },
+ "conteudos": [
+  {
+   "id": "gigantes_b12",
+   "nome": "Gigantes B12",
+   "nota": "Metas gerais recomendadas, não obrigatórias. Time montado por sugestão, ainda não testado.",
+   "time": [
+    "Veromos",
+    "Loren",
+    "Fran",
+    "Shannon",
+    "Kro A"
+   ],
+   "itens": [
+    {
+     "monstro": "Veromos",
+     "runas": "Violent + Focus",
+     "metas": [
+      {
+       "campo": "hp",
+       "valor": 19000,
+       "fonte": "gig"
+      },
+      {
+       "campo": "precisao",
+       "valor": 35,
+       "fonte": "gig"
+      },
+      {
+       "campo": "vel",
+       "valor": 170,
+       "fonte": "gig"
+      }
+     ],
+     "obs": ""
+    },
+    {
+     "monstro": "Loren",
+     "runas": "Violent + Focus",
+     "metas": [
+      {
+       "campo": "hp",
+       "valor": 19000,
+       "fonte": "gig"
+      },
+      {
+       "campo": "precisao",
+       "valor": 35,
+       "fonte": "gig"
+      },
+      {
+       "campo": "vel",
+       "valor": 170,
+       "fonte": "gig"
+      }
+     ],
+     "obs": ""
+    },
+    {
+     "monstro": "Fran",
+     "runas": "Swift + Energy",
+     "metas": [
+      {
+       "campo": "hp",
+       "valor": 19000,
+       "fonte": "gig"
+      },
+      {
+       "campo": "vel",
+       "valor": 170,
+       "fonte": "gig"
+      }
+     ],
+     "obs": "Cura o time; precisão não é exigida aqui."
+    },
+    {
+     "monstro": "Shannon",
+     "runas": "Swift + Energy",
+     "metas": [
+      {
+       "campo": "hp",
+       "valor": 17000,
+       "fonte": "gig"
+      },
+      {
+       "campo": "precisao",
+       "valor": 35,
+       "fonte": "gig"
+      },
+      {
+       "campo": "vel",
+       "valor": 170,
+       "fonte": "gig"
+      }
+     ],
+     "obs": ""
+    },
+    {
+     "monstro": "Kro A",
+     "runas": "Rage + Blade ou Fatal + Blade (ATQ% / Dano crítico / ATQ%)",
+     "metas": [
+      {
+       "campo": "hp",
+       "valor": 19000,
+       "fonte": "gig"
+      },
+      {
+       "campo": "precisao",
+       "valor": 35,
+       "fonte": "gig"
+      }
+     ],
+     "obs": ""
+    }
+   ]
+  },
+  {
+   "id": "dragoes_b12",
+   "nome": "Dragões B12",
+   "nota": "Metas gerais recomendadas. Time montado por sugestão, sem o Spectra dos times testados.",
+   "time": [
+    "Verdehile",
+    "Loren",
+    "Veromos",
+    "Fran",
+    "Shannon"
+   ],
+   "itens": [
+    {
+     "monstro": "Verdehile",
+     "runas": "Violent + Blade",
+     "metas": [
+      {
+       "campo": "hp",
+       "valor": 19000,
+       "fonte": "drag"
+      }
+     ],
+     "obs": "Taxa crítica alta."
+    },
+    {
+     "monstro": "Loren",
+     "runas": "Violent + Focus",
+     "metas": [
+      {
+       "campo": "hp",
+       "valor": 19000,
+       "fonte": "drag"
+      },
+      {
+       "campo": "precisao",
+       "valor": 65,
+       "fonte": "drag"
+      },
+      {
+       "campo": "vel",
+       "valor": 170,
+       "fonte": "drag"
+      }
+     ],
+     "obs": ""
+    },
+    {
+     "monstro": "Veromos",
+     "runas": "Violent + Focus",
+     "metas": [
+      {
+       "campo": "hp",
+       "valor": 19000,
+       "fonte": "drag"
+      },
+      {
+       "campo": "precisao",
+       "valor": 65,
+       "fonte": "drag"
+      },
+      {
+       "campo": "vel",
+       "valor": 170,
+       "fonte": "drag"
+      }
+     ],
+     "obs": ""
+    },
+    {
+     "monstro": "Fran",
+     "runas": "Swift + Energy",
+     "metas": [
+      {
+       "campo": "hp",
+       "valor": 19000,
+       "fonte": "drag"
+      },
+      {
+       "campo": "vel",
+       "valor": 170,
+       "fonte": "drag"
+      }
+     ],
+     "obs": ""
+    },
+    {
+     "monstro": "Shannon",
+     "runas": "Swift + Energy",
+     "metas": [
+      {
+       "campo": "hp",
+       "valor": 19000,
+       "fonte": "drag"
+      },
+      {
+       "campo": "precisao",
+       "valor": 65,
+       "fonte": "drag"
+      },
+      {
+       "campo": "vel",
+       "valor": 170,
+       "fonte": "drag"
+      }
+     ],
+     "obs": "Classificado aqui como debuffer."
+    }
+   ]
+  },
+  {
+   "id": "toa",
+   "nome": "Torre (ToA / ToA Hard)",
+   "nota": "Veromos entra no lugar do Spectra por sugestão. Onde as duas fontes divergem, vale a de 2026.",
+   "time": [
+    "Tyron",
+    "Loren",
+    "Fran",
+    "Verdehile",
+    "Veromos"
+   ],
+   "itens": [
+    {
+     "monstro": "Tyron",
+     "runas": "Despair (ou Violent/Swift); VEL / HP% / HP%",
+     "metas": [
+      {
+       "campo": "precisao",
+       "valor": 60,
+       "fonte": "toa26"
+      },
+      {
+       "campo": "vel",
+       "valor": 170,
+       "fonte": "toa25"
+      },
+      {
+       "campo": "hp",
+       "valor": 22000,
+       "fonte": "toa25"
+      },
+      {
+       "campo": "def",
+       "valor": 700,
+       "fonte": "toa25"
+      }
+     ],
+     "obs": "Líder."
+    },
+    {
+     "monstro": "Loren",
+     "runas": "Violent ou Swift; VEL / HP% / HP%",
+     "metas": [],
+     "obs": "Precisão nos substatus; sem número na fonte."
+    },
+    {
+     "monstro": "Fran",
+     "runas": "Swift ou Violent; VEL / HP% / HP%",
+     "metas": [],
+     "obs": "Sem meta numérica."
+    },
+    {
+     "monstro": "Verdehile",
+     "runas": "Violent",
+     "metas": [
+      {
+       "campo": "taxa_crit",
+       "valor": 100,
+       "fonte": "toa26"
+      },
+      {
+       "campo": "vel",
+       "valor": 160,
+       "fonte": "toa25"
+      },
+      {
+       "campo": "hp",
+       "valor": 22000,
+       "fonte": "toa25"
+      },
+      {
+       "campo": "def",
+       "valor": 700,
+       "fonte": "toa25"
+      }
+     ],
+     "obs": ""
+    },
+    {
+     "monstro": "Veromos",
+     "runas": "Swift + Energy",
+     "metas": [
+      {
+       "campo": "vel",
+       "valor": 170,
+       "fonte": "toa25"
+      },
+      {
+       "campo": "hp",
+       "valor": 22000,
+       "fonte": "toa25"
+      },
+      {
+       "campo": "def",
+       "valor": 700,
+       "fonte": "toa25"
+      },
+      {
+       "campo": "precisao",
+       "valor": 45,
+       "fonte": "toa25"
+      }
+     ],
+     "obs": ""
+    },
+    {
+     "monstro": "Shannon",
+     "runas": "Despair + Focus",
+     "metas": [
+      {
+       "campo": "vel",
+       "valor": 170,
+       "fonte": "toa25"
+      },
+      {
+       "campo": "hp",
+       "valor": 22000,
+       "fonte": "toa25"
+      },
+      {
+       "campo": "def",
+       "valor": 700,
+       "fonte": "toa25"
+      },
+      {
+       "campo": "precisao",
+       "valor": 45,
+       "fonte": "toa25"
+      }
+     ],
+     "obs": "Opção reserva."
+    },
+    {
+     "monstro": "Lushen",
+     "runas": "Fatal + Blade",
+     "metas": [
+      {
+       "campo": "vel",
+       "valor": 170,
+       "fonte": "toa25"
+      },
+      {
+       "campo": "atk",
+       "valor": 1900,
+       "fonte": "toa25"
+      },
+      {
+       "campo": "taxa_crit",
+       "valor": 75,
+       "fonte": "toa25"
+      },
+      {
+       "campo": "dano_crit",
+       "valor": 130,
+       "fonte": "toa25"
+      }
+     ],
+     "obs": "Opção reserva."
+    }
+   ]
+  },
+  {
+   "id": "punisher_b12",
+   "nome": "Punisher's Crypt Abyss Hard",
+   "nota": "Time incompleto: faltam Julie, Icaru e Raoq. O Icares não substitui o Icaru.",
+   "time": [
+    "Eirgar",
+    "Kro B"
+   ],
+   "itens": [
+    {
+     "monstro": "Eirgar",
+     "runas": "Fight + Immunity; ATQ% / Dano crítico / ATQ%",
+     "metas": [
+      {
+       "campo": "vel",
+       "valor": 168,
+       "fonte": "pc"
+      }
+     ],
+     "obs": ""
+    },
+    {
+     "monstro": "Kro B",
+     "runas": "Rage + Immunity; ATQ% / Dano crítico / ATQ%",
+     "metas": [
+      {
+       "campo": "vel",
+       "valor": 159,
+       "fonte": "pc"
+      }
+     ],
+     "obs": ""
+    }
+   ]
+  }
+ ]
+}

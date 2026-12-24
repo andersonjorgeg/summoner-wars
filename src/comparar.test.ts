@@ -1,8 +1,9 @@
 import sqlite3InitModule from '@sqlite.org/sqlite-wasm'
 import { beforeAll, describe, expect, it } from 'vitest'
-import { aplica, avaliar, escalar, metasDaVaga, monstroRef } from './comparar'
-import { carregar, conferirBanco, criarEsquema, salvarMonstro, semear, substituirMonstros, validarMonstro } from './db/repo'
+import { aplica, avaliar, escalar, metasDaVaga, monstroRef, normalizar } from './comparar'
+import { carregar, conferirBanco, criarEsquema, nomearCopias, salvarMonstro, semear, substituirMonstros, validarMonstro } from './db/repo'
 import metasJson from './metas.json'
+import regrasJson from './regras.json'
 import { CAMPOS_NUMERICOS, type Dados, type Monstro } from './tipos'
 
 let sqlite3: any
@@ -11,7 +12,7 @@ let dados: Dados
 const novoBanco = () => {
   const db = new sqlite3.oo1.DB(':memory:')
   criarEsquema(db)
-  semear(db, metasJson)
+  semear(db, metasJson, regrasJson)
   return db
 }
 
@@ -88,10 +89,10 @@ describe('banco', () => {
   it('atualizar metas não apaga monstros', () => {
     const db = novoBanco()
     salvarMonstro(db, monstro('Loren', { vel_base: 103, vel_bonus: 116 }))
-    semear(db, metasJson)
+    semear(db, metasJson, regrasJson)
     const d = carregar(db)
     expect(d.monstros).toMatchObject([{ nome: 'Loren', vel_total: 219 }])
-    expect(d.conteudos).toHaveLength(3)
+    expect(d.conteudos).toHaveLength(4)
     expect(() => conferirBanco(db)).not.toThrow()
   })
   it('importação inválida não apaga a lista atual', () => {
@@ -103,5 +104,57 @@ describe('banco', () => {
   })
   it('recusa banco de outro app', () => {
     expect(() => conferirBanco(new sqlite3.oo1.DB(':memory:'))).toThrow()
+  })
+})
+
+describe('minhas regras', () => {
+  // [nome, hp, atk, def, vel, taxa crítica, dano crítico, precisão]
+  const meus = ([
+    ['Veromos', 35327, 951, 1095, 171, 32, 54, 76], ['Loren', 31154, 1282, 772, 219, 25, 50, 76],
+    ['Fran', 25691, 1032, 960, 177, 56, 69, 16], ['Shannon', 33314, 939, 1122, 208, 15, 59, 57],
+    ['Kro A', 13683, 2516, 964, 144, 80, 166, 7], ['Kro B', 15217, 2499, 967, 159, 61, 130, 11],
+    ['Verdehile', 20420, 2381, 817, 142, 100, 135, 0], ['Tyron', 34052, 1030, 834, 178, 28, 50, 91],
+    ['Lushen', 17964, 2935, 666, 117, 69, 161, 13], ['Eirgar', 17825, 2220, 968, 168, 77, 149, 51],
+  ] as const).map(([nome, hp, atk, def, vel_total, taxa_crit, dano_crit, precisao], id) =>
+    monstro(nome, { id, hp, atk, def, vel_total, taxa_crit, dano_crit, precisao }))
+
+  const faltas = (conteudoId: string, timeId: string) => {
+    const c = dados.conteudos.find((x) => x.id === conteudoId)!
+    const t = c.times.find((x) => x.id === timeId)!
+    const e = escalar(t, meus)
+    return t.membros.flatMap((v) => {
+      const m = e.get(v.posicao)
+      if (!m) return []
+      return metasDaVaga(t, v, c.regras, m.nome).flatMap((meta) => {
+        const r = avaliar(meta, m)
+        return r.status === 'falta' ? [`${m.nome} ${meta.campo} ${r.falta}`] : []
+      })
+    })
+  }
+
+  it('reproduz as tabelas do arquivo', () => {
+    expect(faltas('gigantes_b12', 'gigantes_b12_meu')).toEqual(['Kro A hp 5317', 'Kro A precisao 28'])
+    expect(faltas('dragoes_b12', 'dragoes_b12_meu')).toEqual(['Shannon precisao 8'])
+    expect(faltas('toa', 'toa_meu')).toEqual(['Verdehile vel_total 18', 'Verdehile hp 1580'])
+    expect(faltas('toa', 'toa_reservas')).toEqual(['Lushen vel_total 53', 'Lushen taxa_crit 6'])
+    expect(faltas('punisher_b12', 'punisher_b12_meu')).toEqual([])
+  })
+  it('valem nos times dos guias onde o monstro não tinha meta', () => {
+    expect(faltas('gigantes_b12', 'gig_inicial')).toEqual(['Kro A hp 5317', 'Kro A precisao 28'])
+  })
+  it('não apagam meta de outro campo do guia', () => {
+    const c = dados.conteudos.find((x) => x.id === 'dragoes_b12')!
+    const t = time('drag_facil')
+    const metas = metasDaVaga(t, vaga('drag_facil', 'Loren'), c.regras, 'Loren')
+    expect(metas.map((m) => [m.campo, m.valor])).toEqual([['vel_bonus', 126], ['precisao', 75]])
+    expect(c.regras[normalizar('Fran')].map((m) => m.campo)).toEqual(['hp', 'vel_total'])
+  })
+  it('nomeia os dois Kro como A e B', () => {
+    const db = novoBanco()
+    salvarMonstro(db, monstro('Kro', { hp: 13683 }))
+    salvarMonstro(db, monstro('Kro', { hp: 15217 }))
+    nomearCopias(db)
+    nomearCopias(db)
+    expect(carregar(db).monstros.map((m) => [m.nome, m.hp])).toEqual([['Kro A', 13683], ['Kro B', 15217]])
   })
 })

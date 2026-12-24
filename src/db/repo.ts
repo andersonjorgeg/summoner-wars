@@ -1,4 +1,4 @@
-import { comTotal } from '../comparar'
+import { comTotal, normalizar } from '../comparar'
 import { CAMPOS_NUMERICOS, type Dados, type Meta, type Monstro, type Time, type Vaga } from '../tipos'
 
 /** The slice of sqlite-wasm's oo1.DB used here. */
@@ -39,13 +39,22 @@ function inserir(db: Banco, tabela: string, dados: Record<string, unknown>) {
   })
 }
 
+const MINHAS = ['_meu', '_reservas']
+
+/** The two copies registered as "Kro" become "Kro A" and "Kro B", in the order they were added. */
+export function nomearCopias(db: Banco) {
+  const kros = linhas(db, `SELECT id FROM monstros WHERE nome = 'Kro' ORDER BY id`)
+  if (kros.length !== 2 || linhas(db, `SELECT 1 FROM monstros WHERE nome IN ('Kro A', 'Kro B')`).length) return
+  kros.forEach((k, i) => db.exec({ sql: 'UPDATE monstros SET nome = ? WHERE id = ?', bind: [`Kro ${'AB'[i]}`, k.id] }))
+}
+
 /** Replaces only the goal tables; monsters and user settings are never touched. */
-export function semear(db: Banco, json: any) {
+export function semear(db: Banco, json: any, regras?: any) {
   db.transaction(() => {
     db.exec('DELETE FROM metas; DELETE FROM time_monstros; DELETE FROM times; DELETE FROM conteudos;')
 
     const inserirMeta = (meta: any, timeId: string, posicao: number | null, fonteDoTime: string) => {
-      const f = json.fontes[meta.fonte ?? fonteDoTime]
+      const f = json.fontes[meta.fonte ?? fonteDoTime] ?? regras.fontes[meta.fonte]
       inserir(db, 'metas', {
         time_id: timeId, posicao, campo: meta.campo, op: meta.op, valor: meta.valor ?? null,
         ref: meta.ref ?? null, tipo: meta.tipo, aplica_a: meta.aplica_a ?? null,
@@ -54,7 +63,7 @@ export function semear(db: Banco, json: any) {
     }
 
     const inserirTime = (conteudoId: string, ordem: number, t: any, gerais: any[]) => {
-      const f = json.fontes[t.fonte]
+      const f = t.fonte ? json.fontes[t.fonte] : { nome: '', data: '', url: '' }
       inserir(db, 'times', {
         id: t.id, conteudo_id: conteudoId, nome: t.nome, avulsos: t.avulsos ? 1 : 0,
         tempo_medio_s: t.tempo_medio_s ?? null, ordem_de_turno: t.ordem_de_turno ? 1 : 0,
@@ -88,6 +97,26 @@ export function semear(db: Banco, json: any) {
       times.forEach((t, ordem) => inserirTime(c.id, ordem, t, c.metas_gerais ?? []))
     })
 
+    // The user's own teams come first in each content. They have no single source: each goal carries its own.
+    regras?.conteudos.forEach((c: any, i: number) => {
+      if (!json.conteudos.some((x: any) => x.id === c.id))
+        inserir(db, 'conteudos', { id: c.id, nome: c.nome, ordem: json.conteudos.length + i })
+      const membro = (nome: string) => {
+        const item = c.itens.find((x: any) => x.monstro === nome)
+        return {
+          opcoes: [nome], runas: [item.runas], nota: item.obs,
+          metas: item.metas.map((m: any) => ({
+            campo: m.campo === 'vel' ? 'vel_total' : m.campo, valor: m.valor, fonte: m.fonte, op: 'gte', tipo: 'recomendado',
+          })),
+        }
+      }
+      const observacao = `${c.nota} A velocidade é a da tela de status; as fontes não dizem se consideram torres e líder.`
+      inserirTime(c.id, -2, { id: `${c.id}_meu`, nome: 'Meu time', observacao, membros: c.time.map(membro) }, [])
+      const fora = c.itens.map((x: any) => x.monstro).filter((n: string) => !c.time.includes(n))
+      if (fora.length)
+        inserirTime(c.id, -1, { id: `${c.id}_reservas`, nome: 'Minhas reservas', avulsos: true, membros: fora.map(membro) }, [])
+    })
+
     db.exec({ sql: `INSERT OR REPLACE INTO config VALUES ('metas_atualizado_em', ?)`, bind: [json.atualizado_em] })
   })
 }
@@ -114,9 +143,14 @@ export function carregar(db: Banco): Dados {
   )
   return {
     monstros: linhas(db, 'SELECT * FROM monstros ORDER BY nome COLLATE NOCASE, id') as Monstro[],
-    conteudos: linhas(db, 'SELECT * FROM conteudos ORDER BY ordem').map((c) => ({
-      id: c.id, nome: c.nome, times: times.filter((t) => t.conteudo_id === c.id),
-    })),
+    conteudos: linhas(db, 'SELECT * FROM conteudos ORDER BY ordem').map((c) => {
+      const doConteudo = times.filter((t) => t.conteudo_id === c.id)
+      const minhas = doConteudo.filter((t) => MINHAS.some((s) => t.id === c.id + s)).flatMap((t) => t.membros)
+      return {
+        id: c.id, nome: c.nome, times: doConteudo,
+        regras: Object.fromEntries(minhas.map((v) => [normalizar(v.opcoes[0]), v.metas])),
+      }
+    }),
     papeis: Object.fromEntries(
       Object.entries(config).filter(([k]) => k.startsWith('papel:')).map(([k, v]) => [k.slice(6), v]),
     ),

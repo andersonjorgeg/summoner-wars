@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { Acao } from '../App'
-import { avaliar, comTotal, escalar, metasDaVaga, monstroRef, normalizar } from '../comparar'
+import { avaliar, comTotal, escalar, especie, metasDaVaga, monstroRef, normalizar } from '../comparar'
 import { CAMPOS, type Dados, type Meta, type Monstro, type Time, type Vaga } from '../tipos'
 
 const porcento = new Set(['taxa_crit', 'dano_crit', 'precisao', 'resistencia'])
@@ -47,11 +47,13 @@ export function Comparar({ dados, acao }: { dados: Dados; acao: Acao }) {
 
       <section className="info">
         {time.observacao && <p>{time.observacao}</p>}
-        <p>
-          <a href={time.url} target="_blank" rel="noreferrer">{time.fonte}</a> · {time.data}
-          {time.tempo_medio_s != null && <> · tempo médio da fonte: {time.tempo_medio_s} s</>}
-        </p>
-        {!time.avulsos && <p>{time.ordem_de_turno ? 'A ordem abaixo é a ordem de turno.' : 'A ordem de turno não importa.'}</p>}
+        {time.fonte && (
+          <p>
+            <a href={time.url} target="_blank" rel="noreferrer">{time.fonte}</a> · {time.data}
+            {time.tempo_medio_s != null && <> · tempo médio da fonte: {time.tempo_medio_s} s</>}
+          </p>
+        )}
+        {!time.avulsos && time.fonte && <p>{time.ordem_de_turno ? 'A ordem abaixo é a ordem de turno.' : 'A ordem de turno não importa.'}</p>}
         {usaMasmorra && (
           <p className="aviso">
             “Na masmorra” é a velocidade da tela de time da masmorra, não a do monstro. No guia de Gigantes ela fica 15 a 16
@@ -65,6 +67,7 @@ export function Comparar({ dados, acao }: { dados: Dados; acao: Acao }) {
         <Cartao
           key={`${time.id}:${vaga.posicao}`}
           time={time}
+          regras={conteudo.regras}
           vaga={vaga}
           monstro={escalado.get(vaga.posicao)}
           escalado={escalado}
@@ -77,8 +80,9 @@ export function Comparar({ dados, acao }: { dados: Dados; acao: Acao }) {
   )
 }
 
-function Cartao({ time, vaga, monstro, escalado, monstros, escolher, papel }: {
+function Cartao({ time, regras, vaga, monstro, escalado, monstros, escolher, papel }: {
   time: Time
+  regras: Record<string, Meta[]>
   vaga: Vaga
   monstro?: Monstro
   escalado: Map<number, Monstro>
@@ -86,10 +90,10 @@ function Cartao({ time, vaga, monstro, escalado, monstros, escolher, papel }: {
   escolher: (id: number) => void
   papel?: (papel: string) => void
 }) {
-  const metas = metasDaVaga(time, vaga)
-  const nomesEmOutras = new Set([...escalado].filter(([p]) => p !== vaga.posicao).map(([, m]) => normalizar(m.nome)))
+  const metas = metasDaVaga(time, vaga, regras, monstro?.nome ?? (vaga.opcoes.length === 1 ? vaga.opcoes[0] : undefined))
+  const emOutras = new Set([...escalado].filter(([p]) => p !== vaga.posicao).map(([, m]) => especie(m.nome)))
   const candidatos = monstros.filter(
-    (m) => vaga.opcoes.some((o) => normalizar(o) === normalizar(m.nome)) && !nomesEmOutras.has(normalizar(m.nome)),
+    (m) => vaga.opcoes.some((o) => [normalizar(m.nome), especie(m.nome)].includes(normalizar(o))) && !emOutras.has(especie(m.nome)),
   )
 
   return (
@@ -181,7 +185,7 @@ function Linha({ meta, monstro, outro }: { meta: Meta; monstro?: Monstro; outro:
       <span>{nomeCampo(meta)}: {alvo}</span>
       {texto && <strong className={classe}>{texto}</strong>}
       <small>
-        {meta.tipo === 'minimo' ? 'mínimo' : meta.tipo} · <a href={meta.url} target="_blank" rel="noreferrer">{meta.fonte}</a> · {meta.data}
+        {meta.tipo === 'minimo' ? 'mínimo' : meta.tipo} · <a href={meta.url} target="_blank" rel="noreferrer">{meta.fonte}</a>{meta.data && ` · ${meta.data}`}
       </small>
     </li>
   )

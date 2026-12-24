@@ -56,7 +56,8 @@ export type Time = {
   membros: Vaga[]
 }
 
-export type Conteudo = { id: string; nome: string; times: Time[] }
+/** `regras`: the user's own goals for this content, by normalized monster name. */
+export type Conteudo = { id: string; nome: string; times: Time[]; regras: Record<string, Meta[]> }
 
 export type Dados = {
   monstros: Monstro[]
