@@ -225,6 +225,16 @@ export function substituirMonstros(db: Banco, lista: unknown) {
   })
 }
 
+/** Adds only names not yet registered: nothing is removed or changed. */
+export function adicionarMonstros(db: Banco, lista: unknown) {
+  if (!Array.isArray(lista) || !lista.length) throw new Error('O arquivo não tem uma lista de monstros.')
+  const limpos = lista.map(validarMonstro)
+  db.transaction(() => {
+    const nomes = new Set(linhas(db, 'SELECT nome FROM monstros').map((m) => normalizar(m.nome)))
+    for (const m of limpos) if (!nomes.has(normalizar(m.nome))) inserir(db, 'monstros', m)
+  })
+}
+
 export function salvarPapel(db: Banco, chave: string, papel: string) {
   db.exec({ sql: 'INSERT OR REPLACE INTO config VALUES (?, ?)', bind: [`papel:${chave}`, papel] })
 }

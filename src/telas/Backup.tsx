@@ -30,16 +30,18 @@ export function Backup({ acao, persistente }: { acao: Acao; persistente?: boolea
     if (await acao('importar', new Uint8Array(await arquivo.arrayBuffer()))) setAviso('Backup restaurado.')
   })
 
-  const monstros = aoEscolher(async (arquivo) => {
-    let lista: unknown
-    try {
-      lista = JSON.parse(await arquivo.text()).monstros
-    } catch {
-      return setAviso('O arquivo não é um JSON válido.')
-    }
-    if (!confirm('Importar substitui a sua lista de monstros pela do arquivo. Continuar?')) return
-    if (await acao('substituirMonstros', lista)) setAviso('Monstros importados.')
-  })
+  const lerMonstros = (metodo: 'adicionarMonstros' | 'substituirMonstros') =>
+    aoEscolher(async (arquivo) => {
+      let lista: unknown
+      try {
+        lista = JSON.parse(await arquivo.text()).monstros
+      } catch {
+        return setAviso('O arquivo não é um JSON válido.')
+      }
+      const substitui = metodo === 'substituirMonstros'
+      if (substitui && !confirm('Importar substitui a sua lista de monstros pela do arquivo. Continuar?')) return
+      if (await acao(metodo, lista)) setAviso(substitui ? 'Monstros importados.' : 'Monstros adicionados.')
+    })
 
   return (
     <>
@@ -51,8 +53,12 @@ export function Backup({ acao, persistente }: { acao: Acao; persistente?: boolea
       </label>
       <h2>Lista de monstros</h2>
       <label>
-        Importar monstros (.json)
-        <input type="file" accept=".json,application/json" onChange={monstros} />
+        Adicionar monstros (.json), sem apagar nenhum
+        <input type="file" accept=".json,application/json" onChange={lerMonstros('adicionarMonstros')} />
+      </label>
+      <label>
+        Importar monstros (.json), substitui a lista inteira
+        <input type="file" accept=".json,application/json" onChange={lerMonstros('substituirMonstros')} />
       </label>
       {aviso && <p role="status">{aviso}</p>}
       <p className="nota">

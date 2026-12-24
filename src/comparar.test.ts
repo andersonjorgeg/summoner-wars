@@ -1,7 +1,7 @@
 import sqlite3InitModule from '@sqlite.org/sqlite-wasm'
 import { beforeAll, describe, expect, it } from 'vitest'
 import { aFaltar, aplica, avaliar, editarStatus, progresso, pronto, escalar, metasDaVaga, monstroRef, normalizar, posicaoDoLider } from './comparar'
-import { carregar, conferirBanco, criarEsquema, nomearCopias, salvarMonstro, semear, substituirMonstros, validarMonstro, consegui, semearObter } from './db/repo'
+import { carregar, conferirBanco, criarEsquema, nomearCopias, salvarMonstro, semear, substituirMonstros, validarMonstro, consegui, semearObter, adicionarMonstros } from './db/repo'
 import investirJson from './investir.json'
 import mobsJson from './mobs.json'
 import metasJson from './metas.json'
@@ -227,6 +227,12 @@ describe('mobs', () => {
     consegui(db, 'Raoq')
     consegui(db, 'fran')
     expect(carregar(db).monstros.map((m) => [m.nome, m.hp])).toEqual([['Fran', 100], ['Raoq', null]])
+  })
+  it('adicionar não apaga nem altera quem já existe', () => {
+    const db = novoBanco()
+    salvarMonstro(db, monstro('Fran', { hp: 100 }))
+    adicionarMonstros(db, [monstro('fran', { hp: 1 }), monstro('Curinga', { hp: 3795 })])
+    expect(carregar(db).monstros.map((m) => [m.nome, m.hp])).toEqual([['Curinga', 3795], ['Fran', 100]])
   })
   it('banco da versão anterior abre sem perder monstros', () => {
     const db = novoBanco()
