@@ -1,0 +1,229 @@
+{
+  "versao": 1,
+  "atualizado_em": "2026-12-24",
+  "fontes": {
+    "gig_speed": {"nome": "SW Starters - Speed Giants", "data": "2026-12", "url": "https://swstarters.com/guides/summoners-war-speed-giants-guide/"},
+    "drag_speed": {"nome": "SW Starters - Speed Dragons", "data": "2026-12", "url": "https://swstarters.com/guides/summoners-war-speed-dragons-guide/"},
+    "gig_drag": {"nome": "SW Starters - Giants e Dragons", "data": "2026-11", "url": "https://swstarters.com/guides/summoners-war-giants-dragons-team/"},
+    "toa_2026": {"nome": "SW Starters - ToA", "data": "2026-12", "url": "https://swstarters.com/guides/summoners-war-toa-guide/"},
+    "toa_2025": {"nome": "SWMasters - ToA", "data": "2025", "url": "https://www.swmasters.com/blog/toah-guide"},
+    "drag_2024": {"nome": "SW-Database - Dragons Abyss", "data": "2024-07", "url": "https://sw-database.com/post/dragons-abyss-guide"}
+  },
+  "conteudos": [
+    {
+      "id": "gigantes_b12",
+      "nome": "Gigantes B12 (Abyss Hard)",
+      "metas_gerais": [],
+      "times": [
+        {
+          "id": "gig_inicial",
+          "nome": "Primeiro time",
+          "fonte": "gig_drag",
+          "tempo_medio_s": 91,
+          "ordem_de_turno": false,
+          "observacao": "30 de 30 vitórias no teste. A fonte não dá números de status. Sigmarus, Kro ou Naomi podem substituir Teshar; Riley substitui Fran; Prilea substitui Loren com runas melhores.",
+          "membros": [
+            {"opcoes": ["Teshar", "Sigmarus", "Kro", "Naomi"], "lider": true, "runas": ["Rage + Blade", "Fatal + Blade"], "principais": ["ATK%", "Dano crítico", "ATK%"], "nota": "Runas e principais são do Teshar. Com Kro ou Naomi, o líder passa a ser Veromos.", "metas": []},
+            {"opcoes": ["Veromos"], "runas": ["Violent + Focus"], "metas": []},
+            {"opcoes": ["Loren", "Prilea"], "runas": ["Violent + Focus"], "principais": ["VEL", "HP%", "HP%"], "nota": "Runas e principais são da Loren.", "metas": []},
+            {"opcoes": ["Fran", "Riley"], "runas": ["Swift + Energy"], "principais": ["VEL", "HP%", "HP%"], "nota": "Runas e principais são da Fran.", "metas": []},
+            {"opcoes": ["Kiel", "Himmel"], "runas": ["Rage + Blade", "Fatal + Blade"], "principais": ["ATK%", "Dano crítico", "ATK%"], "metas": []}
+          ]
+        },
+        {
+          "id": "gig_rapido",
+          "nome": "Time rápido",
+          "fonte": "gig_speed",
+          "tempo_medio_s": 24,
+          "ordem_de_turno": true,
+          "observacao": "Além do mínimo de 169, a ordem de velocidade entre os monstros precisa ser respeitada.",
+          "membros": [
+            {"opcoes": ["Silver Tail", "Frodo"], "lider": true, "runas": ["Fight x3"], "metas": [
+              {"campo": "vel_masmorra", "op": "gte", "valor": 169, "tipo": "minimo"},
+              {"campo": "precisao", "op": "gte", "valor": 35, "tipo": "minimo"},
+              {"campo": "taxa_crit", "op": "gte", "valor": 100, "tipo": "recomendado"},
+              {"campo": "vel_masmorra", "op": "gte", "valor": 186, "tipo": "exemplo"},
+              {"campo": "dano_crit", "op": "gte", "valor": 129, "tipo": "exemplo"}
+            ]},
+            {"opcoes": ["Julie"], "runas": ["Fatal + Blade"], "metas": [
+              {"campo": "vel_masmorra", "op": "gte", "valor": 169, "tipo": "minimo"},
+              {"campo": "taxa_crit", "op": "gte", "valor": 100, "tipo": "recomendado"},
+              {"campo": "vel_masmorra", "op": "gte", "valor": 174, "tipo": "exemplo"},
+              {"campo": "dano_crit", "op": "gte", "valor": 224, "tipo": "exemplo"}
+            ]},
+            {"opcoes": ["Prilea"], "runas": ["Fight x3"], "metas": [
+              {"campo": "vel_masmorra", "op": "gte", "valor": 169, "tipo": "minimo"},
+              {"campo": "precisao", "op": "gte", "valor": 35, "tipo": "minimo"},
+              {"campo": "taxa_crit", "op": "gte", "valor": 80, "tipo": "recomendado"},
+              {"campo": "vel_masmorra", "op": "gte", "valor": 173, "tipo": "exemplo"},
+              {"campo": "dano_crit", "op": "gte", "valor": 136, "tipo": "exemplo"}
+            ]},
+            {"opcoes": ["Luna"], "runas": ["Rage + Blade"], "metas": [
+              {"campo": "vel_masmorra", "op": "gte", "valor": 169, "tipo": "minimo"},
+              {"campo": "taxa_crit", "op": "gte", "valor": 100, "tipo": "recomendado"},
+              {"campo": "vel_masmorra", "op": "gte", "valor": 172, "tipo": "exemplo"},
+              {"campo": "dano_crit", "op": "gte", "valor": 245, "tipo": "exemplo"}
+            ]},
+            {"opcoes": ["Kiel", "Himmel"], "runas": ["Rage + Fight"], "metas": [
+              {"campo": "vel_masmorra", "op": "gte", "valor": 169, "tipo": "minimo"},
+              {"campo": "taxa_crit", "op": "gte", "valor": 100, "tipo": "recomendado"},
+              {"campo": "dano_crit", "op": "gte", "valor": 222, "tipo": "exemplo"}
+            ]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dragoes_b12",
+      "nome": "Dragões B12 (Abyss Hard)",
+      "metas_gerais": [],
+      "times": [
+        {
+          "id": "drag_inicial",
+          "nome": "Primeiro time",
+          "fonte": "gig_drag",
+          "tempo_medio_s": 109,
+          "ordem_de_turno": false,
+          "observacao": "30 de 30 vitórias no teste. A fonte do time não dá números; as metas gerais vêm de um guia mais antigo, feito para times iniciantes.",
+          "metas_gerais": [
+            {"campo": "hp", "op": "gte", "valor": 19000, "tipo": "recomendado", "aplica_a": "elemento != agua", "fonte": "drag_2024"},
+            {"campo": "hp", "op": "gte", "valor": 17000, "tipo": "recomendado", "aplica_a": "elemento == agua", "fonte": "drag_2024"},
+            {"campo": "precisao", "op": "gte", "valor": 65, "tipo": "recomendado", "aplica_a": "papel == debuffer", "fonte": "drag_2024"},
+            {"campo": "vel_total", "op": "gte", "valor": 170, "tipo": "recomendado", "aplica_a": "papel in [debuffer, healer]", "fonte": "drag_2024"}
+          ],
+          "membros": [
+            {"opcoes": ["Verdehile"], "lider": true, "elemento": "fogo", "papel": "dano", "runas": ["Violent + Blade"], "nota": "Taxa crítica alta; a fonte não dá número.", "metas": []},
+            {"opcoes": ["Loren"], "elemento": "luz", "papel": "debuffer", "runas": ["Violent + Focus"], "principais": ["VEL", "HP%", "HP%"], "metas": []},
+            {"opcoes": ["Spectra"], "elemento": "fogo", "papel": "debuffer", "runas": ["Swift + Blade", "Violent + Blade"], "metas": []},
+            {"opcoes": ["Veromos"], "elemento": "trevas", "papel": "debuffer", "runas": ["Violent + Focus"], "metas": []},
+            {"opcoes": ["Kiel", "Himmel"], "elemento": "agua", "papel": "dano", "runas": ["Rage + Blade", "Fatal + Blade"], "principais": ["ATK%", "Dano crítico", "ATK%"], "metas": []}
+          ]
+        },
+        {
+          "id": "drag_facil",
+          "nome": "Rápido, fácil de runar",
+          "fonte": "drag_speed",
+          "tempo_medio_s": 53,
+          "ordem_de_turno": true,
+          "membros": [
+            {"opcoes": ["Loren"], "runas": ["Swift", "Fight"], "metas": [
+              {"campo": "vel_bonus", "op": "gte", "valor": 126, "tipo": "minimo"},
+              {"campo": "precisao", "op": "gte", "valor": 75, "tipo": "exemplo"}
+            ]},
+            {"opcoes": ["Kyle"], "lider": true, "runas": ["Blade"], "nota": "+87 também funcionou no teste.", "metas": [
+              {"campo": "vel_bonus", "op": "gte", "valor": 88, "tipo": "minimo"}
+            ]},
+            {"opcoes": ["Teon"], "runas": ["Fight"], "metas": [
+              {"campo": "vel_masmorra", "op": "igual_a", "ref": "Kyle", "tipo": "minimo"},
+              {"campo": "precisao", "op": "gte", "valor": 35, "tipo": "exemplo"}
+            ]},
+            {"opcoes": ["Garuda"], "runas": ["Fight"], "metas": [
+              {"campo": "vel_masmorra", "op": "gte", "valor": 182, "tipo": "exemplo"},
+              {"campo": "precisao", "op": "gte", "valor": 20, "tipo": "exemplo"}
+            ]},
+            {"opcoes": ["Kiel", "Himmel"], "runas": ["Rage + Fight"], "nota": "Lento de propósito: deve jogar por último.", "metas": [
+              {"campo": "vel_bonus", "op": "gte", "valor": 38, "tipo": "exemplo"},
+              {"campo": "taxa_crit", "op": "gte", "valor": 100, "tipo": "exemplo"},
+              {"campo": "dano_crit", "op": "gte", "valor": 203, "tipo": "exemplo"},
+              {"campo": "precisao", "op": "gte", "valor": 40, "tipo": "exemplo"}
+            ]}
+          ]
+        },
+        {
+          "id": "drag_speed",
+          "nome": "Speed",
+          "fonte": "drag_speed",
+          "tempo_medio_s": 30,
+          "ordem_de_turno": true,
+          "membros": [
+            {"opcoes": ["Shaina"], "lider": true, "runas": ["Fight"], "metas": [
+              {"campo": "vel_bonus", "op": "gte", "valor": 125, "tipo": "minimo"},
+              {"campo": "taxa_crit", "op": "gte", "valor": 100, "tipo": "exemplo"},
+              {"campo": "dano_crit", "op": "gte", "valor": 178, "tipo": "exemplo"},
+              {"campo": "precisao", "op": "gte", "valor": 35, "tipo": "exemplo"}
+            ]},
+            {"opcoes": ["Julie"], "runas": ["Rage"], "metas": [
+              {"campo": "vel_bonus", "op": "gte", "valor": 86, "tipo": "minimo"},
+              {"campo": "taxa_crit", "op": "gte", "valor": 100, "tipo": "exemplo"},
+              {"campo": "dano_crit", "op": "gte", "valor": 212, "tipo": "exemplo"}
+            ]},
+            {"opcoes": ["Dhalsim", "Kyle"], "runas": ["Blade"], "nota": "A fonte trata os dois como intercambiáveis. Os números são do Dhalsim.", "metas": [
+              {"campo": "vel_bonus", "op": "gte", "valor": 66, "tipo": "minimo"},
+              {"campo": "taxa_crit", "op": "gte", "valor": 98, "tipo": "exemplo"},
+              {"campo": "dano_crit", "op": "gte", "valor": 213, "tipo": "exemplo"}
+            ]},
+            {"opcoes": ["Vermilion Bird Dancer"], "runas": ["Fight"], "metas": [
+              {"campo": "vel_masmorra", "op": "igual_a", "ref": "Dhalsim", "tipo": "minimo"}
+            ]},
+            {"opcoes": ["Kiel", "Himmel"], "runas": ["Rage + Fight"], "nota": "A fonte se contradiz na velocidade: 171 no total ou +68 de bônus.", "metas": [
+              {"campo": "vel_bonus", "op": "gte", "valor": 68, "tipo": "exemplo"},
+              {"campo": "taxa_crit", "op": "gte", "valor": 84, "tipo": "exemplo"},
+              {"campo": "dano_crit", "op": "gte", "valor": 277, "tipo": "exemplo"}
+            ]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toa",
+      "nome": "Torre (ToA e ToA Hard)",
+      "metas_gerais": [],
+      "times": [
+        {
+          "id": "toa_f2p",
+          "nome": "Time sem gastar",
+          "fonte": "toa_2026",
+          "ordem_de_turno": false,
+          "observacao": "Metas sem fonte própria vêm do guia de 2026. As marcadas com toa_2025 completam o que ele não informa.",
+          "membros": [
+            {"opcoes": ["Tyron"], "lider": true, "runas": ["Despair", "Violent", "Swift"], "principais": ["VEL", "HP%", "HP%"], "metas": [
+              {"campo": "precisao", "op": "gte", "valor": 60, "tipo": "minimo"},
+              {"campo": "vel_total", "op": "gte", "valor": 170, "tipo": "minimo", "fonte": "toa_2025"},
+              {"campo": "hp", "op": "gte", "valor": 22000, "tipo": "minimo", "fonte": "toa_2025"},
+              {"campo": "def", "op": "gte", "valor": 700, "tipo": "minimo", "fonte": "toa_2025"}
+            ]},
+            {"opcoes": ["Spectra"], "runas": ["Swift"], "principais": ["VEL", "HP%", "HP%"], "nota": "Segundo despertar.", "metas": [
+              {"campo": "vel_total", "op": "maior_que", "ref": "Tyron", "tipo": "minimo"},
+              {"campo": "precisao", "op": "gte", "valor": 45, "tipo": "minimo"},
+              {"campo": "vel_total", "op": "gte", "valor": 200, "tipo": "minimo", "fonte": "toa_2025"},
+              {"campo": "hp", "op": "gte", "valor": 22000, "tipo": "minimo", "fonte": "toa_2025"},
+              {"campo": "def", "op": "gte", "valor": 700, "tipo": "minimo", "fonte": "toa_2025"},
+              {"campo": "taxa_crit", "op": "gte", "valor": 75, "tipo": "minimo", "fonte": "toa_2025"}
+            ]},
+            {"opcoes": ["Loren"], "runas": ["Violent", "Swift"], "principais": ["VEL", "HP%", "HP%"], "nota": "Precisão nos substatus; a fonte não dá número.", "metas": []},
+            {"opcoes": ["Fran"], "runas": ["Swift", "Violent"], "principais": ["VEL", "HP%", "HP%"], "nota": "Não precisa de precisão. ATK nos substatus aumenta a cura.", "metas": []},
+            {"opcoes": ["Verdehile"], "runas": ["Violent"], "nota": "Se morrer muito, aumente HP ou DEF sem perder os 100% de taxa crítica.", "metas": [
+              {"campo": "taxa_crit", "op": "gte", "valor": 100, "tipo": "minimo"},
+              {"campo": "vel_total", "op": "gte", "valor": 160, "tipo": "minimo", "fonte": "toa_2025"},
+              {"campo": "hp", "op": "gte", "valor": 22000, "tipo": "minimo", "fonte": "toa_2025"},
+              {"campo": "def", "op": "gte", "valor": 700, "tipo": "minimo", "fonte": "toa_2025"}
+            ]}
+          ]
+        }
+      ],
+      "monstros_avulsos": {
+        "fonte": "toa_2025",
+        "tipo": "minimo",
+        "op": "gte",
+        "observacao": "Outros monstros úteis na Torre, fora do time acima.",
+        "lista": [
+          {"nome": "Veromos", "runas": "Swift + Energy", "vel_total": 170, "hp": 22000, "def": 700, "precisao": 45},
+          {"nome": "Baretta", "runas": "Despair + Focus", "vel_total": 170, "hp": 22000, "def": 700, "precisao": 45},
+          {"nome": "Shannon", "runas": "Despair + Focus", "vel_total": 170, "hp": 22000, "def": 700, "precisao": 45},
+          {"nome": "Mantura", "runas": "Despair + Focus", "vel_total": 180, "hp": 22000, "def": 700, "precisao": 45},
+          {"nome": "Belladeon", "runas": "Violent + Focus", "vel_total": 180, "hp": 22000, "def": 700, "precisao": 45},
+          {"nome": "Bernard", "runas": "Swift + Focus", "vel_total": 200, "hp": 22000, "def": 700, "precisao": 45},
+          {"nome": "Galleon", "runas": "Violent + Focus", "vel_total": 200, "hp": 22000, "def": 700, "precisao": 45},
+          {"nome": "Mav", "runas": "Violent + Focus", "vel_total": 160, "hp": 27000, "def": 700, "precisao": 45},
+          {"nome": "Basalt", "runas": "Despair + Focus", "vel_total": 170, "hp": 25000, "def": 700, "precisao": 45},
+          {"nome": "Colleen", "runas": "Violent + Focus", "vel_total": 180, "hp": 25000, "def": 700, "precisao": 45},
+          {"nome": "Chasun", "runas": "Violent + Energy", "vel_total": 180, "hp": 25000, "def": 700},
+          {"nome": "Bastet", "runas": "Swift + Energy", "vel_total": 200, "hp": 25000, "def": 700},
+          {"nome": "Lushen", "runas": "Fatal + Blade", "vel_total": 170, "atk": 1900, "taxa_crit": 75, "dano_crit": 130},
+          {"nome": "Teshar", "runas": "Fatal + Blade", "vel_total": 170, "atk": 2000, "taxa_crit": 100, "dano_crit": 150},
+          {"nome": "Sigmarus", "runas": "Rage + Blade", "vel_total": 170, "atk": 1700, "taxa_crit": 100, "dano_crit": 200}
+        ]
+      }
+    }
+  ]
+}
