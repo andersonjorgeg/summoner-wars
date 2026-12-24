@@ -14,8 +14,8 @@ export function Investir({ conteudo, monstros }: { conteudo: Conteudo; monstros:
   const meu = conteudo.times.find((t) => t.id === `${conteudo.id}_meu`)
   const runar = meu ? aFaltar(meu, monstros, conteudo.regras) : []
   const tenho = new Set(monstros.map((m) => especie(m.nome)))
-  const lista = (investir.conteudos as Record<string, { monstro: string; porque: string }[]>)[conteudo.id] ?? []
-  const [proximo, ...depois] = lista.filter((i) => !tenho.has(normalizar(i.monstro)))
+  const lista = (investir.conteudos as Record<string, { monstro: string; porque: string; alternativas?: string[] }[]>)[conteudo.id] ?? []
+  const [proximo, ...depois] = lista.filter((i) => ![i.monstro, ...(i.alternativas ?? [])].some((n) => tenho.has(normalizar(n))))
   const info = proximo && (investir.monstros as Record<string, Info>)[proximo.monstro]
 
   return (

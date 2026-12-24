@@ -2,7 +2,7 @@
   "monstros": {
     "Spectra": {
       "tipo": "3★ de fogo, farmável",
-      "como": "Masmorra Secreta, pergaminho de fogo, pergaminho místico ou desconhecido e invocação social. Para a Torre ele precisa do 2º despertar (Fenda Dimensional: griffon desperto, habilidades no máximo e 100.000 de AXP).",
+      "como": "Masmorra Secreta, pergaminho de fogo ou místico, cristais e invocação social. Depois faça o 2º despertar em Karzhan (Fenda Dimensional), com as habilidades no máximo.",
       "url": "https://summonerswar.fandom.com/wiki/Griffon_(Fire)_-_Spectra"
     },
     "Sigmarus": {
@@ -16,38 +16,83 @@
       "url": "https://summonerswar.fandom.com/wiki/Pierrette_(Water)_-_Julie"
     },
     "Kiel": {
-      "tipo": "5★ natural de água, depende de sorte",
-      "como": "Só por invocação; a busca não listou os pergaminhos dele. É a versão permanente do Himmel de água (o Himmel grátis do evento Frieren acabou em 01/09/2026). Pergaminhos Frieren que você tenha guardado ainda invocam personagens da colaboração.",
-      "url": "https://metammo.com/summoners-war-guide/monsters/kiel"
+      "tipo": "5★ natural de água",
+      "como": "Peças na loja de Moedas Antigas (Loja > Troca > Moeda Antiga); a busca não confirmou o preço. Também por invocação. Mesmo conjunto de habilidades do Himmel.",
+      "url": "https://swstarters.com/guides/summoners-war-speed-giants-guide/"
     },
     "Icaru": {
       "tipo": "família Inugami",
-      "como": "Não achei como obter. Confira no jogo antes de gastar pergaminhos.",
-      "url": "https://swgt.io/monsterSearch/?usePublic=false&ss=Icaru"
+      "como": "Farme em Garen Forest. Também vem de pergaminho de água, místico, desconhecido, cristais e invocação social.",
+      "url": "https://swarfarm.com/bestiary/11001-water-inugami-icaru/"
     },
     "Raoq": {
       "tipo": "família Inugami",
-      "como": "Não achei como obter. Confira no jogo antes de gastar pergaminhos.",
-      "url": "https://mobi.gg/en/tips/summoners-war-pc12-team/"
+      "como": "Farme em Faimon Volcano. Também vem de pergaminho de fogo, místico, desconhecido, cristais e invocação social.",
+      "url": "https://swarfarm.com/bestiary/11002-fire-inugami-raoq/"
+    },
+    "Frodo": {
+      "tipo": "líder do time rápido",
+      "url": "https://swstarters.com/guides/summoners-war-speed-giants-guide/",
+      "como": "Peças na loja de Moedas Antigas (Loja > Troca > Moeda Antiga), por 500 moedas. O Silver Tail serve no lugar."
     }
   },
   "conteudos": {
     "gigantes_b12": [
-      { "monstro": "Sigmarus", "porque": "Entra no lugar do Teshar no primeiro time do guia e pode substituir o Kro A, que está abaixo das metas." },
-      { "monstro": "Kiel", "porque": "Completa o primeiro time do guia e entra no time rápido." },
-      { "monstro": "Julie", "porque": "Faz parte do time rápido." }
+      {
+        "monstro": "Sigmarus",
+        "porque": "Entra no lugar do Teshar no primeiro time do guia e pode substituir o Kro A, que está abaixo das metas."
+      },
+      {
+        "monstro": "Kiel",
+        "porque": "Completa o primeiro time do guia e entra no time rápido.",
+        "alternativas": [
+          "Himmel"
+        ]
+      },
+      {
+        "monstro": "Julie",
+        "porque": "Faz parte do time rápido."
+      },
+      {
+        "monstro": "Frodo",
+        "alternativas": [
+          "Silver Tail"
+        ],
+        "porque": "É o líder do time rápido; só vale a pena junto com os outros quatro."
+      }
     ],
     "dragoes_b12": [
-      { "monstro": "Spectra", "porque": "Está nos times testados e falta no seu." },
-      { "monstro": "Kiel", "porque": "É o dano do primeiro time do guia." }
+      {
+        "monstro": "Spectra",
+        "porque": "Está nos times testados e falta no seu."
+      },
+      {
+        "monstro": "Kiel",
+        "porque": "É o dano do primeiro time do guia.",
+        "alternativas": [
+          "Himmel"
+        ]
+      }
     ],
     "toa": [
-      { "monstro": "Spectra", "porque": "Faz parte do time sem gastar; hoje o Veromos ocupa o lugar dele." }
+      {
+        "monstro": "Spectra",
+        "porque": "Faz parte do time sem gastar; hoje o Veromos ocupa o lugar dele."
+      }
     ],
     "punisher_b12": [
-      { "monstro": "Julie", "porque": "Falta para completar o seu time." },
-      { "monstro": "Icaru", "porque": "Falta para completar o seu time." },
-      { "monstro": "Raoq", "porque": "Falta para completar o seu time." }
+      {
+        "monstro": "Raoq",
+        "porque": "Falta para completar o seu time."
+      },
+      {
+        "monstro": "Icaru",
+        "porque": "Falta para completar o seu time."
+      },
+      {
+        "monstro": "Julie",
+        "porque": "Falta para completar o seu time."
+      }
     ]
   }
 }
