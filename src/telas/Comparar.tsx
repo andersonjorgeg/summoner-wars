@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { Acao } from '../App'
-import { avaliar, escalar, metasDaVaga, monstroRef, normalizar } from '../comparar'
+import { avaliar, comTotal, escalar, metasDaVaga, monstroRef, normalizar } from '../comparar'
 import { CAMPOS, type Dados, type Meta, type Monstro, type Time, type Vaga } from '../tipos'
 
 const porcento = new Set(['taxa_crit', 'dano_crit', 'precisao', 'resistencia'])
@@ -96,6 +96,7 @@ function Cartao({ time, vaga, monstro, escalado, monstros, escolher, papel }: {
     <article className={monstro ? '' : 'ausente'}>
       <h2>{monstro?.nome ?? vaga.opcoes.join(' ou ')}{vaga.lider && <small> líder</small>}</h2>
       {!monstro && <p>Você não tem este monstro cadastrado.</p>}
+      {monstro && <Status monstro={monstro} />}
       {candidatos.length > 1 && (
         <label>
           Qual usar
@@ -119,7 +120,7 @@ function Cartao({ time, vaga, monstro, escalado, monstros, escolher, papel }: {
         </label>
       )}
       {metas.length === 0 ? (
-        <p className="sem">sem meta</p>
+        <p className="sem">sem meta: a fonte não dá números para este monstro</p>
       ) : (
         <ul>
           {metas.map((meta, i) => (
@@ -134,6 +135,29 @@ function Cartao({ time, vaga, monstro, escalado, monstros, escolher, papel }: {
       </p>
       {vaga.nota && <p className="nota">{vaga.nota}</p>}
     </article>
+  )
+}
+
+const STATUS = [
+  ['vel_total', 'VEL'], ['hp', 'HP'], ['atk', 'ATK'], ['def', 'DEF'],
+  ['taxa_crit', 'Taxa crít.'], ['dano_crit', 'Dano crít.'], ['precisao', 'Precisão'], ['resistencia', 'Resist.'],
+  ['vel_masmorra', 'Vel. masmorra'],
+] as const
+
+function Status({ monstro }: { monstro: Monstro }) {
+  const m = comTotal(monstro)
+  return (
+    <dl className="status">
+      {STATUS.filter(([campo]) => campo !== 'vel_masmorra' || m[campo] != null).map(([campo, nome]) => (
+        <div key={campo}>
+          <dt>{nome}</dt>
+          <dd>
+            {m[campo] ?? '?'}{m[campo] != null && porcento.has(campo) && '%'}
+            {campo === 'vel_total' && m.vel_base != null && !!m.vel_bonus && <small> {m.vel_base}+{m.vel_bonus}</small>}
+          </dd>
+        </div>
+      ))}
+    </dl>
   )
 }
 
