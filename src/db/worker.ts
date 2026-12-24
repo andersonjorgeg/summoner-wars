@@ -64,9 +64,6 @@ const metodos: Record<string, (arg: any) => unknown> = {
     repo.nomearCopias(db)
   },
   salvarPapel: ({ chave, papel }) => repo.salvarPapel(db, chave, papel),
-  salvarRuna: (r) => repo.salvarRuna(db, r),
-  excluirRuna: (id) => repo.excluirRuna(db, id),
-  importarRunas: ({ lista, substituir }) => repo.importarRunas(db, lista, substituir),
   exportar: () => pool.exportFile(ARQUIVO),
   importar: importarBanco,
 }

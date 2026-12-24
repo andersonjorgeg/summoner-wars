@@ -7,9 +7,6 @@ h2 { font-size: 1.1rem; margin: 1rem 0 0.5rem; }
 a { color: #8fc2ff; }
 label { display: block; margin: 0.75rem 0; font-size: 0.9rem; }
 input, select, button { font: inherit; font-size: 1rem; min-height: 2.75rem; border-radius: 0.5rem; border: 1px solid #5a4a38; background: #241c15; color: inherit; padding: 0.4rem 0.75rem; }
-textarea { font: inherit; font-size: 0.85rem; display: block; width: 100%; margin-top: 0.25rem; background: #241c15; color: inherit; border: 1px solid #5a4a38; border-radius: 0.5rem; padding: 0.5rem; }
-pre { font-size: 0.75rem; white-space: pre-wrap; overflow-wrap: anywhere; }
-summary { min-height: 2.75rem; cursor: pointer; }
 input, select { display: block; width: 100%; margin-top: 0.25rem; }
 input[type=file] { padding: 0.6rem; }
 input[readonly] { opacity: 0.7; }
@@ -41,5 +38,3 @@ nav [aria-current=page] { border-color: #f0b64a; color: #f0b64a; }
 .investir h3 { font-size: 0.9rem; margin: 0.75rem 0 0.25rem; color: #f0b64a; }
 .investir p { margin: 0.4rem 0; }
 .investir li strong { display: inline; }
-.sugestao { border-top: 1px solid #44372a; margin-top: 0.5rem; }
-.sugestao h3 { font-size: 0.9rem; color: #f0b64a; margin: 0.75rem 0 0.25rem; }

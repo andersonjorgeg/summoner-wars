@@ -1,5 +1,3 @@
-import type { Runa } from './runas'
-
 export const CAMPOS = {
   vel_base: 'Velocidade base',
   vel_bonus: 'Velocidade bônus',
@@ -12,9 +10,6 @@ export const CAMPOS = {
   dano_crit: 'Dano crítico',
   precisao: 'Precisão',
   resistencia: 'Resistência',
-  hp_base: 'HP base',
-  atk_base: 'ATK base',
-  def_base: 'DEF base',
 } as const
 
 export type Campo = keyof typeof CAMPOS
@@ -66,7 +61,6 @@ export type Conteudo = { id: string; nome: string; times: Time[]; regras: Record
 
 export type Dados = {
   monstros: Monstro[]
-  runas: Runa[]
   conteudos: Conteudo[]
   papeis: Record<string, string>
   atualizadoEm: string

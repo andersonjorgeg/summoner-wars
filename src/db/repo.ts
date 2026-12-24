@@ -1,5 +1,4 @@
 import { comTotal, normalizar } from '../comparar'
-import { validarRuna, type Runa } from '../runas'
 import { CAMPOS_NUMERICOS, type Dados, type Meta, type Monstro, type Time, type Vaga } from '../tipos'
 
 /** The slice of sqlite-wasm's oo1.DB used here. */
@@ -26,11 +25,7 @@ export function criarEsquema(db: Banco) {
       id INTEGER PRIMARY KEY, time_id TEXT, posicao INTEGER, campo TEXT, op TEXT, valor INTEGER,
       ref TEXT, tipo TEXT, aplica_a TEXT, fonte TEXT, data TEXT, url TEXT);
     CREATE TABLE IF NOT EXISTS config (chave TEXT PRIMARY KEY, valor TEXT NOT NULL);
-    CREATE TABLE IF NOT EXISTS runas (id INTEGER PRIMARY KEY, monstro TEXT NOT NULL, dados TEXT NOT NULL);
   `)
-  // Databases created by earlier versions lack the newer monster columns.
-  const colunas = new Set(linhas(db, 'PRAGMA table_info(monstros)').map((r) => r.name))
-  for (const c of CAMPOS_NUMERICOS) if (!colunas.has(c)) db.exec(`ALTER TABLE monstros ADD COLUMN ${c} INTEGER`)
 }
 
 const linhas = (db: Banco, sql: string, bind?: unknown[]): any[] =>
@@ -147,7 +142,6 @@ export function carregar(db: Banco): Dados {
     linhas(db, 'SELECT * FROM config').map((r) => [r.chave, r.valor]),
   )
   return {
-    runas: linhas(db, 'SELECT * FROM runas ORDER BY monstro, id').map((r): Runa => ({ ...JSON.parse(r.dados), id: r.id, monstro: r.monstro })),
     monstros: linhas(db, 'SELECT * FROM monstros ORDER BY nome COLLATE NOCASE, id') as Monstro[],
     conteudos: linhas(db, 'SELECT * FROM conteudos ORDER BY ordem').map((c) => {
       const doConteudo = times.filter((t) => t.conteudo_id === c.id)
@@ -180,8 +174,6 @@ export function salvarMonstro(db: Banco, monstro: Monstro) {
   const limpo = validarMonstro(monstro)
   if (monstro.id == null) return inserir(db, 'monstros', limpo)
   const colunas = Object.keys(limpo)
-  // Runes point to their monster by name, so a rename takes them along.
-  db.exec({ sql: 'UPDATE runas SET monstro = ? WHERE monstro = (SELECT nome FROM monstros WHERE id = ?)', bind: [limpo.nome, monstro.id] })
   db.exec({
     sql: `UPDATE monstros SET ${colunas.map((c) => `${c} = ?`).join(', ')} WHERE id = ?`,
     bind: [...Object.values(limpo), monstro.id],
@@ -190,38 +182,6 @@ export function salvarMonstro(db: Banco, monstro: Monstro) {
 
 export function excluirMonstro(db: Banco, id: number) {
   db.exec({ sql: 'DELETE FROM monstros WHERE id = ?', bind: [id] })
-}
-
-function gravarRuna(db: Banco, runa: Runa, id?: number) {
-  const { monstro, id: _, ...dados } = runa
-  if (monstro) {
-    if (!linhas(db, 'SELECT 1 FROM monstros WHERE nome = ?', [monstro]).length)
-      throw new Error(`Não há monstro chamado "${monstro}" no cadastro.`)
-    const ocupado = linhas(db, 'SELECT id, dados FROM runas WHERE monstro = ?', [monstro])
-      .some((r) => r.id !== id && JSON.parse(r.dados).espaco === runa.espaco)
-    if (ocupado) throw new Error(`${monstro} já tem uma runa no espaço ${runa.espaco}.`)
-  }
-  const linha = { monstro, dados: JSON.stringify(dados) }
-  if (id == null) return inserir(db, 'runas', linha)
-  db.exec({ sql: 'UPDATE runas SET monstro = ?, dados = ? WHERE id = ?', bind: [linha.monstro, linha.dados, id] })
-}
-
-export function salvarRuna(db: Banco, runa: Runa) {
-  gravarRuna(db, validarRuna(runa), runa.id)
-}
-
-export function excluirRuna(db: Banco, id: number) {
-  db.exec({ sql: 'DELETE FROM runas WHERE id = ?', bind: [id] })
-}
-
-/** All or nothing: one bad rune leaves the database as it was. */
-export function importarRunas(db: Banco, lista: unknown, substituir: boolean) {
-  if (!Array.isArray(lista) || !lista.length) throw new Error('Não há uma lista "runas" com itens.')
-  const limpas = lista.map(validarRuna)
-  db.transaction(() => {
-    if (substituir) db.exec('DELETE FROM runas')
-    for (const r of limpas) gravarRuna(db, r)
-  })
 }
 
 /** Replaces the whole monster list; validates everything before deleting anything. */
@@ -243,6 +203,6 @@ export function conferirBanco(db: Banco) {
   if (linhas(db, 'PRAGMA integrity_check')[0].integrity_check !== 'ok') throw new Error('O arquivo está corrompido.')
   const tabelas = new Set(linhas(db, `SELECT name FROM sqlite_master WHERE type = 'table'`).map((r) => r.name))
   const colunas = new Set(linhas(db, 'PRAGMA table_info(monstros)').map((r) => r.name))
-  if (!TABELAS.every((t) => tabelas.has(t)) || !['id', 'nome', 'runas', ...CAMPOS_NUMERICOS.filter((c) => !c.endsWith('_base') || c === 'vel_base')].every((c) => colunas.has(c)))
+  if (!TABELAS.every((t) => tabelas.has(t)) || !['id', 'nome', 'runas', ...CAMPOS_NUMERICOS].every((c) => colunas.has(c)))
     throw new Error('Este arquivo não é um backup do SW Runas.')
 }
