@@ -3,9 +3,10 @@ import { chamar } from './db/cliente'
 import { Backup } from './telas/Backup'
 import { Comparar } from './telas/Comparar'
 import { Monstros } from './telas/Monstros'
+import { Runas } from './telas/Runas'
 import type { Dados } from './tipos'
 
-const ABAS = { comparar: 'Comparar', monstros: 'Monstros', backup: 'Backup' } as const
+const ABAS = { comparar: 'Comparar', monstros: 'Monstros', runas: 'Runas', backup: 'Backup' } as const
 
 export type Acao = (metodo: string, arg?: unknown) => Promise<boolean>
 
@@ -57,6 +58,7 @@ export function App() {
         {erro && <p className="erro" role="alert">{erro}</p>}
         {aba === 'comparar' && <Comparar dados={dados} acao={acao} />}
         {aba === 'monstros' && <Monstros monstros={dados.monstros} acao={acao} />}
+        {aba === 'runas' && <Runas runas={dados.runas} monstros={dados.monstros} acao={acao} />}
         {aba === 'backup' && <Backup acao={acao} persistente={persistente} />}
       </main>
       <nav>

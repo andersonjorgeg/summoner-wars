@@ -1,10 +1,11 @@
 import sqlite3InitModule from '@sqlite.org/sqlite-wasm'
 import { beforeAll, describe, expect, it } from 'vitest'
 import { aFaltar, aplica, avaliar, escalar, metasDaVaga, monstroRef, normalizar, posicaoDoLider } from './comparar'
-import { carregar, conferirBanco, criarEsquema, nomearCopias, salvarMonstro, semear, substituirMonstros, validarMonstro } from './db/repo'
+import { carregar, conferirBanco, criarEsquema, nomearCopias, salvarMonstro, semear, substituirMonstros, validarMonstro, importarRunas } from './db/repo'
 import investirJson from './investir.json'
 import metasJson from './metas.json'
 import regrasJson from './regras.json'
+import { sugerirTrocas, type Runa } from './runas'
 import { CAMPOS_NUMERICOS, type Dados, type Monstro } from './tipos'
 
 let sqlite3: any
@@ -179,5 +180,50 @@ describe('minhas regras', () => {
     nomearCopias(db)
     nomearCopias(db)
     expect(carregar(db).monstros.map((m) => [m.nome, m.hp])).toEqual([['Kro A', 13683], ['Kro B', 15217]])
+  })
+})
+
+describe('runas', () => {
+  const runa = (id: number, espaco: number, tipo: string, valor: number, extra: Partial<Runa> = {}) =>
+    ({ id, espaco, conjunto: 'Will', estrelas: 6, nivel: 12, principal: { tipo, valor }, inato: null, subs: [], monstro: '', ...extra }) as Runa
+  const kro = monstro('Kro A', { hp: 13000, hp_base: 10000, atk: 900, atk_base: 700, def: 600, def_base: 500, vel_total: 150, vel_base: 100, precisao: 10 })
+  const equipadas = [['atk', 100], ['vel', 30], ['def', 100], ['hp_pct', 20], ['hp', 1000], ['atk_pct', 20]].map(([t, v], i) =>
+    runa(i + 1, i + 1, t as string, v as number, { monstro: 'Kro A' }))
+  const goal = (campo: string, valor: number) => ({ campo, valor, op: 'gte', tipo: 'recomendado', ref: null }) as any
+
+  it('troca só o necessário e calcula % sobre a base', () => {
+    const melhor = runa(7, 6, 'precisao', 40)
+    const s = sugerirTrocas(kro, [goal('precisao', 45), goal('hp', 13000)], [...equipadas, melhor], [melhor])
+    expect(s).toMatchObject({ status: 'troca', atende: true, trocas: [{ entra: { id: 7 }, sai: { id: 6 } }] })
+  })
+  it('monta um conjunto para usar o bônus', () => {
+    const energia = [runa(8, 4, 'hp_pct', 20, { conjunto: 'Energy' }), runa(9, 5, 'hp', 1000, { conjunto: 'Energy' })]
+    const s = sugerirTrocas(kro, [goal('hp', 14500)], [...equipadas, ...energia], energia)
+    expect(s).toMatchObject({ atende: true, efeito: [{ campo: 'hp', antes: 13000, depois: 14500, alvo: 14500 }] })
+  })
+  it('não quebra uma meta já atingida', () => {
+    const lenta = runa(10, 2, 'hp_pct', 50)
+    expect(sugerirTrocas(kro, [goal('hp', 15000), goal('vel_total', 150)], [...equipadas, lenta], [lenta])).toEqual({ status: 'sem_troca' })
+  })
+  it('sem as 6 runas ou sem status base, pede o que falta', () => {
+    expect(sugerirTrocas(kro, [goal('hp', 20000)], [], [])).toMatchObject({ status: 'incompleto' })
+    expect(sugerirTrocas({ ...kro, hp_base: null }, [goal('hp', 20000)], equipadas, [])).toMatchObject({ status: 'incompleto' })
+    expect(sugerirTrocas(kro, [goal('hp', 10000)], equipadas, [])).toBeNull()
+  })
+  it('importa tudo ou nada', () => {
+    const db = novoBanco()
+    salvarMonstro(db, monstro('Kro A'))
+    importarRunas(db, [runa(1, 1, 'atk', 100, { monstro: 'Kro A' })], false)
+    expect(() => importarRunas(db, [runa(2, 2, 'vel', 30), runa(3, 1, 'atk', 90, { monstro: 'Kro A' })], false)).toThrow('espaço 1')
+    expect(() => importarRunas(db, [runa(2, 4, 'vel', 30)], true)).toThrow('não aceita')
+    expect(carregar(db).runas).toHaveLength(1)
+  })
+  it('banco antigo ganha as colunas novas', () => {
+    const db = novoBanco()
+    db.exec('ALTER TABLE monstros DROP COLUMN hp_base; DROP TABLE runas')
+    conferirBanco(db)
+    criarEsquema(db)
+    salvarMonstro(db, monstro('Fran', { hp_base: 9000 }))
+    expect(carregar(db).monstros[0].hp_base).toBe(9000)
   })
 })

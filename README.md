@@ -33,3 +33,7 @@ Ficam em `src/metas.json` (guias) e `src/regras.json` (times e regras próprias,
 mesmos monstros). São recarregadas a cada abertura e atualizá-las não altera os status cadastrados.
 Duas cópias chamadas "Kro" são renomeadas para "Kro A" e "Kro B".
 O quadro **Onde investir** usa `src/investir.json` (quem conseguir e como).
+
+## Runas
+
+Na aba Runas, cadastre uma a uma ou cole/importe um JSON (o formato está na própria aba). Na tela Comparar, o app sugere trocas para monstros com status base e 6 runas cadastradas. A busca é aproximada (`src/runas.ts`).

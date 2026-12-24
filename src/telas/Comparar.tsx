@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import type { Acao } from '../App'
 import { avaliar, comTotal, escalar, especie, metasDaVaga, monstroRef, normalizar, posicaoDoLider } from '../comparar'
+import { sugerirTrocas, type Sugestao as TipoSugestao } from '../runas'
 import { Investir } from './Investir'
+import { Sugestao } from './Sugestao'
 import { CAMPOS, type Dados, type Meta, type Monstro, type Time, type Vaga } from '../tipos'
 
 const porcento = new Set(['taxa_crit', 'dano_crit', 'precisao', 'resistencia'])
@@ -28,6 +30,19 @@ export function Comparar({ dados, acao }: { dados: Dados; acao: Acao }) {
   const escalado = escalar(time, dados.monstros, doTime)
   const usaPapel = time.metasGerais.some((m) => m.aplica_a?.startsWith('papel'))
   const usaMasmorra = time.membros.some((v) => v.metas.some((m) => m.campo === 'vel_masmorra'))
+
+  // One rune goes to one monster only, and nothing is taken from the team being built.
+  const noTime = new Set([...escalado.values()].map((m) => m.nome))
+  let livres = dados.runas.filter((r) => !noTime.has(r.monstro))
+  const sugestoes = new Map<number, TipoSugestao>()
+  for (const vaga of time.membros) {
+    const m = escalado.get(vaga.posicao)
+    if (!m) continue
+    const s = sugerirTrocas(m, metasDaVaga(time, vaga, conteudo.regras, m.nome), dados.runas, livres)
+    if (!s) continue
+    sugestoes.set(vaga.posicao, s)
+    if (s.status === 'troca') livres = livres.filter((r) => !s.trocas.some((t) => t.entra.id === r.id))
+  }
 
   const tenho = (t: Time) => `${escalar(t, dados.monstros).size}/${t.membros.length}`
 
@@ -76,6 +91,7 @@ export function Comparar({ dados, acao }: { dados: Dados; acao: Acao }) {
           monstro={escalado.get(vaga.posicao)}
           escalado={escalado}
           monstros={dados.monstros}
+          sugestao={sugestoes.get(vaga.posicao)}
           escolher={(id) => setEscolhas({ ...escolhas, [`${time.id}:${vaga.posicao}`]: id })}
           papel={usaPapel ? (papel) => acao('salvarPapel', { chave: `${time.id}:${vaga.posicao}`, papel }) : undefined}
         />
@@ -84,7 +100,7 @@ export function Comparar({ dados, acao }: { dados: Dados; acao: Acao }) {
   )
 }
 
-function Cartao({ time, regras, lider, vaga, monstro, escalado, monstros, escolher, papel }: {
+function Cartao({ time, regras, lider, vaga, monstro, escalado, monstros, sugestao, escolher, papel }: {
   time: Time
   regras: Record<string, Meta[]>
   lider: boolean
@@ -92,6 +108,7 @@ function Cartao({ time, regras, lider, vaga, monstro, escalado, monstros, escolh
   monstro?: Monstro
   escalado: Map<number, Monstro>
   monstros: Monstro[]
+  sugestao?: TipoSugestao
   escolher: (id: number) => void
   papel?: (papel: string) => void
 }) {
@@ -138,6 +155,7 @@ function Cartao({ time, regras, lider, vaga, monstro, escalado, monstros, escolh
           ))}
         </ul>
       )}
+      {sugestao && <Sugestao sugestao={sugestao} />}
       <p className="runas">
         {vaga.runas.join(' ou ')}
         {vaga.principais.length > 0 && <> · 2/4/6: {vaga.principais.join(' / ')}</>}
