@@ -1,0 +1,164 @@
+import { useState } from 'react'
+import type { Acao } from '../App'
+import { avaliar, escalar, metasDaVaga, monstroRef, normalizar } from '../comparar'
+import { CAMPOS, type Dados, type Meta, type Monstro, type Time, type Vaga } from '../tipos'
+
+const porcento = new Set(['taxa_crit', 'dano_crit', 'precisao', 'resistencia'])
+const nomeCampo = (m: Meta) => (m.campo === 'vel_bonus' ? 'Velocidade bônus' : CAMPOS[m.campo])
+
+export function Comparar({ dados, acao }: { dados: Dados; acao: Acao }) {
+  const [conteudoId, setConteudo] = useState(() => localStorage.getItem('conteudo') ?? '')
+  const [timeId, setTime] = useState(() => localStorage.getItem('time') ?? '')
+  const [escolhas, setEscolhas] = useState<Record<string, number>>({})
+
+  const conteudo = dados.conteudos.find((c) => c.id === conteudoId) ?? dados.conteudos[0]
+  const base = conteudo.times.find((t) => t.id === timeId) ?? conteudo.times[0]
+  // Roles edited by the user replace the ones from the goals file.
+  const time: Time = {
+    ...base,
+    membros: base.membros.map((v) => ({ ...v, papel: dados.papeis[`${base.id}:${v.posicao}`] ?? v.papel })),
+  }
+  const doTime = Object.fromEntries(
+    time.membros.flatMap((v) => {
+      const id = escolhas[`${time.id}:${v.posicao}`]
+      return id == null ? [] : [[v.posicao, id]]
+    }),
+  )
+  const escalado = escalar(time, dados.monstros, doTime)
+  const usaPapel = time.metasGerais.some((m) => m.aplica_a?.startsWith('papel'))
+  const usaMasmorra = time.membros.some((v) => v.metas.some((m) => m.campo === 'vel_masmorra'))
+
+  const tenho = (t: Time) => `${escalar(t, dados.monstros).size}/${t.membros.length}`
+
+  return (
+    <>
+      <label>
+        Conteúdo
+        <select value={conteudo.id} onChange={(e) => { setConteudo(e.target.value); localStorage.setItem('conteudo', e.target.value) }}>
+          {dados.conteudos.map((c) => <option key={c.id} value={c.id}>{c.nome}</option>)}
+        </select>
+      </label>
+      <label>
+        Time
+        <select value={time.id} onChange={(e) => { setTime(e.target.value); localStorage.setItem('time', e.target.value) }}>
+          {conteudo.times.map((t) => <option key={t.id} value={t.id}>{t.nome} (você tem {tenho(t)})</option>)}
+        </select>
+      </label>
+
+      <section className="info">
+        {time.observacao && <p>{time.observacao}</p>}
+        <p>
+          <a href={time.url} target="_blank" rel="noreferrer">{time.fonte}</a> · {time.data}
+          {time.tempo_medio_s != null && <> · tempo médio da fonte: {time.tempo_medio_s} s</>}
+        </p>
+        {!time.avulsos && <p>{time.ordem_de_turno ? 'A ordem abaixo é a ordem de turno.' : 'A ordem de turno não importa.'}</p>}
+        {usaMasmorra && (
+          <p className="aviso">
+            “Na masmorra” é a velocidade da tela de time da masmorra, não a do monstro. No guia de Gigantes ela fica 15 a 16
+            pontos acima da tela de runas. O guia não diz se inclui torres e líder.
+          </p>
+        )}
+        <p>Metas vindas do seu arquivo de {dados.atualizadoEm.split('-').reverse().join('/')}; o app não as confere nos sites.</p>
+      </section>
+
+      {time.membros.map((vaga) => (
+        <Cartao
+          key={`${time.id}:${vaga.posicao}`}
+          time={time}
+          vaga={vaga}
+          monstro={escalado.get(vaga.posicao)}
+          escalado={escalado}
+          monstros={dados.monstros}
+          escolher={(id) => setEscolhas({ ...escolhas, [`${time.id}:${vaga.posicao}`]: id })}
+          papel={usaPapel ? (papel) => acao('salvarPapel', { chave: `${time.id}:${vaga.posicao}`, papel }) : undefined}
+        />
+      ))}
+    </>
+  )
+}
+
+function Cartao({ time, vaga, monstro, escalado, monstros, escolher, papel }: {
+  time: Time
+  vaga: Vaga
+  monstro?: Monstro
+  escalado: Map<number, Monstro>
+  monstros: Monstro[]
+  escolher: (id: number) => void
+  papel?: (papel: string) => void
+}) {
+  const metas = metasDaVaga(time, vaga)
+  const nomesEmOutras = new Set([...escalado].filter(([p]) => p !== vaga.posicao).map(([, m]) => normalizar(m.nome)))
+  const candidatos = monstros.filter(
+    (m) => vaga.opcoes.some((o) => normalizar(o) === normalizar(m.nome)) && !nomesEmOutras.has(normalizar(m.nome)),
+  )
+
+  return (
+    <article className={monstro ? '' : 'ausente'}>
+      <h2>{monstro?.nome ?? vaga.opcoes.join(' ou ')}{vaga.lider && <small> líder</small>}</h2>
+      {!monstro && <p>Você não tem este monstro cadastrado.</p>}
+      {candidatos.length > 1 && (
+        <label>
+          Qual usar
+          <select value={monstro?.id} onChange={(e) => escolher(Number(e.target.value))}>
+            {candidatos.map((m) => (
+              <option key={m.id} value={m.id}>
+                {m.nome} · vel {m.vel_total ?? '?'} · ATK {m.atk ?? '?'} · TC {m.taxa_crit ?? '?'}% · DC {m.dano_crit ?? '?'}%
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+      {papel && (
+        <label>
+          Papel
+          <select value={vaga.papel ?? ''} onChange={(e) => papel(e.target.value)}>
+            <option value="dano">dano</option>
+            <option value="debuffer">debuffer</option>
+            <option value="healer">healer</option>
+          </select>
+        </label>
+      )}
+      {metas.length === 0 ? (
+        <p className="sem">sem meta</p>
+      ) : (
+        <ul>
+          {metas.map((meta, i) => (
+            <Linha key={i} meta={meta} monstro={monstro} outro={monstroRef(time, escalado, meta.ref)} />
+          ))}
+        </ul>
+      )}
+      <p className="runas">
+        {vaga.runas.join(' ou ')}
+        {vaga.principais.length > 0 && <> · 2/4/6: {vaga.principais.join(' / ')}</>}
+        {monstro?.runas && <><br />Suas runas: {monstro.runas}</>}
+      </p>
+      {vaga.nota && <p className="nota">{vaga.nota}</p>}
+    </article>
+  )
+}
+
+function Linha({ meta, monstro, outro }: { meta: Meta; monstro?: Monstro; outro: Monstro | null }) {
+  const un = porcento.has(meta.campo) ? '%' : ''
+  const alvo =
+    meta.op === 'igual_a' ? `igual a ${meta.ref}` : meta.op === 'maior_que' ? `maior que ${meta.ref}` : `${meta.valor}${un}`
+  const r = monstro ? avaliar(meta, monstro, outro) : null
+  const leve = meta.tipo === 'recomendado'
+
+  let classe = 'ref'
+  let texto = ''
+  if (r?.status === 'ok') [classe, texto] = ['ok', `OK (${r.atual}${un})`]
+  else if (r?.status === 'falta') [classe, texto] = [leve ? 'leve' : 'falta', `${leve ? 'sugestão: ' : ''}faltam ${r.falta}${un} (tem ${r.atual}${un})`]
+  else if (r?.status === 'diferente') [classe, texto] = [leve ? 'leve' : 'falta', `tem ${r.atual}, precisa ser ${r.alvo}`]
+  else if (r?.status === 'informe') [classe, texto] = ['leve', `informe o valor${r.quem === monstro!.nome ? '' : ` de ${r.quem}`}`]
+  else if (r?.status === 'referencia') texto = `só referência${r.atual == null ? '' : ` (tem ${r.atual}${un})`}`
+
+  return (
+    <li>
+      <span>{nomeCampo(meta)}: {alvo}</span>
+      {texto && <strong className={classe}>{texto}</strong>}
+      <small>
+        {meta.tipo === 'minimo' ? 'mínimo' : meta.tipo} · <a href={meta.url} target="_blank" rel="noreferrer">{meta.fonte}</a> · {meta.data}
+      </small>
+    </li>
+  )
+}
