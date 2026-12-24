@@ -31,7 +31,7 @@
   {
    "id": "gigantes_b12",
    "nome": "Gigantes B12",
-   "nota": "Metas gerais recomendadas, não obrigatórias. Time montado por sugestão, ainda não testado.",
+   "nota": "Metas gerais recomendadas, não obrigatórias. Time montado por sugestão, ainda não testado. As funções foram classificadas por quem montou o app.",
    "time": [
     "Veromos",
     "Loren",
@@ -60,7 +60,9 @@
        "fonte": "gig"
       }
      ],
-     "obs": ""
+     "obs": "Líder: o guia manda usar o Veromos quando o Kro é o dano.",
+     "funcao": "Suporte: limpa efeitos negativos e atordoa",
+     "lider": true
     },
     {
      "monstro": "Loren",
@@ -82,7 +84,8 @@
        "fonte": "gig"
       }
      ],
-     "obs": ""
+     "obs": "",
+     "funcao": "Debuffer: atrasa o inimigo e quebra defesa"
     },
     {
      "monstro": "Fran",
@@ -99,7 +102,8 @@
        "fonte": "gig"
       }
      ],
-     "obs": "Cura o time; precisão não é exigida aqui."
+     "obs": "Cura o time; precisão não é exigida aqui.",
+     "funcao": "Cura"
     },
     {
      "monstro": "Shannon",
@@ -121,7 +125,8 @@
        "fonte": "gig"
       }
      ],
-     "obs": ""
+     "obs": "",
+     "funcao": "Debuffer"
     },
     {
      "monstro": "Kro A",
@@ -138,14 +143,15 @@
        "fonte": "gig"
       }
      ],
-     "obs": ""
+     "obs": "",
+     "funcao": "Dano"
     }
    ]
   },
   {
    "id": "dragoes_b12",
    "nome": "Dragões B12",
-   "nota": "Metas gerais recomendadas. Time montado por sugestão, sem o Spectra dos times testados.",
+   "nota": "Metas gerais recomendadas. Time montado por sugestão, sem o Spectra dos times testados. As funções foram classificadas por quem montou o app.",
    "time": [
     "Verdehile",
     "Loren",
@@ -164,7 +170,9 @@
        "fonte": "drag"
       }
      ],
-     "obs": "Taxa crítica alta."
+     "obs": "Taxa crítica alta. Líder: o mesmo do primeiro time de Dragões do guia.",
+     "funcao": "Suporte: aumenta a barra de ataque do time",
+     "lider": true
     },
     {
      "monstro": "Loren",
@@ -186,7 +194,8 @@
        "fonte": "drag"
       }
      ],
-     "obs": ""
+     "obs": "",
+     "funcao": "Debuffer: atrasa o inimigo e quebra defesa"
     },
     {
      "monstro": "Veromos",
@@ -208,7 +217,8 @@
        "fonte": "drag"
       }
      ],
-     "obs": ""
+     "obs": "",
+     "funcao": "Suporte: limpa efeitos negativos e atordoa"
     },
     {
      "monstro": "Fran",
@@ -225,7 +235,8 @@
        "fonte": "drag"
       }
      ],
-     "obs": ""
+     "obs": "",
+     "funcao": "Cura"
     },
     {
      "monstro": "Shannon",
@@ -247,14 +258,15 @@
        "fonte": "drag"
       }
      ],
-     "obs": "Classificado aqui como debuffer."
+     "obs": "Classificado aqui como debuffer.",
+     "funcao": "Debuffer"
     }
    ]
   },
   {
    "id": "toa",
    "nome": "Torre (ToA / ToA Hard)",
-   "nota": "Veromos entra no lugar do Spectra por sugestão. Onde as duas fontes divergem, vale a de 2026.",
+   "nota": "Veromos entra no lugar do Spectra por sugestão. Onde as duas fontes divergem, vale a de 2026. As funções foram classificadas por quem montou o app.",
    "time": [
     "Tyron",
     "Loren",
@@ -288,19 +300,23 @@
        "fonte": "toa25"
       }
      ],
-     "obs": "Líder."
+     "obs": "Líder.",
+     "funcao": "Controle",
+     "lider": true
     },
     {
      "monstro": "Loren",
      "runas": "Violent ou Swift; VEL / HP% / HP%",
      "metas": [],
-     "obs": "Precisão nos substatus; sem número na fonte."
+     "obs": "Precisão nos substatus; sem número na fonte.",
+     "funcao": "Debuffer: atrasa o inimigo e quebra defesa"
     },
     {
      "monstro": "Fran",
      "runas": "Swift ou Violent; VEL / HP% / HP%",
      "metas": [],
-     "obs": "Sem meta numérica."
+     "obs": "Sem meta numérica.",
+     "funcao": "Cura"
     },
     {
      "monstro": "Verdehile",
@@ -327,7 +343,8 @@
        "fonte": "toa25"
       }
      ],
-     "obs": ""
+     "obs": "",
+     "funcao": "Suporte: aumenta a barra de ataque do time"
     },
     {
      "monstro": "Veromos",
@@ -354,7 +371,8 @@
        "fonte": "toa25"
       }
      ],
-     "obs": ""
+     "obs": "",
+     "funcao": "Suporte: limpa efeitos negativos e atordoa"
     },
     {
      "monstro": "Shannon",
@@ -381,7 +399,8 @@
        "fonte": "toa25"
       }
      ],
-     "obs": "Opção reserva."
+     "obs": "Opção reserva.",
+     "funcao": "Debuffer"
     },
     {
      "monstro": "Lushen",
@@ -408,14 +427,15 @@
        "fonte": "toa25"
       }
      ],
-     "obs": "Opção reserva."
+     "obs": "Opção reserva.",
+     "funcao": "Dano em área"
     }
    ]
   },
   {
    "id": "punisher_b12",
    "nome": "Punisher's Crypt Abyss Hard",
-   "nota": "Time incompleto: faltam Julie, Icaru e Raoq. O Icares não substitui o Icaru.",
+   "nota": "Time incompleto: faltam Julie, Icaru e Raoq. O Icares não substitui o Icaru. As funções foram classificadas por quem montou o app. As suas fontes não indicam o líder deste time.",
    "time": [
     "Eirgar",
     "Kro B"
@@ -431,7 +451,8 @@
        "fonte": "pc"
       }
      ],
-     "obs": ""
+     "obs": "",
+     "funcao": "Dano"
     },
     {
      "monstro": "Kro B",
@@ -443,7 +464,8 @@
        "fonte": "pc"
       }
      ],
-     "obs": ""
+     "obs": "",
+     "funcao": "Dano"
     }
    ]
   }

@@ -104,7 +104,7 @@ export function semear(db: Banco, json: any, regras?: any) {
       const membro = (nome: string) => {
         const item = c.itens.find((x: any) => x.monstro === nome)
         return {
-          opcoes: [nome], runas: [item.runas], nota: item.obs,
+          opcoes: [nome], runas: [item.runas], nota: item.obs, papel: item.funcao, lider: item.lider,
           metas: item.metas.map((m: any) => ({
             campo: m.campo === 'vel' ? 'vel_total' : m.campo, valor: m.valor, fonte: m.fonte, op: 'gte', tipo: 'recomendado',
           })),

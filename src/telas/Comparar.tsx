@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { Acao } from '../App'
-import { avaliar, comTotal, escalar, especie, metasDaVaga, monstroRef, normalizar } from '../comparar'
+import { avaliar, comTotal, escalar, especie, metasDaVaga, monstroRef, normalizar, posicaoDoLider } from '../comparar'
 import { CAMPOS, type Dados, type Meta, type Monstro, type Time, type Vaga } from '../tipos'
 
 const porcento = new Set(['taxa_crit', 'dano_crit', 'precisao', 'resistencia'])
@@ -69,6 +69,7 @@ export function Comparar({ dados, acao }: { dados: Dados; acao: Acao }) {
           time={time}
           regras={conteudo.regras}
           vaga={vaga}
+          lider={vaga.posicao === posicaoDoLider(time, escalado)}
           monstro={escalado.get(vaga.posicao)}
           escalado={escalado}
           monstros={dados.monstros}
@@ -80,9 +81,10 @@ export function Comparar({ dados, acao }: { dados: Dados; acao: Acao }) {
   )
 }
 
-function Cartao({ time, regras, vaga, monstro, escalado, monstros, escolher, papel }: {
+function Cartao({ time, regras, lider, vaga, monstro, escalado, monstros, escolher, papel }: {
   time: Time
   regras: Record<string, Meta[]>
+  lider: boolean
   vaga: Vaga
   monstro?: Monstro
   escalado: Map<number, Monstro>
@@ -98,7 +100,8 @@ function Cartao({ time, regras, vaga, monstro, escalado, monstros, escolher, pap
 
   return (
     <article className={monstro ? '' : 'ausente'}>
-      <h2>{monstro?.nome ?? vaga.opcoes.join(' ou ')}{vaga.lider && <small> líder</small>}</h2>
+      <h2>{monstro?.nome ?? vaga.opcoes.join(' ou ')}{lider && <span className="lider">★ Líder</span>}</h2>
+      {!papel && vaga.papel && <p className="funcao">{vaga.papel}</p>}
       {!monstro && <p>Você não tem este monstro cadastrado.</p>}
       {monstro && <Status monstro={monstro} />}
       {candidatos.length > 1 && (

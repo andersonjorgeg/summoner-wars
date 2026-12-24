@@ -104,3 +104,11 @@ export function monstroRef(time: Time, escalado: Map<number, Monstro>, nome: str
   const vaga = time.membros.find((v) => v.opcoes.some((o) => normalizar(o) === normalizar(nome)))
   return vaga ? (escalado.get(vaga.posicao) ?? null) : null
 }
+
+export function posicaoDoLider(time: Time, escalado: Map<number, Monstro>): number | undefined {
+  // The beginner Giants guide moves leadership to Veromos when Kro or Naomi replaces Teshar.
+  const dano = escalado.get(0)
+  if (time.id === 'gig_inicial' && dano && ['kro', 'naomi'].includes(especie(dano.nome)))
+    return time.membros.find((v) => v.opcoes.includes('Veromos'))?.posicao
+  return time.membros.find((v) => v.lider)?.posicao
+}

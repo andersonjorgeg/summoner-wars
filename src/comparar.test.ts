@@ -1,6 +1,6 @@
 import sqlite3InitModule from '@sqlite.org/sqlite-wasm'
 import { beforeAll, describe, expect, it } from 'vitest'
-import { aplica, avaliar, escalar, metasDaVaga, monstroRef, normalizar } from './comparar'
+import { aplica, avaliar, escalar, metasDaVaga, monstroRef, normalizar, posicaoDoLider } from './comparar'
 import { carregar, conferirBanco, criarEsquema, nomearCopias, salvarMonstro, semear, substituirMonstros, validarMonstro } from './db/repo'
 import metasJson from './metas.json'
 import regrasJson from './regras.json'
@@ -148,6 +148,18 @@ describe('minhas regras', () => {
     const metas = metasDaVaga(t, vaga('drag_facil', 'Loren'), c.regras, 'Loren')
     expect(metas.map((m) => [m.campo, m.valor])).toEqual([['vel_bonus', 126], ['precisao', 75]])
     expect(c.regras[normalizar('Fran')].map((m) => m.campo)).toEqual(['hp', 'vel_total'])
+  })
+  it('marca o líder de cada time', () => {
+    const lider = (conteudoId: string, timeId: string) => {
+      const t = dados.conteudos.find((c) => c.id === conteudoId)!.times.find((x) => x.id === timeId)!
+      const p = posicaoDoLider(t, escalar(t, meus))
+      return p === undefined ? null : t.membros[p].opcoes[0]
+    }
+    expect(lider('gigantes_b12', 'gigantes_b12_meu')).toBe('Veromos')
+    expect(lider('gigantes_b12', 'gig_inicial')).toBe('Veromos')
+    expect(lider('dragoes_b12', 'dragoes_b12_meu')).toBe('Verdehile')
+    expect(lider('toa', 'toa_meu')).toBe('Tyron')
+    expect(lider('punisher_b12', 'punisher_b12_meu')).toBeNull()
   })
   it('nomeia os dois Kro como A e B', () => {
     const db = novoBanco()
