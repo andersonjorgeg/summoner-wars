@@ -22,7 +22,9 @@ export type Meta = {
   op: 'gte' | 'igual_a' | 'maior_que'
   valor: number | null
   ref: string | null
-  tipo: 'minimo' | 'recomendado' | 'exemplo'
+  tipo: 'minimo' | 'recomendado' | 'exemplo' | 'guia' | 'sugestao'
+  /** Set on the user's own goals: they always count, even the "exemplo" ones. */
+  minha?: boolean
   aplica_a: string | null
   fonte: string
   data: string
@@ -57,11 +59,14 @@ export type Time = {
 }
 
 /** `regras`: the user's own goals for this content, by normalized monster name. */
-export type Conteudo = { id: string; nome: string; times: Time[]; regras: Record<string, Meta[]> }
+export type Chefe = { elemento_chefe: string; pontos_fortes: string[]; pontos_fracos: string[]; evitar: string[] }
+export type Conteudo = { id: string; nome: string; chefe: Chefe | null; times: Time[]; regras: Record<string, Meta[]> }
+export type Obter = { nome: string; grupo: string; como: string }
 
 export type Dados = {
   monstros: Monstro[]
   conteudos: Conteudo[]
+  obter: Obter[]
   papeis: Record<string, string>
   atualizadoEm: string
 }

@@ -1,8 +1,9 @@
 import sqlite3InitModule from '@sqlite.org/sqlite-wasm'
 import { beforeAll, describe, expect, it } from 'vitest'
-import { aFaltar, aplica, avaliar, escalar, metasDaVaga, monstroRef, normalizar, posicaoDoLider } from './comparar'
-import { carregar, conferirBanco, criarEsquema, nomearCopias, salvarMonstro, semear, substituirMonstros, validarMonstro } from './db/repo'
+import { aFaltar, aplica, avaliar, editarStatus, progresso, pronto, escalar, metasDaVaga, monstroRef, normalizar, posicaoDoLider } from './comparar'
+import { carregar, conferirBanco, criarEsquema, nomearCopias, salvarMonstro, semear, substituirMonstros, validarMonstro, consegui, semearObter } from './db/repo'
 import investirJson from './investir.json'
+import mobsJson from './mobs.json'
 import metasJson from './metas.json'
 import regrasJson from './regras.json'
 import { CAMPOS_NUMERICOS, type Dados, type Monstro } from './tipos'
@@ -93,7 +94,7 @@ describe('banco', () => {
     semear(db, metasJson, regrasJson)
     const d = carregar(db)
     expect(d.monstros).toMatchObject([{ nome: 'Loren', vel_total: 219 }])
-    expect(d.conteudos).toHaveLength(4)
+    expect(d.conteudos).toHaveLength(7)
     expect(() => conferirBanco(db)).not.toThrow()
   })
   it('importação inválida não apaga a lista atual', () => {
@@ -133,22 +134,23 @@ describe('minhas regras', () => {
     })
   }
 
-  it('reproduz as tabelas do arquivo', () => {
-    expect(faltas('gigantes_b12', 'gigantes_b12_meu')).toEqual(['Kro A hp 5317', 'Kro A precisao 28'])
+  it('compara os times com a versão 3', () => {
+    expect(faltas('gigantes_b12', 'gigantes_b12_meu')).toEqual(['Kro A hp 5317', 'Kro A precisao 28', 'Kro A taxa_crit 20'])
     expect(faltas('dragoes_b12', 'dragoes_b12_meu')).toEqual(['Shannon precisao 8'])
-    expect(faltas('toa', 'toa_meu')).toEqual(['Verdehile vel_total 18', 'Verdehile hp 1580'])
-    expect(faltas('toa', 'toa_reservas')).toEqual(['Lushen vel_total 53', 'Lushen taxa_crit 6'])
-    expect(faltas('punisher_b12', 'punisher_b12_meu')).toEqual([])
+    expect(faltas('cripta_b12', 'cripta_b12_meu')).toEqual([
+      'Eirgar taxa_crit 23', 'Kro A vel_total 15', 'Kro A taxa_crit 20', 'Kro A precisao 28',
+      'Kro B taxa_crit 39', 'Kro B precisao 24',
+    ])
   })
-  it('valem nos times dos guias onde o monstro não tinha meta', () => {
-    expect(faltas('gigantes_b12', 'gig_inicial')).toEqual(['Kro A hp 5317', 'Kro A precisao 28'])
-  })
-  it('não apagam meta de outro campo do guia', () => {
+  it('as metas do arquivo substituem as do guia no mesmo campo e mantêm as outras', () => {
     const c = dados.conteudos.find((x) => x.id === 'dragoes_b12')!
-    const t = time('drag_facil')
-    const metas = metasDaVaga(t, vaga('drag_facil', 'Loren'), c.regras, 'Loren')
-    expect(metas.map((m) => [m.campo, m.valor])).toEqual([['vel_bonus', 126], ['precisao', 75]])
-    expect(c.regras[normalizar('Fran')].map((m) => m.campo)).toEqual(['hp', 'vel_total'])
+    const metas = metasDaVaga(time('drag_facil'), vaga('drag_facil', 'Loren'), c.regras, 'Loren')
+    expect(metas.map((m) => [m.campo, m.valor])).toEqual([['hp', 19000], ['precisao', 65], ['vel_total', 170], ['vel_bonus', 126]])
+  })
+  it('todo time tem 5 e as reservas ficam no conteúdo certo', () => {
+    for (const c of dados.conteudos) expect(c.times.find((t) => t.id === `${c.id}_meu`)!.membros).toHaveLength(5)
+    const reservas = dados.conteudos.map((c) => c.times.find((t) => t.id === `${c.id}_reservas`)?.membros.map((v) => v.opcoes[0]))
+    expect(reservas.filter(Boolean)).toEqual([['Colleen', 'Sath'], ['Kaki'], ['Lushen', 'Shannon']])
   })
   it('marca o líder de cada time', () => {
     const lider = (conteudoId: string, timeId: string) => {
@@ -160,7 +162,8 @@ describe('minhas regras', () => {
     expect(lider('gigantes_b12', 'gig_inicial')).toBe('Veromos')
     expect(lider('dragoes_b12', 'dragoes_b12_meu')).toBe('Verdehile')
     expect(lider('toa', 'toa_meu')).toBe('Tyron')
-    expect(lider('punisher_b12', 'punisher_b12_meu')).toBeNull()
+    expect(lider('cripta_b12', 'cripta_b12_meu')).toBe('Verdehile')
+    expect(lider('reino_espiritual_b12', 'reino_espiritual_b12_meu')).toBeNull()
   })
   it('indica quem runar', () => {
     const c = dados.conteudos.find((x) => x.id === 'toa')!
@@ -169,8 +172,9 @@ describe('minhas regras', () => {
   })
   it('todo monstro indicado diz como conseguir', () => {
     const indicados = Object.values(investirJson.conteudos).flat().map((i) => i.monstro)
-    expect(indicados.filter((n) => !(n in investirJson.monstros))).toEqual([])
-    expect(Object.keys(investirJson.conteudos)).toEqual(dados.conteudos.map((c) => c.id))
+    const conhecidos = new Set([...Object.keys(investirJson.monstros), ...mobsJson.map((o) => o.nome)])
+    expect(indicados.filter((n) => !conhecidos.has(n))).toEqual([])
+    expect(dados.conteudos.map((c) => c.id)).toEqual(expect.arrayContaining(Object.keys(investirJson.conteudos)))
   })
   it('nomeia os dois Kro como A e B', () => {
     const db = novoBanco()
@@ -179,5 +183,58 @@ describe('minhas regras', () => {
     nomearCopias(db)
     nomearCopias(db)
     expect(carregar(db).monstros.map((m) => [m.nome, m.hp])).toEqual([['Kro A', 13683], ['Kro B', 15217]])
+  })
+})
+
+describe('situação da meta', () => {
+  const meta35 = { campo: 'precisao', op: 'gte', valor: 35, tipo: 'sugestao', ref: null, minha: true } as any
+  const com = (precisao: number | null) => monstro('X', { precisao })
+  it('abaixo: falta', () => expect(avaliar(meta35, com(34))).toMatchObject({ status: 'falta', falta: 1 }))
+  it('igual: chegou', () => expect(avaliar(meta35, com(35)).status).toBe('ok'))
+  it('acima: chegou', () => expect(avaliar(meta35, com(36)).status).toBe('ok'))
+  it('vazio não é zero', () => expect(avaliar(meta35, com(null)).status).toBe('informe'))
+  it('meta exemplo das suas regras também conta', () => {
+    expect(avaliar({ ...meta35, tipo: 'exemplo' }, com(34)).status).toBe('falta')
+  })
+  it('progresso arredonda para baixo e para em 100', () => {
+    expect([progresso(34, 35), progresso(35, 35), progresso(70, 35), progresso(0, 35)]).toEqual([97, 100, 100, 0])
+  })
+  it('pronto só com todas as metas', () => {
+    expect([pronto(com(35), [meta35]), pronto(com(34), [meta35]), pronto(com(null), [meta35]), pronto(undefined, [meta35])])
+      .toEqual([true, false, false, false])
+  })
+  it('editar a velocidade total mantém a base e refaz o bônus', () => {
+    const m = monstro('X', { vel_base: 100, vel_bonus: 20, vel_total: 120 })
+    expect(editarStatus(m, 'vel_total', 150)).toMatchObject({ vel_base: 100, vel_bonus: 50, vel_total: 150 })
+    expect(editarStatus(m, 'vel_total', null)).toMatchObject({ vel_base: null, vel_bonus: null, vel_total: null })
+  })
+  it('o banco guarda só as metas, sem chegou ou falta', () => {
+    const colunas = novoBanco().exec({ sql: 'PRAGMA table_info(metas)', rowMode: 'object', returnValue: 'resultRows' })
+    expect(colunas.map((c: any) => c.name)).toEqual(['conteudo_id', 'monstro', 'campo', 'valor', 'tipo', 'fonte'])
+  })
+})
+
+describe('mobs', () => {
+  it('preenche os nomes do jogo pelo arquivo de textos', () => {
+    const db = novoBanco()
+    semearObter(db, [{ nome: 'Raoq', grupo: 'Farmar', como: 'farmar em {Faimon Volcano}' }], { 'Faimon Volcano': 'Vulcão' })
+    expect(carregar(db).obter).toEqual([{ nome: 'Raoq', grupo: 'Farmar', como: 'farmar em Vulcão' }])
+  })
+  it('consegui cadastra sem status e não duplica nem apaga', () => {
+    const db = novoBanco()
+    salvarMonstro(db, monstro('Fran', { hp: 100 }))
+    consegui(db, 'Raoq')
+    consegui(db, 'Raoq')
+    consegui(db, 'fran')
+    expect(carregar(db).monstros.map((m) => [m.nome, m.hp])).toEqual([['Fran', 100], ['Raoq', null]])
+  })
+  it('banco da versão anterior abre sem perder monstros', () => {
+    const db = novoBanco()
+    salvarMonstro(db, monstro('Fran'))
+    db.exec('DROP TABLE metas; CREATE TABLE metas (id INTEGER PRIMARY KEY, time_id TEXT); DROP TABLE obter')
+    conferirBanco(db)
+    criarEsquema(db)
+    semear(db, metasJson, regrasJson)
+    expect(carregar(db).monstros.map((m) => m.nome)).toEqual(['Fran'])
   })
 })

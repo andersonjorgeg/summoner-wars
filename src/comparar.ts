@@ -1,4 +1,4 @@
-import type { Meta, Monstro, Time, Vaga } from './tipos'
+import type { Campo, Meta, Monstro, Time, Vaga } from './tipos'
 
 export const normalizar = (s: string) =>
   s.normalize('NFD').replace(/\p{Diacritic}/gu, '').trim().toLowerCase()
@@ -24,16 +24,14 @@ const aceita = (vaga: Vaga, nome: string) =>
   vaga.opcoes.some((o) => normalizar(o) === normalizar(nome) || normalizar(o) === especie(nome))
 
 /**
- * A monster-specific goal wins over a general one on the same field. The user's rules for the
- * monster fill a slot without goals and replace the source's value on the same field.
+ * A monster-specific goal wins over a general one on the same field. The user's own goals for
+ * the monster come first and replace whatever the source says about those fields.
  */
 export function metasDaVaga(time: Pick<Time, 'metasGerais'>, vaga: Vaga, regras: Record<string, Meta[]> = {}, nome?: string): Meta[] {
   const especificos = new Set(vaga.metas.map((m) => m.campo))
   const daFonte = [...vaga.metas, ...time.metasGerais.filter((m) => !especificos.has(m.campo) && aplica(m.aplica_a, vaga))]
-  const minhas = nome ? regras[normalizar(nome)] : undefined
-  if (!minhas?.length) return daFonte
-  if (!daFonte.length) return minhas
-  return daFonte.map((m) => (m.tipo !== 'exemplo' && minhas.find((r) => r.campo === m.campo)) || m)
+  const minhas = (nome && regras[normalizar(nome)]) || []
+  return [...minhas, ...daFonte.filter((m) => !minhas.some((r) => r.campo === m.campo))]
 }
 
 export type Resultado =
@@ -45,7 +43,7 @@ export type Resultado =
 
 export function avaliar(meta: Meta, monstro: Monstro, outro?: Monstro | null): Resultado {
   const atual = comTotal(monstro)[meta.campo]
-  if (meta.tipo === 'exemplo' && meta.op === 'gte') return { status: 'referencia', atual, alvo: meta.valor! }
+  if (meta.tipo === 'exemplo' && meta.op === 'gte' && !meta.minha) return { status: 'referencia', atual, alvo: meta.valor! }
   if (atual == null) return { status: 'informe', quem: monstro.nome }
 
   let alvo = meta.valor!
@@ -64,11 +62,17 @@ export function avaliar(meta: Meta, monstro: Monstro, outro?: Monstro | null): R
  */
 export function escalar(time: Time, monstros: Monstro[], escolhas: Record<number, number> = {}) {
   const usados = new Set<string>()
+  const nomes = new Set<string>()
   const escalado = new Map<number, Monstro>()
-  const serve = (vaga: Vaga, m: Monstro) => aceita(vaga, m.nome) && !usados.has(especie(m.nome))
+  // A team that names a copy ("Kro B") may hold both copies, as the user's Crypt team does.
+  const serve = (vaga: Vaga, m: Monstro) => {
+    const citado = especie(m.nome) !== normalizar(m.nome) && vaga.opcoes.some((o) => normalizar(o) === normalizar(m.nome))
+    return aceita(vaga, m.nome) && !(citado ? nomes.has(normalizar(m.nome)) : usados.has(especie(m.nome)))
+  }
   const por = (posicao: number, m: Monstro) => {
     escalado.set(posicao, m)
     usados.add(especie(m.nome))
+    nomes.add(normalizar(m.nome))
   }
 
   if (time.avulsos) {
@@ -125,4 +129,17 @@ export function aFaltar(time: Time, monstros: Monstro[], regras: Record<string, 
     })
     return faltas.length ? [{ monstro, faltas }] : []
   })
+}
+
+/** Ready: owned, with goals, and every one of them reached. */
+export const pronto = (monstro: Monstro | undefined, metas: Meta[]) =>
+  !!monstro && metas.length > 0 && metas.every((m) => avaliar(m, monstro).status === 'ok')
+
+export const progresso = (atual: number, meta: number) => Math.min(100, Math.floor((atual / meta) * 100))
+
+/** Applies one status typed by the user. A typed speed total keeps the base and recomputes the bonus. */
+export function editarStatus(m: Monstro, campo: Campo, valor: number | null): Monstro {
+  if (campo !== 'vel_total') return { ...m, [campo]: valor }
+  const temBase = valor != null && m.vel_base != null && valor >= m.vel_base
+  return { ...m, vel_total: valor, vel_base: temBase ? m.vel_base : null, vel_bonus: temBase ? valor - m.vel_base! : null }
 }

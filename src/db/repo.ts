@@ -1,5 +1,5 @@
 import { comTotal, normalizar } from '../comparar'
-import { CAMPOS_NUMERICOS, type Dados, type Meta, type Monstro, type Time, type Vaga } from '../tipos'
+import { CAMPOS_NUMERICOS, type Dados, type Meta, type Monstro, type Obter, type Time, type Vaga } from '../tipos'
 
 /** The slice of sqlite-wasm's oo1.DB used here. */
 export type Banco = {
@@ -10,6 +10,8 @@ export type Banco = {
 const TABELAS = ['monstros', 'conteudos', 'times', 'time_monstros', 'metas', 'config']
 
 export function criarEsquema(db: Banco) {
+  // The first releases kept the guide goals in "metas"; that name now holds the user's goals.
+  if (linhas(db, 'PRAGMA table_info(metas)').some((c) => c.name === 'time_id')) db.exec('DROP TABLE metas')
   db.exec(`
     CREATE TABLE IF NOT EXISTS monstros (
       id INTEGER PRIMARY KEY, nome TEXT NOT NULL, runas TEXT NOT NULL DEFAULT '',
@@ -21,11 +23,16 @@ export function criarEsquema(db: Banco) {
     CREATE TABLE IF NOT EXISTS time_monstros (
       time_id TEXT, posicao INTEGER, opcoes TEXT, lider INTEGER, elemento TEXT, papel TEXT,
       runas TEXT, principais TEXT, nota TEXT, PRIMARY KEY (time_id, posicao));
-    CREATE TABLE IF NOT EXISTS metas (
+    CREATE TABLE IF NOT EXISTS metas_guias (
       id INTEGER PRIMARY KEY, time_id TEXT, posicao INTEGER, campo TEXT, op TEXT, valor INTEGER,
       ref TEXT, tipo TEXT, aplica_a TEXT, fonte TEXT, data TEXT, url TEXT);
     CREATE TABLE IF NOT EXISTS config (chave TEXT PRIMARY KEY, valor TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS metas (
+      conteudo_id TEXT NOT NULL, monstro TEXT NOT NULL, campo TEXT NOT NULL, valor REAL NOT NULL,
+      tipo TEXT NOT NULL, fonte TEXT NOT NULL, PRIMARY KEY (conteudo_id, monstro, campo));
+    CREATE TABLE IF NOT EXISTS obter (nome TEXT PRIMARY KEY, grupo TEXT NOT NULL, como TEXT NOT NULL, ordem INTEGER);
   `)
+  if (!linhas(db, 'PRAGMA table_info(conteudos)').some((c) => c.name === 'chefe')) db.exec('ALTER TABLE conteudos ADD COLUMN chefe TEXT')
 }
 
 const linhas = (db: Banco, sql: string, bind?: unknown[]): any[] =>
@@ -39,8 +46,6 @@ function inserir(db: Banco, tabela: string, dados: Record<string, unknown>) {
   })
 }
 
-const MINHAS = ['_meu', '_reservas']
-
 /** The two copies registered as "Kro" become "Kro A" and "Kro B", in the order they were added. */
 export function nomearCopias(db: Banco) {
   const kros = linhas(db, `SELECT id FROM monstros WHERE nome = 'Kro' ORDER BY id`)
@@ -51,11 +56,11 @@ export function nomearCopias(db: Banco) {
 /** Replaces only the goal tables; monsters and user settings are never touched. */
 export function semear(db: Banco, json: any, regras?: any) {
   db.transaction(() => {
-    db.exec('DELETE FROM metas; DELETE FROM time_monstros; DELETE FROM times; DELETE FROM conteudos;')
+    db.exec('DELETE FROM metas; DELETE FROM metas_guias; DELETE FROM time_monstros; DELETE FROM times; DELETE FROM conteudos;')
 
     const inserirMeta = (meta: any, timeId: string, posicao: number | null, fonteDoTime: string) => {
-      const f = json.fontes[meta.fonte ?? fonteDoTime] ?? regras.fontes[meta.fonte]
-      inserir(db, 'metas', {
+      const f = json.fontes[meta.fonte ?? fonteDoTime]
+      inserir(db, 'metas_guias', {
         time_id: timeId, posicao, campo: meta.campo, op: meta.op, valor: meta.valor ?? null,
         ref: meta.ref ?? null, tipo: meta.tipo, aplica_a: meta.aplica_a ?? null,
         fonte: f.nome, data: f.data, url: f.url,
@@ -97,32 +102,39 @@ export function semear(db: Banco, json: any, regras?: any) {
       times.forEach((t, ordem) => inserirTime(c.id, ordem, t, c.metas_gerais ?? []))
     })
 
-    // The user's own teams come first in each content. They have no single source: each goal carries its own.
+    // The user's own teams come first in each content; their goals live in "metas", by monster.
     regras?.conteudos.forEach((c: any, i: number) => {
-      if (!json.conteudos.some((x: any) => x.id === c.id))
-        inserir(db, 'conteudos', { id: c.id, nome: c.nome, ordem: json.conteudos.length + i })
-      const membro = (nome: string) => {
-        const item = c.itens.find((x: any) => x.monstro === nome)
-        return {
-          opcoes: [nome], runas: [item.runas], nota: item.obs, papel: item.funcao, lider: item.lider,
-          metas: item.metas.map((m: any) => ({
-            campo: m.campo === 'vel' ? 'vel_total' : m.campo, valor: m.valor, fonte: m.fonte, op: 'gte', tipo: 'recomendado',
-          })),
-        }
-      }
-      const observacao = `${c.nota} A velocidade é a da tela de status; as fontes não dizem se consideram torres e líder.`
-      inserirTime(c.id, -2, { id: `${c.id}_meu`, nome: 'Meu time', observacao, membros: c.time.map(membro) }, [])
-      const fora = c.itens.map((x: any) => x.monstro).filter((n: string) => !c.time.includes(n))
-      if (fora.length)
-        inserirTime(c.id, -1, { id: `${c.id}_reservas`, nome: 'Minhas reservas', avulsos: true, membros: fora.map(membro) }, [])
+      if (!json.conteudos.some((x: any) => x.id === c.id)) inserir(db, 'conteudos', { id: c.id, nome: c.nome, ordem: i })
+      const { elemento_chefe, pontos_fortes, pontos_fracos, evitar } = c
+      db.exec({
+        sql: 'UPDATE conteudos SET nome = ?, ordem = ?, chefe = ? WHERE id = ?',
+        bind: [c.nome, i, JSON.stringify({ elemento_chefe, pontos_fortes, pontos_fracos, evitar }), c.id],
+      })
+      // A reserve's note starts with the content it helps in, e.g. "Torre: apoio".
+      const reservas = regras.reservas.filter((r: any) => c.nome.startsWith(r.ajuda.split(':')[0]))
+      for (const item of [...c.itens, ...reservas])
+        for (const m of item.metas)
+          inserir(db, 'metas', {
+            conteudo_id: c.id, monstro: item.monstro, campo: m.campo === 'vel' ? 'vel_total' : m.campo,
+            valor: m.valor, tipo: m.tipo, fonte: m.fonte,
+          })
+      const membro = (item: any) => ({
+        opcoes: [item.monstro], papel: item.ajuda, lider: item.ajuda.startsWith('Líder'), metas: [],
+      })
+      const observacao = `${c.nota} A velocidade é a total da tela de status.`
+      const time = c.time.map((n: string) => membro(c.itens.find((x: any) => x.monstro === n)))
+      inserirTime(c.id, -2, { id: `${c.id}_meu`, nome: 'Meu time', observacao, membros: time }, [])
+      if (reservas.length)
+        inserirTime(c.id, -1, { id: `${c.id}_reservas`, nome: 'Minhas reservas', avulsos: true, membros: reservas.map(membro) }, [])
     })
+    if (regras) db.exec({ sql: `INSERT OR REPLACE INTO config VALUES ('fontes', ?)`, bind: [JSON.stringify(regras.fontes)] })
 
     db.exec({ sql: `INSERT OR REPLACE INTO config VALUES ('metas_atualizado_em', ?)`, bind: [json.atualizado_em] })
   })
 }
 
 export function carregar(db: Banco): Dados {
-  const metas = linhas(db, 'SELECT * FROM metas ORDER BY id') as (Meta & { time_id: string; posicao: number | null })[]
+  const metas = linhas(db, 'SELECT * FROM metas_guias ORDER BY id') as (Meta & { time_id: string; posicao: number | null })[]
   const vagas = linhas(db, 'SELECT * FROM time_monstros ORDER BY posicao')
   const times = linhas(db, 'SELECT * FROM times ORDER BY ordem').map((t): Time => ({
     ...t,
@@ -141,15 +153,19 @@ export function carregar(db: Banco): Dados {
   const config: Record<string, string> = Object.fromEntries(
     linhas(db, 'SELECT * FROM config').map((r) => [r.chave, r.valor]),
   )
+  const fontes = JSON.parse(config.fontes ?? '{}')
+  const minhas = linhas(db, 'SELECT * FROM metas ORDER BY rowid')
   return {
+    obter: linhas(db, 'SELECT nome, grupo, como FROM obter ORDER BY ordem'),
     monstros: linhas(db, 'SELECT * FROM monstros ORDER BY nome COLLATE NOCASE, id') as Monstro[],
     conteudos: linhas(db, 'SELECT * FROM conteudos ORDER BY ordem').map((c) => {
-      const doConteudo = times.filter((t) => t.conteudo_id === c.id)
-      const minhas = doConteudo.filter((t) => MINHAS.some((s) => t.id === c.id + s)).flatMap((t) => t.membros)
-      return {
-        id: c.id, nome: c.nome, times: doConteudo,
-        regras: Object.fromEntries(minhas.map((v) => [normalizar(v.opcoes[0]), v.metas])),
-      }
+      const regras: Record<string, Meta[]> = {}
+      for (const m of minhas.filter((x) => x.conteudo_id === c.id))
+        (regras[normalizar(m.monstro)] ??= []).push({
+          campo: m.campo, op: 'gte', valor: m.valor, ref: null, tipo: m.tipo, aplica_a: null, minha: true,
+          fonte: fontes[m.fonte]?.nome ?? m.fonte, url: fontes[m.fonte]?.url ?? '', data: '',
+        })
+      return { id: c.id, nome: c.nome, chefe: c.chefe ? JSON.parse(c.chefe) : null, times: times.filter((t) => t.conteudo_id === c.id), regras }
     }),
     papeis: Object.fromEntries(
       Object.entries(config).filter(([k]) => k.startsWith('papel:')).map(([k, v]) => [k.slice(6), v]),
@@ -182,6 +198,21 @@ export function salvarMonstro(db: Banco, monstro: Monstro) {
 
 export function excluirMonstro(db: Banco, id: number) {
   db.exec({ sql: 'DELETE FROM monstros WHERE id = ?', bind: [id] })
+}
+
+/** Where to get each missing monster, with the game's names filled in from the texts file. */
+export function semearObter(db: Banco, lista: Obter[], textos: Record<string, string>) {
+  db.transaction(() => {
+    db.exec('DELETE FROM obter')
+    lista.forEach((o, ordem) =>
+      inserir(db, 'obter', { ...o, como: o.como.replace(/\{([^}]+)\}/g, (_, chave) => textos[chave] ?? chave), ordem }))
+  })
+}
+
+/** A monster just obtained enters the list with no status until the user fills it in. */
+export function consegui(db: Banco, nome: string) {
+  if (!linhas(db, 'SELECT 1 FROM monstros WHERE nome = ? COLLATE NOCASE', [nome]).length)
+    salvarMonstro(db, { nome, runas: '' } as Monstro)
 }
 
 /** Replaces the whole monster list; validates everything before deleting anything. */

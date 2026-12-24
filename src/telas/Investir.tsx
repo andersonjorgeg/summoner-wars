@@ -1,8 +1,8 @@
 import { aFaltar, especie, normalizar } from '../comparar'
 import investir from '../investir.json'
-import { CAMPOS, type Campo, type Conteudo, type Monstro } from '../tipos'
+import { CAMPOS, type Campo, type Conteudo, type Monstro, type Obter } from '../tipos'
 
-type Info = { tipo: string; como: string; url: string }
+type Info = { tipo?: string; como: string; url?: string }
 
 function descrever({ campo, falta }: { campo: Campo; falta: number }) {
   const unidade = ['taxa_crit', 'dano_crit', 'precisao', 'resistencia'].includes(campo) ? '%' : ''
@@ -10,13 +10,15 @@ function descrever({ campo, falta }: { campo: Campo; falta: number }) {
   return `${falta}${unidade} de ${nome}`
 }
 
-export function Investir({ conteudo, monstros }: { conteudo: Conteudo; monstros: Monstro[] }) {
+export function Investir({ conteudo, monstros, obter }: { conteudo: Conteudo; monstros: Monstro[]; obter: Obter[] }) {
   const meu = conteudo.times.find((t) => t.id === `${conteudo.id}_meu`)
   const runar = meu ? aFaltar(meu, monstros, conteudo.regras) : []
   const tenho = new Set(monstros.map((m) => especie(m.nome)))
   const lista = (investir.conteudos as Record<string, { monstro: string; porque: string; alternativas?: string[] }[]>)[conteudo.id] ?? []
   const [proximo, ...depois] = lista.filter((i) => ![i.monstro, ...(i.alternativas ?? [])].some((n) => tenho.has(normalizar(n))))
-  const info = proximo && (investir.monstros as Record<string, Info>)[proximo.monstro]
+  // The user's own acquisition data wins over what the app's research found.
+  const info: Info | undefined =
+    proximo && (obter.find((o) => o.nome === proximo.monstro) ?? (investir.monstros as Record<string, Info>)[proximo.monstro])
 
   return (
     <article className="investir">
@@ -38,13 +40,15 @@ export function Investir({ conteudo, monstros }: { conteudo: Conteudo; monstros:
       {proximo ? (
         <>
           <p>
-            <strong>{proximo.monstro}</strong> ({info.tipo}). {proximo.porque}
+            <strong>{proximo.monstro}</strong>{info!.tipo && ` (${info!.tipo})`}. {proximo.porque}
           </p>
-          <p>{info.como}</p>
+          <p>{info!.como}</p>
           {depois.length > 0 && <p>Depois: {depois.map((i) => i.monstro).join(', ')}.</p>}
-          <p className="nota">
-            <a href={info.url} target="_blank" rel="noreferrer">Fonte</a> · busca de dez/2026, página não aberta. Confira no jogo.
-          </p>
+          {info!.url && (
+            <p className="nota">
+              <a href={info!.url} target="_blank" rel="noreferrer">Fonte</a> · busca de dez/2026, página não aberta. Confira no jogo.
+            </p>
+          )}
         </>
       ) : (
         <p>Você já tem os monstros que indiquei para este conteúdo.</p>

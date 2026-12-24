@@ -1,5 +1,7 @@
 import sqlite3InitModule from '@sqlite.org/sqlite-wasm'
 import metasJson from '../metas.json'
+import mobsJson from '../mobs.json'
+import textosJson from '../textos.json'
 import regrasJson from '../regras.json'
 import * as repo from './repo'
 
@@ -17,6 +19,7 @@ function preparar() {
   repo.criarEsquema(db)
   repo.semear(db, metasJson, regrasJson)
   repo.nomearCopias(db)
+  repo.semearObter(db, mobsJson, textosJson)
 }
 
 async function iniciar() {
@@ -63,6 +66,7 @@ const metodos: Record<string, (arg: any) => unknown> = {
     repo.substituirMonstros(db, lista)
     repo.nomearCopias(db)
   },
+  consegui: (nome) => repo.consegui(db, nome),
   salvarPapel: ({ chave, papel }) => repo.salvarPapel(db, chave, papel),
   exportar: () => pool.exportFile(ARQUIVO),
   importar: importarBanco,

@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { useState, type FormEvent } from 'react'
 import type { Acao } from '../App'
-import { avaliar, comTotal, escalar, especie, metasDaVaga, monstroRef, normalizar, posicaoDoLider } from '../comparar'
+import { avaliar, comTotal, editarStatus, escalar, especie, metasDaVaga, monstroRef, normalizar, posicaoDoLider, progresso, pronto } from '../comparar'
 import { Investir } from './Investir'
-import { CAMPOS, type Dados, type Meta, type Monstro, type Time, type Vaga } from '../tipos'
+import { Chefe } from './Chefe'
+import { CAMPOS, type Campo, type Dados, type Meta, type Monstro, type Time, type Vaga } from '../tipos'
 
 const porcento = new Set(['taxa_crit', 'dano_crit', 'precisao', 'resistencia'])
 const nomeCampo = (m: Meta) => (m.campo === 'vel_bonus' ? 'Velocidade bônus' : CAMPOS[m.campo])
@@ -29,6 +30,11 @@ export function Comparar({ dados, acao }: { dados: Dados; acao: Acao }) {
   const usaPapel = time.metasGerais.some((m) => m.aplica_a?.startsWith('papel'))
   const usaMasmorra = time.membros.some((v) => v.metas.some((m) => m.campo === 'vel_masmorra'))
 
+  const meu = conteudo.times.find((t) => t.id === `${conteudo.id}_meu`)
+  const prontos = meu
+    ? [...escalar(meu, dados.monstros)].filter(([p, m]) => pronto(m, metasDaVaga(meu, meu.membros[p], conteudo.regras, m.nome))).length
+    : 0
+
   const tenho = (t: Time) => `${escalar(t, dados.monstros).size}/${t.membros.length}`
 
   return (
@@ -39,7 +45,8 @@ export function Comparar({ dados, acao }: { dados: Dados; acao: Acao }) {
           {dados.conteudos.map((c) => <option key={c.id} value={c.id}>{c.nome}</option>)}
         </select>
       </label>
-      <Investir conteudo={conteudo} monstros={dados.monstros} />
+      {conteudo.chefe && meu && <Chefe chefe={conteudo.chefe} prontos={prontos} total={meu.membros.length} />}
+      <Investir conteudo={conteudo} monstros={dados.monstros} obter={dados.obter} />
 
       <label>
         Time
@@ -77,6 +84,7 @@ export function Comparar({ dados, acao }: { dados: Dados; acao: Acao }) {
           escalado={escalado}
           monstros={dados.monstros}
           escolher={(id) => setEscolhas({ ...escolhas, [`${time.id}:${vaga.posicao}`]: id })}
+          salvar={(m) => acao('salvarMonstro', m)}
           papel={usaPapel ? (papel) => acao('salvarPapel', { chave: `${time.id}:${vaga.posicao}`, papel }) : undefined}
         />
       ))}
@@ -84,7 +92,7 @@ export function Comparar({ dados, acao }: { dados: Dados; acao: Acao }) {
   )
 }
 
-function Cartao({ time, regras, lider, vaga, monstro, escalado, monstros, escolher, papel }: {
+function Cartao({ time, regras, lider, vaga, monstro, escalado, monstros, escolher, salvar, papel }: {
   time: Time
   regras: Record<string, Meta[]>
   lider: boolean
@@ -93,6 +101,7 @@ function Cartao({ time, regras, lider, vaga, monstro, escalado, monstros, escolh
   escalado: Map<number, Monstro>
   monstros: Monstro[]
   escolher: (id: number) => void
+  salvar: (m: Monstro) => Promise<boolean>
   papel?: (papel: string) => void
 }) {
   const metas = metasDaVaga(time, vaga, regras, monstro?.nome ?? (vaga.opcoes.length === 1 ? vaga.opcoes[0] : undefined))
@@ -105,8 +114,12 @@ function Cartao({ time, regras, lider, vaga, monstro, escalado, monstros, escolh
     <article className={monstro ? '' : 'ausente'}>
       <h2>{monstro?.nome ?? vaga.opcoes.join(' ou ')}{lider && <span className="lider">★ Líder</span>}</h2>
       {!papel && vaga.papel && <p className="funcao">{vaga.papel}</p>}
-      {!monstro && <p>Você não tem este monstro cadastrado.</p>}
-      {monstro && <Status monstro={monstro} />}
+      {time.id === 'cripta_b12_meu' && vaga.opcoes[0] === 'Kro B' && (
+        <p className="aviso">⚠ Kro A e Kro B são o mesmo monstro. Confira se o jogo deixa levar os dois.</p>
+      )}
+      {!monstro && <p className="leve">Não tenho</p>}
+      {pronto(monstro, metas) && <p className="ok">Pronto</p>}
+      {monstro && <Status key={monstro.id} monstro={monstro} salvar={salvar} />}
       {candidatos.length > 1 && (
         <label>
           Qual usar
@@ -154,48 +167,74 @@ const STATUS = [
   ['vel_masmorra', 'Vel. masmorra'],
 ] as const
 
-function Status({ monstro }: { monstro: Monstro }) {
+function Status({ monstro, salvar }: { monstro: Monstro; salvar: (m: Monstro) => Promise<boolean> }) {
+  const [campo, setCampo] = useState<Campo>()
+  const [texto, setTexto] = useState('')
   const m = comTotal(monstro)
+
+  async function enviar(e: FormEvent) {
+    e.preventDefault()
+    if (await salvar(editarStatus(monstro, campo!, texto === '' ? null : Number(texto)))) setCampo(undefined)
+  }
+
   return (
-    <dl className="status">
-      {STATUS.filter(([campo]) => campo !== 'vel_masmorra' || m[campo] != null).map(([campo, nome]) => (
-        <div key={campo}>
-          <dt>{nome}</dt>
-          <dd>
-            {m[campo] ?? '?'}{m[campo] != null && porcento.has(campo) && '%'}
-            {campo === 'vel_total' && m.vel_base != null && !!m.vel_bonus && <small> {m.vel_base}+{m.vel_bonus}</small>}
-          </dd>
-        </div>
-      ))}
-    </dl>
+    <>
+      <p className="nota">Toque em um status para editar.</p>
+      <div className="status">
+        {STATUS.filter(([c]) => c !== 'vel_masmorra' || m[c] != null).map(([c, nome]) => (
+          <button key={c} type="button" aria-pressed={campo === c} onClick={() => { setCampo(c); setTexto(String(m[c] ?? '')) }}>
+            <small>{nome}</small>
+            <b>{m[c] ?? '?'}{m[c] != null && porcento.has(c) && '%'}</b>
+          </button>
+        ))}
+      </div>
+      {campo && (
+        <form className="edicao" onSubmit={enviar}>
+          <input
+            key={campo} autoFocus type="number" inputMode="numeric" min="0" step="1" aria-label={`Novo valor de ${CAMPOS[campo]}`}
+            value={texto} onChange={(e) => setTexto(e.target.value)}
+          />
+          <button className="principal">Salvar</button>
+          <button type="button" onClick={() => setCampo(undefined)}>Cancelar</button>
+        </form>
+      )}
+    </>
   )
 }
+
+const NOMES_TIPO = { minimo: 'mínimo', recomendado: 'recomendado', exemplo: 'exemplo', guia: 'guia', sugestao: 'sugestão' }
 
 function Linha({ meta, monstro, outro }: { meta: Meta; monstro?: Monstro; outro: Monstro | null }) {
   const un = porcento.has(meta.campo) ? '%' : ''
   const alvo =
     meta.op === 'igual_a' ? `igual a ${meta.ref}` : meta.op === 'maior_que' ? `maior que ${meta.ref}` : `${meta.valor}${un}`
   const r = monstro ? avaliar(meta, monstro, outro) : null
-  const leve = meta.tipo === 'recomendado'
 
   let classe = 'ref'
   let texto = ''
+  const leve = meta.tipo === 'recomendado' || meta.tipo === 'sugestao'
   const sobra = (atual: number, alvo: number) => (atual > alvo ? `sobram ${atual - alvo}${un}` : 'na meta')
-  if (r?.status === 'ok') [classe, texto] = ['ok', `OK, ${sobra(r.atual, r.alvo)} (tem ${r.atual}${un})`]
-  else if (r?.status === 'falta') [classe, texto] = [leve ? 'leve' : 'falta', `${leve ? 'sugestão: ' : ''}faltam ${r.falta}${un} (tem ${r.atual}${un})`]
+  if (r?.status === 'ok') [classe, texto] = ['ok', `Chegou, ${sobra(r.atual, r.alvo)} (tem ${r.atual}${un})`]
+  else if (r?.status === 'falta') [classe, texto] = [leve ? 'leve' : 'falta', `Falta ${r.falta}${un} (tem ${r.atual}${un})`]
   else if (r?.status === 'diferente') [classe, texto] = [leve ? 'leve' : 'falta', `tem ${r.atual}, precisa ser ${r.alvo}`]
-  else if (r?.status === 'informe') [classe, texto] = ['leve', `informe o valor${r.quem === monstro!.nome ? '' : ` de ${r.quem}`}`]
+  else if (r?.status === 'informe') [classe, texto] = ['leve', r.quem === monstro!.nome ? 'Informe o valor' : `Informe o valor de ${r.quem}`]
   else if (r?.status === 'referencia') {
     const distancia = r.atual == null ? '' : r.atual < r.alvo ? `, ${r.alvo - r.atual}${un} abaixo` : `, ${sobra(r.atual, r.alvo)}`
     texto = `só referência${r.atual == null ? '' : ` (tem ${r.atual}${un}${distancia})`}`
   }
+  const atual = r && 'atual' in r ? r.atual : null
+  const alvoNumero = r && 'alvo' in r ? r.alvo : meta.valor
 
   return (
     <li>
       <span>{nomeCampo(meta)}: {alvo}</span>
       {texto && <strong className={classe}>{texto}</strong>}
+      {!!alvoNumero && (
+        <progress className={classe} max={100} value={atual == null ? 0 : progresso(atual, alvoNumero)} aria-label={`Progresso de ${nomeCampo(meta)}`} />
+      )}
+      {meta.tipo === 'sugestao' && <small className="aviso">⚠ Sugestão: estimativa do Claude, não é número de guia.</small>}
       <small>
-        {meta.tipo === 'minimo' ? 'mínimo' : meta.tipo} · <a href={meta.url} target="_blank" rel="noreferrer">{meta.fonte}</a>{meta.data && ` · ${meta.data}`}
+        {NOMES_TIPO[meta.tipo]} · {meta.url ? <a href={meta.url} target="_blank" rel="noreferrer">{meta.fonte}</a> : meta.fonte}{meta.data && ` · ${meta.data}`}
       </small>
     </li>
   )

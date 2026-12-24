@@ -1,39 +1,9 @@
 {
   "monstros": {
-    "Spectra": {
-      "tipo": "3★ de fogo, farmável",
-      "como": "Masmorra Secreta, pergaminho de fogo ou místico, cristais e invocação social. Depois faça o 2º despertar em Karzhan (Fenda Dimensional), com as habilidades no máximo.",
-      "url": "https://summonerswar.fandom.com/wiki/Griffon_(Fire)_-_Spectra"
-    },
     "Sigmarus": {
       "tipo": "fusão, não depende de sorte",
       "como": "Hexagrama de Fusão (conta nível 17): leve e desperte Arang, Jojo, Susano e Mina e junte 500.000 de mana. Confira a receita no Hexagrama antes de gastar.",
       "url": "https://www.sw-database.com/sigmarus"
-    },
-    "Julie": {
-      "tipo": "4★ de água, invocação",
-      "como": "Pergaminho de água, místico ou lendário, invocação mística e Templo dos Desejos. Há também peças de invocação lendárias.",
-      "url": "https://summonerswar.fandom.com/wiki/Pierrette_(Water)_-_Julie"
-    },
-    "Kiel": {
-      "tipo": "5★ natural de água",
-      "como": "Peças na loja de Moedas Antigas (Loja > Troca > Moeda Antiga); a busca não confirmou o preço. Também por invocação. Mesmo conjunto de habilidades do Himmel.",
-      "url": "https://swstarters.com/guides/summoners-war-speed-giants-guide/"
-    },
-    "Icaru": {
-      "tipo": "família Inugami",
-      "como": "Farme em Garen Forest. Também vem de pergaminho de água, místico, desconhecido, cristais e invocação social.",
-      "url": "https://swarfarm.com/bestiary/11001-water-inugami-icaru/"
-    },
-    "Raoq": {
-      "tipo": "família Inugami",
-      "como": "Farme em Faimon Volcano. Também vem de pergaminho de fogo, místico, desconhecido, cristais e invocação social.",
-      "url": "https://swarfarm.com/bestiary/11002-fire-inugami-raoq/"
-    },
-    "Frodo": {
-      "tipo": "líder do time rápido",
-      "url": "https://swstarters.com/guides/summoners-war-speed-giants-guide/",
-      "como": "Peças na loja de Moedas Antigas (Loja > Troca > Moeda Antiga), por 500 moedas. O Silver Tail serve no lugar."
     }
   },
   "conteudos": {
@@ -80,18 +50,14 @@
         "porque": "Faz parte do time sem gastar; hoje o Veromos ocupa o lugar dele."
       }
     ],
-    "punisher_b12": [
+    "cripta_b12": [
       {
         "monstro": "Raoq",
-        "porque": "Falta para completar o seu time."
+        "porque": "Entra no lugar do Kro B."
       },
       {
         "monstro": "Icaru",
-        "porque": "Falta para completar o seu time."
-      },
-      {
-        "monstro": "Julie",
-        "porque": "Falta para completar o seu time."
+        "porque": "Entra no lugar do Icares."
       }
     ]
   }

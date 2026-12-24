@@ -1,37 +1,83 @@
 {
- "versao": 1,
+ "versao": 3,
  "fontes": {
   "gig": {
-   "nome": "SW-Database, Giants Abyss (atualizado jul/2024, time iniciante)",
-   "url": "https://sw-database.com/post/giants-abyss-guide",
-   "data": "2024-07"
+   "nome": "SW-Database, Giants Abyss (jul/2024)",
+   "url": "https://sw-database.com/post/giants-abyss-guide"
   },
   "drag": {
-   "nome": "SW-Database, Dragons Abyss (atualizado jul/2024, time iniciante)",
-   "url": "https://sw-database.com/post/dragons-abyss-guide",
-   "data": "2024-07"
+   "nome": "SW-Database, Dragons Abyss (jul/2024)",
+   "url": "https://sw-database.com/post/dragons-abyss-guide"
   },
   "toa26": {
    "nome": "SW Starters, ToA (dez/2026)",
-   "url": "https://swstarters.com/guides/summoners-war-toa-guide/",
-   "data": "2026-12"
+   "url": "https://swstarters.com/guides/summoners-war-toa-guide/"
   },
   "toa25": {
    "nome": "SWMasters, ToA (2025)",
-   "url": "https://www.swmasters.com/blog/toah-guide",
-   "data": "2025"
+   "url": "https://www.swmasters.com/blog/toah-guide"
   },
-  "pc": {
-   "nome": "Mobi.gg, Punisher's Crypt (2026, velocidade do time de exemplo)",
-   "url": "https://mobi.gg/en/tips/summoners-war-pc12-team/",
-   "data": "2026"
+  "pc_vel": {
+   "nome": "Mobi.gg, Punisher's Crypt (2026)",
+   "url": "https://mobi.gg/en/tips/summoners-war-pc12-team/"
+  },
+  "pc_time": {
+   "nome": "SW-Teams, Punisher's Crypt B12",
+   "url": "https://sw-teams.ovh/cairos/punishers-crypt"
+  },
+  "pc_chefe": {
+   "nome": "SummonersWarSkyArena.info, Punisher's Crypt Abyss",
+   "url": "https://summonerswarskyarena.info/punishers-crypt-abyss/"
+  },
+  "nec_chefe": {
+   "nome": "SummonersWarSkyArena.info, Necropolis Abyss",
+   "url": "https://summonerswarskyarena.info/necropolis-abyss/"
+  },
+  "sf_chefe": {
+   "nome": "SummonersWarSkyArena.info, Steel Fortress Abyss",
+   "url": "https://summonerswarskyarena.info/steel-fortress-abyss/"
+  },
+  "sf_vel": {
+   "nome": "Mobi.gg, Steel Fortress Abyss Hard (2026)",
+   "url": "https://mobi.gg/en/tips/summoners-war-sf12-team/"
+  },
+  "sr_chefe": {
+   "nome": "SummonersWarSkyArena.info, Spiritual Realm Abyss",
+   "url": "https://summonerswarskyarena.info/spiritual-realm-abyss/"
+  },
+  "sr_vel": {
+   "nome": "Mobi.gg, Spiritual Realm Abyss Hard (2026)",
+   "url": "https://mobi.gg/en/tips/summoners-war-sr12-team/"
+  },
+  "verde": {
+   "nome": "Theria Games, Spiritual Realm (Verdehile com 100% de crítico)",
+   "url": "https://theriagames.com/summoners-war/guides/spiritual-realm"
+  },
+  "sug": {
+   "nome": "Sugestão do Claude, sem número em guia",
+   "url": null
   }
  },
  "conteudos": [
   {
    "id": "gigantes_b12",
-   "nome": "Gigantes B12",
-   "nota": "Metas gerais recomendadas, não obrigatórias. Time montado por sugestão, ainda não testado. As funções foram classificadas por quem montou o app.",
+   "nome": "Gigantes B12 (Giants Abyss)",
+   "elemento_chefe": "Água (deduzido da meta de HP menor para Vento)",
+   "pontos_fortes": [
+    "Atordoa e causa dano alto em todos",
+    "Reduz a velocidade do time",
+    "Contra-ataca todos depois do 7º ataque recebido"
+   ],
+   "pontos_fracos": [
+    "Limpeza de efeitos",
+    "Quebra de defesa",
+    "Redução da barra de ataque",
+    "Cura e aumento de DEF e ATQ",
+    "Quebra de ataque"
+   ],
+   "evitar": [
+    "Monstros de Fogo: têm desvantagem contra Água"
+   ],
    "time": [
     "Veromos",
     "Loren",
@@ -39,119 +85,145 @@
     "Shannon",
     "Kro A"
    ],
+   "nota": "Time sugerido, ainda não testado.",
+   "fontes_chefe": [
+    "gig"
+   ],
    "itens": [
     {
      "monstro": "Veromos",
-     "runas": "Violent + Focus",
+     "ajuda": "Líder (+33% HP); limpa efeitos todo turno; dano contínuo",
      "metas": [
       {
        "campo": "hp",
        "valor": 19000,
-       "fonte": "gig"
+       "fonte": "gig",
+       "tipo": "guia"
       },
       {
        "campo": "precisao",
        "valor": 35,
-       "fonte": "gig"
+       "fonte": "gig",
+       "tipo": "guia"
       },
       {
        "campo": "vel",
        "valor": 170,
-       "fonte": "gig"
+       "fonte": "gig",
+       "tipo": "guia"
       }
-     ],
-     "obs": "Líder: o guia manda usar o Veromos quando o Kro é o dano.",
-     "funcao": "Suporte: limpa efeitos negativos e atordoa",
-     "lider": true
+     ]
     },
     {
      "monstro": "Loren",
-     "runas": "Violent + Focus",
+     "ajuda": "Reduz a barra de ataque e quebra a defesa",
      "metas": [
       {
        "campo": "hp",
        "valor": 19000,
-       "fonte": "gig"
+       "fonte": "gig",
+       "tipo": "guia"
       },
       {
        "campo": "precisao",
        "valor": 35,
-       "fonte": "gig"
+       "fonte": "gig",
+       "tipo": "guia"
       },
       {
        "campo": "vel",
        "valor": 170,
-       "fonte": "gig"
+       "fonte": "gig",
+       "tipo": "guia"
       }
-     ],
-     "obs": "",
-     "funcao": "Debuffer: atrasa o inimigo e quebra defesa"
+     ]
     },
     {
      "monstro": "Fran",
-     "runas": "Swift + Energy",
+     "ajuda": "Cura, aumenta ATQ e dá imunidade",
      "metas": [
       {
        "campo": "hp",
        "valor": 19000,
-       "fonte": "gig"
+       "fonte": "gig",
+       "tipo": "guia"
       },
       {
        "campo": "vel",
        "valor": 170,
-       "fonte": "gig"
+       "fonte": "gig",
+       "tipo": "guia"
       }
-     ],
-     "obs": "Cura o time; precisão não é exigida aqui.",
-     "funcao": "Cura"
+     ]
     },
     {
      "monstro": "Shannon",
-     "runas": "Swift + Energy",
+     "ajuda": "Aumenta DEF e ATQ; reduz velocidade",
      "metas": [
       {
        "campo": "hp",
        "valor": 17000,
-       "fonte": "gig"
+       "fonte": "gig",
+       "tipo": "guia"
       },
       {
        "campo": "precisao",
        "valor": 35,
-       "fonte": "gig"
+       "fonte": "gig",
+       "tipo": "guia"
       },
       {
        "campo": "vel",
        "valor": 170,
-       "fonte": "gig"
+       "fonte": "gig",
+       "tipo": "guia"
       }
-     ],
-     "obs": "",
-     "funcao": "Debuffer"
+     ]
     },
     {
      "monstro": "Kro A",
-     "runas": "Rage + Blade ou Fatal + Blade (ATQ% / Dano crítico / ATQ%)",
+     "ajuda": "Dano e quebra de defesa",
      "metas": [
       {
        "campo": "hp",
        "valor": 19000,
-       "fonte": "gig"
+       "fonte": "gig",
+       "tipo": "guia"
       },
       {
        "campo": "precisao",
        "valor": 35,
-       "fonte": "gig"
+       "fonte": "gig",
+       "tipo": "guia"
+      },
+      {
+       "campo": "taxa_crit",
+       "valor": 100,
+       "fonte": "sug",
+       "tipo": "sugestao"
       }
-     ],
-     "obs": "",
-     "funcao": "Dano"
+     ]
     }
    ]
   },
   {
    "id": "dragoes_b12",
-   "nome": "Dragões B12",
-   "nota": "Metas gerais recomendadas. Time montado por sugestão, sem o Spectra dos times testados. As funções foram classificadas por quem montou o app.",
+   "nome": "Dragões B12 (Dragons Abyss)",
+   "elemento_chefe": "Fogo (deduzido da meta de HP menor para Água)",
+   "pontos_fortes": [
+    "Dois danos contínuos em todos; bate mais forte em quem já tem efeito nocivo",
+    "Contra-ataca quem destrói uma torre",
+    "ATQ sobe muito abaixo de 30% de HP"
+   ],
+   "pontos_fracos": [
+    "Limpeza de efeitos",
+    "Remoção da imunidade",
+    "Redução da barra de ataque",
+    "Quebra de defesa"
+   ],
+   "evitar": [
+    "Deixar dano contínuo acumular no time"
+   ],
    "time": [
     "Verdehile",
     "Loren",
@@ -159,114 +231,675 @@
     "Fran",
     "Shannon"
    ],
+   "nota": "Time sugerido. O Spectra, quando você tiver, é o do guia.",
+   "fontes_chefe": [
+    "drag"
+   ],
    "itens": [
     {
      "monstro": "Verdehile",
-     "runas": "Violent + Blade",
+     "ajuda": "Líder (+28% de velocidade em masmorras); críticos enchem a barra do time",
      "metas": [
       {
        "campo": "hp",
        "valor": 19000,
-       "fonte": "drag"
+       "fonte": "drag",
+       "tipo": "guia"
+      },
+      {
+       "campo": "taxa_crit",
+       "valor": 100,
+       "fonte": "verde",
+       "tipo": "guia"
       }
-     ],
-     "obs": "Taxa crítica alta. Líder: o mesmo do primeiro time de Dragões do guia.",
-     "funcao": "Suporte: aumenta a barra de ataque do time",
-     "lider": true
+     ]
     },
     {
      "monstro": "Loren",
-     "runas": "Violent + Focus",
+     "ajuda": "Remove efeitos, reduz barra e quebra defesa",
      "metas": [
       {
        "campo": "hp",
        "valor": 19000,
-       "fonte": "drag"
+       "fonte": "drag",
+       "tipo": "guia"
       },
       {
        "campo": "precisao",
        "valor": 65,
-       "fonte": "drag"
+       "fonte": "drag",
+       "tipo": "guia"
       },
       {
        "campo": "vel",
        "valor": 170,
-       "fonte": "drag"
+       "fonte": "drag",
+       "tipo": "guia"
       }
-     ],
-     "obs": "",
-     "funcao": "Debuffer: atrasa o inimigo e quebra defesa"
+     ]
     },
     {
      "monstro": "Veromos",
-     "runas": "Violent + Focus",
+     "ajuda": "Limpa o dano contínuo todo turno",
      "metas": [
       {
        "campo": "hp",
        "valor": 19000,
-       "fonte": "drag"
+       "fonte": "drag",
+       "tipo": "guia"
       },
       {
        "campo": "precisao",
        "valor": 65,
-       "fonte": "drag"
+       "fonte": "drag",
+       "tipo": "guia"
       },
       {
        "campo": "vel",
        "valor": 170,
-       "fonte": "drag"
+       "fonte": "drag",
+       "tipo": "guia"
       }
-     ],
-     "obs": "",
-     "funcao": "Suporte: limpa efeitos negativos e atordoa"
+     ]
     },
     {
      "monstro": "Fran",
-     "runas": "Swift + Energy",
+     "ajuda": "Cura e imunidade",
      "metas": [
       {
        "campo": "hp",
        "valor": 19000,
-       "fonte": "drag"
+       "fonte": "drag",
+       "tipo": "guia"
       },
       {
        "campo": "vel",
        "valor": 170,
-       "fonte": "drag"
+       "fonte": "drag",
+       "tipo": "guia"
       }
-     ],
-     "obs": "",
-     "funcao": "Cura"
+     ]
     },
     {
      "monstro": "Shannon",
-     "runas": "Swift + Energy",
+     "ajuda": "Aumenta DEF e ATQ",
      "metas": [
       {
        "campo": "hp",
        "valor": 19000,
-       "fonte": "drag"
+       "fonte": "drag",
+       "tipo": "guia"
       },
       {
        "campo": "precisao",
        "valor": 65,
-       "fonte": "drag"
+       "fonte": "drag",
+       "tipo": "guia"
       },
       {
        "campo": "vel",
        "valor": 170,
-       "fonte": "drag"
+       "fonte": "drag",
+       "tipo": "guia"
       }
-     ],
-     "obs": "Classificado aqui como debuffer.",
-     "funcao": "Debuffer"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "necropole_b12",
+   "nome": "Necrópole (Necropolis Abyss)",
+   "elemento_chefe": "Não confirmado",
+   "pontos_fortes": [
+    "Barreira que anula de 4 a 7 ataques a cada turno",
+    "Prende seu monstro de maior ATQ no começo",
+    "Cura 50% do dano que causa e ganha ATQ permanente",
+    "Limita a velocidade e desativa efeitos de barra de ataque",
+    "Revive com 50% de HP"
+   ],
+   "pontos_fracos": [
+    "Habilidades de vários golpes",
+    "Bloqueio de cura",
+    "Quebra de defesa",
+    "Aumento de ATQ"
+   ],
+   "evitar": [
+    "Apostar em velocidade ou em barra de ataque: ali não funcionam"
+   ],
+   "time": [
+    "Eirgar",
+    "Loren",
+    "Fran",
+    "Kro A",
+    "Verdehile"
+   ],
+   "nota": "Time improvisado: os dos guias usam Abigail, Raoq, Astar, Shamann e Seren. Colleen (vários golpes, cura e bloqueio de cura) é boa candidata se chegar a 6 estrelas.",
+   "fontes_chefe": [
+    "nec_chefe"
+   ],
+   "itens": [
+    {
+     "monstro": "Eirgar",
+     "ajuda": "Líder (+38% ATQ em masmorras); aumenta ATQ e dá vampirismo",
+     "metas": [
+      {
+       "campo": "hp",
+       "valor": 19000,
+       "fonte": "sug",
+       "tipo": "sugestao"
+      },
+      {
+       "campo": "taxa_crit",
+       "valor": 100,
+       "fonte": "sug",
+       "tipo": "sugestao"
+      }
+     ]
+    },
+    {
+     "monstro": "Loren",
+     "ajuda": "Vários golpes, bloqueio de cura e quebra de defesa",
+     "metas": [
+      {
+       "campo": "hp",
+       "valor": 19000,
+       "fonte": "sug",
+       "tipo": "sugestao"
+      },
+      {
+       "campo": "precisao",
+       "valor": 35,
+       "fonte": "sug",
+       "tipo": "sugestao"
+      }
+     ]
+    },
+    {
+     "monstro": "Fran",
+     "ajuda": "Ataque de 3 golpes, cura e aumento de ATQ",
+     "metas": [
+      {
+       "campo": "hp",
+       "valor": 19000,
+       "fonte": "sug",
+       "tipo": "sugestao"
+      }
+     ]
+    },
+    {
+     "monstro": "Kro A",
+     "ajuda": "Dano e quebra de defesa. O chefe prende no começo quem tiver o maior ATQ do time",
+     "metas": [
+      {
+       "campo": "hp",
+       "valor": 19000,
+       "fonte": "sug",
+       "tipo": "sugestao"
+      },
+      {
+       "campo": "taxa_crit",
+       "valor": 100,
+       "fonte": "sug",
+       "tipo": "sugestao"
+      },
+      {
+       "campo": "precisao",
+       "valor": 35,
+       "fonte": "sug",
+       "tipo": "sugestao"
+      }
+     ]
+    },
+    {
+     "monstro": "Verdehile",
+     "ajuda": "2 golpes por ataque; o bônus de barra não funciona aqui",
+     "metas": [
+      {
+       "campo": "hp",
+       "valor": 19000,
+       "fonte": "sug",
+       "tipo": "sugestao"
+      },
+      {
+       "campo": "taxa_crit",
+       "valor": 100,
+       "fonte": "verde",
+       "tipo": "guia"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fortaleza_b12",
+   "nome": "Fortaleza de Aço (Steel Fortress Abyss)",
+   "elemento_chefe": "Não confirmado",
+   "pontos_fortes": [
+    "Recebe 20% menos dano por efeito benéfico que tiver",
+    "Ganha escudo e DEF ao ser atacado",
+    "Raio a cada 5 turnos: atordoa e cura 10% do HP dele",
+    "Reduz velocidade e barra de ataque"
+   ],
+   "pontos_fracos": [
+    "Bloqueio de efeitos benéficos",
+    "Remoção de efeitos",
+    "Quebra de defesa",
+    "Bloqueio de cura",
+    "Redução da barra de ataque"
+   ],
+   "evitar": [
+    "Entrar sem bloqueador de efeitos benéficos: o guia recomenda dois"
+   ],
+   "time": [
+    "Eirgar",
+    "Loren",
+    "Kro A",
+    "Fran",
+    "Verdehile"
+   ],
+   "nota": "FALTA um bloqueador de efeitos benéficos (o guia cita Zinc). Sem ele o time tende a sofrer.",
+   "fontes_chefe": [
+    "sf_chefe",
+    "sf_vel"
+   ],
+   "itens": [
+    {
+     "monstro": "Eirgar",
+     "ajuda": "Líder (+38% ATQ); aumenta ATQ",
+     "metas": [
+      {
+       "campo": "vel",
+       "valor": 145,
+       "fonte": "sf_vel",
+       "tipo": "guia"
+      },
+      {
+       "campo": "taxa_crit",
+       "valor": 100,
+       "fonte": "sug",
+       "tipo": "sugestao"
+      },
+      {
+       "campo": "hp",
+       "valor": 19000,
+       "fonte": "sug",
+       "tipo": "sugestao"
+      }
+     ]
+    },
+    {
+     "monstro": "Loren",
+     "ajuda": "Remove efeitos, bloqueia cura, reduz barra e quebra defesa",
+     "metas": [
+      {
+       "campo": "vel",
+       "valor": 145,
+       "fonte": "sf_vel",
+       "tipo": "guia"
+      },
+      {
+       "campo": "precisao",
+       "valor": 35,
+       "fonte": "sug",
+       "tipo": "sugestao"
+      },
+      {
+       "campo": "hp",
+       "valor": 19000,
+       "fonte": "sug",
+       "tipo": "sugestao"
+      }
+     ]
+    },
+    {
+     "monstro": "Kro A",
+     "ajuda": "Dano e quebra de defesa",
+     "metas": [
+      {
+       "campo": "vel",
+       "valor": 145,
+       "fonte": "sf_vel",
+       "tipo": "guia"
+      },
+      {
+       "campo": "taxa_crit",
+       "valor": 100,
+       "fonte": "sug",
+       "tipo": "sugestao"
+      },
+      {
+       "campo": "precisao",
+       "valor": 35,
+       "fonte": "sug",
+       "tipo": "sugestao"
+      }
+     ]
+    },
+    {
+     "monstro": "Fran",
+     "ajuda": "Cura e aumento de ATQ",
+     "metas": [
+      {
+       "campo": "vel",
+       "valor": 145,
+       "fonte": "sf_vel",
+       "tipo": "guia"
+      },
+      {
+       "campo": "hp",
+       "valor": 19000,
+       "fonte": "sug",
+       "tipo": "sugestao"
+      }
+     ]
+    },
+    {
+     "monstro": "Verdehile",
+     "ajuda": "Enche a barra do time",
+     "metas": [
+      {
+       "campo": "vel",
+       "valor": 145,
+       "fonte": "sf_vel",
+       "tipo": "guia"
+      },
+      {
+       "campo": "taxa_crit",
+       "valor": 100,
+       "fonte": "verde",
+       "tipo": "guia"
+      },
+      {
+       "campo": "hp",
+       "valor": 19000,
+       "fonte": "sug",
+       "tipo": "sugestao"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cripta_b12",
+   "nome": "Cripta da Justiceira (Punisher's Crypt Abyss)",
+   "elemento_chefe": "Luz",
+   "pontos_fortes": [
+    "Recebe até 70% menos dano",
+    "Ganha um turno na hora se você reduzir a barra dela",
+    "Golpe de 7 acertos que rouba barra de ataque",
+    "Fica mais forte nos turnos 5, 10 e 20 (no 20 ignora DEF)"
+   ],
+   "pontos_fracos": [
+    "Aumento da barra de ataque do seu time",
+    "Quebra de defesa",
+    "Aumento de ATQ",
+    "Cura",
+    "Luta curta, antes do turno 20",
+    "Monstros de Trevas"
+   ],
+   "evitar": [
+    "Loren, Tyron, Fran e Veromos: têm habilidades que reduzem a barra (o guia só cita Loren; os outros são dedução)"
+   ],
+   "time": [
+    "Verdehile",
+    "Eirgar",
+    "Kro A",
+    "Kro B",
+    "Icares"
+   ],
+   "nota": "Raoq e Icaru, quando você tiver, entram no lugar de Kro B e Icares.",
+   "fontes_chefe": [
+    "pc_chefe",
+    "pc_time",
+    "pc_vel"
+   ],
+   "itens": [
+    {
+     "monstro": "Verdehile",
+     "ajuda": "Líder (+28% de velocidade); enche a barra do time",
+     "metas": [
+      {
+       "campo": "taxa_crit",
+       "valor": 100,
+       "fonte": "verde",
+       "tipo": "guia"
+      },
+      {
+       "campo": "hp",
+       "valor": 19000,
+       "fonte": "sug",
+       "tipo": "sugestao"
+      }
+     ]
+    },
+    {
+     "monstro": "Eirgar",
+     "ajuda": "Aumenta ATQ e dá vampirismo; vantagem de elemento",
+     "metas": [
+      {
+       "campo": "taxa_crit",
+       "valor": 100,
+       "fonte": "pc_time",
+       "tipo": "guia"
+      },
+      {
+       "campo": "precisao",
+       "valor": 35,
+       "fonte": "pc_time",
+       "tipo": "guia"
+      },
+      {
+       "campo": "vel",
+       "valor": 168,
+       "fonte": "pc_vel",
+       "tipo": "exemplo"
+      }
+     ]
+    },
+    {
+     "monstro": "Kro A",
+     "ajuda": "Dano e quebra de defesa; vantagem de elemento",
+     "metas": [
+      {
+       "campo": "vel",
+       "valor": 159,
+       "fonte": "pc_vel",
+       "tipo": "exemplo"
+      },
+      {
+       "campo": "taxa_crit",
+       "valor": 100,
+       "fonte": "sug",
+       "tipo": "sugestao"
+      },
+      {
+       "campo": "precisao",
+       "valor": 35,
+       "fonte": "sug",
+       "tipo": "sugestao"
+      }
+     ]
+    },
+    {
+     "monstro": "Kro B",
+     "ajuda": "Dano e quebra de defesa; vantagem de elemento",
+     "metas": [
+      {
+       "campo": "vel",
+       "valor": 159,
+       "fonte": "pc_vel",
+       "tipo": "exemplo"
+      },
+      {
+       "campo": "taxa_crit",
+       "valor": 100,
+       "fonte": "sug",
+       "tipo": "sugestao"
+      },
+      {
+       "campo": "precisao",
+       "valor": 35,
+       "fonte": "sug",
+       "tipo": "sugestao"
+      }
+     ]
+    },
+    {
+     "monstro": "Icares",
+     "ajuda": "Cura 25% do HP do time",
+     "metas": [
+      {
+       "campo": "hp",
+       "valor": 19000,
+       "fonte": "sug",
+       "tipo": "sugestao"
+      },
+      {
+       "campo": "vel",
+       "valor": 145,
+       "fonte": "sug",
+       "tipo": "sugestao"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "reino_espiritual_b12",
+   "nome": "Reino Espiritual (Spiritual Realm Abyss)",
+   "elemento_chefe": "Vento",
+   "pontos_fortes": [
+    "Corta sua taxa crítica pela metade no começo",
+    "Cada golpe não crítico carrega o contra-ataque dela",
+    "Resiste a efeitos nocivos",
+    "Reduz velocidade e desativa passivas (Oblivion)"
+   ],
+   "pontos_fracos": [
+    "Taxa crítica de 100%",
+    "Efeitos benéficos (cada um devolve 5% de crítico)",
+    "Quebra de defesa",
+    "Monstros de Fogo"
+   ],
+   "evitar": [
+    "Vários golpes sem crítico: carregam o orbe dela"
+   ],
+   "time": [
+    "Verdehile",
+    "Eirgar",
+    "Kro A",
+    "Loren",
+    "Fran"
+   ],
+   "nota": "Todos precisam de 100% de crítico, por isso é o mais exigente. Kaki, também de Fogo, é opção com 100% de crítico.",
+   "fontes_chefe": [
+    "sr_chefe",
+    "sr_vel"
+   ],
+   "itens": [
+    {
+     "monstro": "Verdehile",
+     "ajuda": "Vantagem de elemento; enche a barra do time",
+     "metas": [
+      {
+       "campo": "taxa_crit",
+       "valor": 100,
+       "fonte": "sr_chefe",
+       "tipo": "guia"
+      },
+      {
+       "campo": "vel",
+       "valor": 145,
+       "fonte": "sr_vel",
+       "tipo": "guia"
+      }
+     ]
+    },
+    {
+     "monstro": "Eirgar",
+     "ajuda": "Aumenta ATQ e dá vampirismo (2 efeitos benéficos)",
+     "metas": [
+      {
+       "campo": "taxa_crit",
+       "valor": 100,
+       "fonte": "sr_chefe",
+       "tipo": "guia"
+      },
+      {
+       "campo": "vel",
+       "valor": 145,
+       "fonte": "sr_vel",
+       "tipo": "guia"
+      }
+     ]
+    },
+    {
+     "monstro": "Kro A",
+     "ajuda": "Dano e quebra de defesa",
+     "metas": [
+      {
+       "campo": "taxa_crit",
+       "valor": 100,
+       "fonte": "sr_chefe",
+       "tipo": "guia"
+      },
+      {
+       "campo": "vel",
+       "valor": 145,
+       "fonte": "sr_vel",
+       "tipo": "guia"
+      }
+     ]
+    },
+    {
+     "monstro": "Loren",
+     "ajuda": "Quebra defesa e reduz barra",
+     "metas": [
+      {
+       "campo": "taxa_crit",
+       "valor": 100,
+       "fonte": "sr_chefe",
+       "tipo": "guia"
+      },
+      {
+       "campo": "vel",
+       "valor": 145,
+       "fonte": "sr_vel",
+       "tipo": "guia"
+      }
+     ]
+    },
+    {
+     "monstro": "Fran",
+     "ajuda": "Cura, ATQ e imunidade (2 efeitos benéficos)",
+     "metas": [
+      {
+       "campo": "taxa_crit",
+       "valor": 100,
+       "fonte": "sr_chefe",
+       "tipo": "guia"
+      },
+      {
+       "campo": "vel",
+       "valor": 145,
+       "fonte": "sr_vel",
+       "tipo": "guia"
+      }
+     ]
     }
    ]
   },
   {
    "id": "toa",
    "nome": "Torre (ToA / ToA Hard)",
-   "nota": "Veromos entra no lugar do Spectra por sugestão. Onde as duas fontes divergem, vale a de 2026. As funções foram classificadas por quem montou o app.",
+   "elemento_chefe": "Varia por andar",
+   "pontos_fortes": [
+    "Chefes e mecânicas mudam por andar e por mês"
+   ],
+   "pontos_fracos": [
+    "Congelar, atordoar e reduzir velocidade",
+    "Redução da barra de ataque"
+   ],
+   "evitar": [],
    "time": [
     "Tyron",
     "Loren",
@@ -274,198 +907,247 @@
     "Verdehile",
     "Veromos"
    ],
+   "nota": "Troca do Spectra pelo Veromos é sugestão.",
+   "fontes_chefe": [
+    "toa26",
+    "toa25"
+   ],
    "itens": [
     {
      "monstro": "Tyron",
-     "runas": "Despair (ou Violent/Swift); VEL / HP% / HP%",
+     "ajuda": "Líder; congela, reduz velocidade e barra",
      "metas": [
       {
        "campo": "precisao",
        "valor": 60,
-       "fonte": "toa26"
+       "fonte": "toa26",
+       "tipo": "guia"
       },
       {
        "campo": "vel",
        "valor": 170,
-       "fonte": "toa25"
+       "fonte": "toa25",
+       "tipo": "guia"
       },
       {
        "campo": "hp",
        "valor": 22000,
-       "fonte": "toa25"
+       "fonte": "toa25",
+       "tipo": "guia"
       },
       {
        "campo": "def",
        "valor": 700,
-       "fonte": "toa25"
+       "fonte": "toa25",
+       "tipo": "guia"
       }
-     ],
-     "obs": "Líder.",
-     "funcao": "Controle",
-     "lider": true
+     ]
     },
     {
      "monstro": "Loren",
-     "runas": "Violent ou Swift; VEL / HP% / HP%",
-     "metas": [],
-     "obs": "Precisão nos substatus; sem número na fonte.",
-     "funcao": "Debuffer: atrasa o inimigo e quebra defesa"
+     "ajuda": "Reduz barra e quebra defesa",
+     "metas": [
+      {
+       "campo": "precisao",
+       "valor": 45,
+       "fonte": "sug",
+       "tipo": "sugestao"
+      },
+      {
+       "campo": "vel",
+       "valor": 170,
+       "fonte": "sug",
+       "tipo": "sugestao"
+      }
+     ]
     },
     {
      "monstro": "Fran",
-     "runas": "Swift ou Violent; VEL / HP% / HP%",
-     "metas": [],
-     "obs": "Sem meta numérica.",
-     "funcao": "Cura"
+     "ajuda": "Cura e imunidade",
+     "metas": [
+      {
+       "campo": "vel",
+       "valor": 170,
+       "fonte": "sug",
+       "tipo": "sugestao"
+      },
+      {
+       "campo": "hp",
+       "valor": 22000,
+       "fonte": "sug",
+       "tipo": "sugestao"
+      }
+     ]
     },
     {
      "monstro": "Verdehile",
-     "runas": "Violent",
+     "ajuda": "Enche a barra do time",
      "metas": [
       {
        "campo": "taxa_crit",
        "valor": 100,
-       "fonte": "toa26"
+       "fonte": "toa26",
+       "tipo": "guia"
       },
       {
        "campo": "vel",
        "valor": 160,
-       "fonte": "toa25"
+       "fonte": "toa25",
+       "tipo": "guia"
       },
       {
        "campo": "hp",
        "valor": 22000,
-       "fonte": "toa25"
+       "fonte": "toa25",
+       "tipo": "guia"
       },
       {
        "campo": "def",
        "valor": 700,
-       "fonte": "toa25"
+       "fonte": "toa25",
+       "tipo": "guia"
       }
-     ],
-     "obs": "",
-     "funcao": "Suporte: aumenta a barra de ataque do time"
+     ]
     },
     {
      "monstro": "Veromos",
-     "runas": "Swift + Energy",
+     "ajuda": "Atordoa e limpa efeitos (no lugar do Spectra)",
      "metas": [
+      {
+       "campo": "precisao",
+       "valor": 45,
+       "fonte": "toa25",
+       "tipo": "guia"
+      },
       {
        "campo": "vel",
        "valor": 170,
-       "fonte": "toa25"
+       "fonte": "toa25",
+       "tipo": "guia"
       },
       {
        "campo": "hp",
        "valor": 22000,
-       "fonte": "toa25"
+       "fonte": "toa25",
+       "tipo": "guia"
       },
       {
        "campo": "def",
        "valor": 700,
-       "fonte": "toa25"
-      },
-      {
-       "campo": "precisao",
-       "valor": 45,
-       "fonte": "toa25"
+       "fonte": "toa25",
+       "tipo": "guia"
       }
-     ],
-     "obs": "",
-     "funcao": "Suporte: limpa efeitos negativos e atordoa"
-    },
+     ]
+    }
+   ]
+  }
+ ],
+ "reservas": [
+  {
+   "monstro": "Colleen",
+   "ajuda": "Necrópole: vários golpes, cura e bloqueio de cura",
+   "metas": [
     {
-     "monstro": "Shannon",
-     "runas": "Despair + Focus",
-     "metas": [
-      {
-       "campo": "vel",
-       "valor": 170,
-       "fonte": "toa25"
-      },
-      {
-       "campo": "hp",
-       "valor": 22000,
-       "fonte": "toa25"
-      },
-      {
-       "campo": "def",
-       "valor": 700,
-       "fonte": "toa25"
-      },
-      {
-       "campo": "precisao",
-       "valor": 45,
-       "fonte": "toa25"
-      }
-     ],
-     "obs": "Opção reserva.",
-     "funcao": "Debuffer"
-    },
-    {
-     "monstro": "Lushen",
-     "runas": "Fatal + Blade",
-     "metas": [
-      {
-       "campo": "vel",
-       "valor": 170,
-       "fonte": "toa25"
-      },
-      {
-       "campo": "atk",
-       "valor": 1900,
-       "fonte": "toa25"
-      },
-      {
-       "campo": "taxa_crit",
-       "valor": 75,
-       "fonte": "toa25"
-      },
-      {
-       "campo": "dano_crit",
-       "valor": 130,
-       "fonte": "toa25"
-      }
-     ],
-     "obs": "Opção reserva.",
-     "funcao": "Dano em área"
+     "campo": "hp",
+     "valor": 19000,
+     "fonte": "sug",
+     "tipo": "sugestao"
     }
    ]
   },
   {
-   "id": "punisher_b12",
-   "nome": "Punisher's Crypt Abyss Hard",
-   "nota": "Time incompleto: faltam Julie, Icaru e Raoq. O Icares não substitui o Icaru. As funções foram classificadas por quem montou o app. As suas fontes não indicam o líder deste time.",
-   "time": [
-    "Eirgar",
-    "Kro B"
-   ],
-   "itens": [
+   "monstro": "Sath",
+   "ajuda": "Necrópole: bloqueia cura e causa dano contínuo",
+   "metas": [
     {
-     "monstro": "Eirgar",
-     "runas": "Fight + Immunity; ATQ% / Dano crítico / ATQ%",
-     "metas": [
-      {
-       "campo": "vel",
-       "valor": 168,
-       "fonte": "pc"
-      }
-     ],
-     "obs": "",
-     "funcao": "Dano"
+     "campo": "hp",
+     "valor": 19000,
+     "fonte": "sug",
+     "tipo": "sugestao"
     },
     {
-     "monstro": "Kro B",
-     "runas": "Rage + Immunity; ATQ% / Dano crítico / ATQ%",
-     "metas": [
-      {
-       "campo": "vel",
-       "valor": 159,
-       "fonte": "pc"
-      }
-     ],
-     "obs": "",
-     "funcao": "Dano"
+     "campo": "precisao",
+     "valor": 35,
+     "fonte": "sug",
+     "tipo": "sugestao"
+    }
+   ]
+  },
+  {
+   "monstro": "Kaki",
+   "ajuda": "Reino Espiritual: atacante de Fogo",
+   "metas": [
+    {
+     "campo": "taxa_crit",
+     "valor": 100,
+     "fonte": "sr_chefe",
+     "tipo": "guia"
+    },
+    {
+     "campo": "vel",
+     "valor": 145,
+     "fonte": "sr_vel",
+     "tipo": "guia"
+    }
+   ]
+  },
+  {
+   "monstro": "Lushen",
+   "ajuda": "Torre: atacante",
+   "metas": [
+    {
+     "campo": "vel",
+     "valor": 170,
+     "fonte": "toa25",
+     "tipo": "guia"
+    },
+    {
+     "campo": "atk",
+     "valor": 1900,
+     "fonte": "toa25",
+     "tipo": "guia"
+    },
+    {
+     "campo": "taxa_crit",
+     "valor": 75,
+     "fonte": "toa25",
+     "tipo": "guia"
+    },
+    {
+     "campo": "dano_crit",
+     "valor": 130,
+     "fonte": "toa25",
+     "tipo": "guia"
+    }
+   ]
+  },
+  {
+   "monstro": "Shannon",
+   "ajuda": "Torre: apoio",
+   "metas": [
+    {
+     "campo": "precisao",
+     "valor": 45,
+     "fonte": "toa25",
+     "tipo": "guia"
+    },
+    {
+     "campo": "vel",
+     "valor": 170,
+     "fonte": "toa25",
+     "tipo": "guia"
+    },
+    {
+     "campo": "hp",
+     "valor": 22000,
+     "fonte": "toa25",
+     "tipo": "guia"
+    },
+    {
+     "campo": "def",
+     "valor": 700,
+     "fonte": "toa25",
+     "tipo": "guia"
     }
    ]
   }

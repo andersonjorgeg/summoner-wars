@@ -1,0 +1,9 @@
+[
+  { "nome": "Raoq", "grupo": "Farmar", "como": "farmar em {Faimon Volcano}" },
+  { "nome": "Icaru", "grupo": "Farmar", "como": "farmar em {Garen Forest}" },
+  { "nome": "Frodo", "grupo": "Juntar moedas", "como": "peças na loja de {Ancient Coin} (500 moedas)" },
+  { "nome": "Kiel", "grupo": "Juntar moedas", "como": "peças na loja de {Ancient Coin} (custo não informado)" },
+  { "nome": "Spectra", "grupo": "Sorte", "como": "{Secret Dungeon}, {Fire Scroll}, {Mystical Scroll} ou {Social Summon}; depois, segundo despertar em {Karzhan}" },
+  { "nome": "Julie", "grupo": "Sem informação", "como": "forma de obter não levantada" },
+  { "nome": "Prilea", "grupo": "Sem informação", "como": "forma de obter não levantada" }
+]

@@ -29,7 +29,9 @@ Limpar os dados do site no Chrome apaga tudo, então guarde um backup.
 
 ## Metas
 
-Ficam em `src/metas.json` (guias) e `src/regras.json` (times e regras próprias, que valem sobre os guias para os
+Ficam em `src/metas.json` (guias) e `src/regras.json` (versão 3 das suas regras, que valem sobre os guias para os
 mesmos monstros). São recarregadas a cada abertura e atualizá-las não altera os status cadastrados.
 Duas cópias chamadas "Kro" são renomeadas para "Kro A" e "Kro B".
 O quadro **Onde investir** usa `src/investir.json` (quem conseguir e como).
+
+A tela **Mobs** usa `src/mobs.json`; os nomes de mapas, lojas e pergaminhos ficam em `src/textos.json`.
