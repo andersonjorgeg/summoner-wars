@@ -174,11 +174,15 @@ function Linha({ meta, monstro, outro }: { meta: Meta; monstro?: Monstro; outro:
 
   let classe = 'ref'
   let texto = ''
-  if (r?.status === 'ok') [classe, texto] = ['ok', `OK (${r.atual}${un})`]
+  const sobra = (atual: number, alvo: number) => (atual > alvo ? `sobram ${atual - alvo}${un}` : 'na meta')
+  if (r?.status === 'ok') [classe, texto] = ['ok', `OK, ${sobra(r.atual, r.alvo)} (tem ${r.atual}${un})`]
   else if (r?.status === 'falta') [classe, texto] = [leve ? 'leve' : 'falta', `${leve ? 'sugestão: ' : ''}faltam ${r.falta}${un} (tem ${r.atual}${un})`]
   else if (r?.status === 'diferente') [classe, texto] = [leve ? 'leve' : 'falta', `tem ${r.atual}, precisa ser ${r.alvo}`]
   else if (r?.status === 'informe') [classe, texto] = ['leve', `informe o valor${r.quem === monstro!.nome ? '' : ` de ${r.quem}`}`]
-  else if (r?.status === 'referencia') texto = `só referência${r.atual == null ? '' : ` (tem ${r.atual}${un})`}`
+  else if (r?.status === 'referencia') {
+    const distancia = r.atual == null ? '' : r.atual < r.alvo ? `, ${r.alvo - r.atual}${un} abaixo` : `, ${sobra(r.atual, r.alvo)}`
+    texto = `só referência${r.atual == null ? '' : ` (tem ${r.atual}${un}${distancia})`}`
+  }
 
   return (
     <li>
