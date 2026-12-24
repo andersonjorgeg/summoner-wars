@@ -32,3 +32,4 @@ Limpar os dados do site no Chrome apaga tudo, então guarde um backup.
 Ficam em `src/metas.json` (guias) e `src/regras.json` (times e regras próprias, que valem sobre os guias para os
 mesmos monstros). São recarregadas a cada abertura e atualizá-las não altera os status cadastrados.
 Duas cópias chamadas "Kro" são renomeadas para "Kro A" e "Kro B".
+O quadro **Onde investir** usa `src/investir.json` (quem conseguir e como).

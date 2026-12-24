@@ -34,3 +34,7 @@ nav [aria-current=page] { border-color: #f0b64a; color: #f0b64a; }
 .status dd { margin: 0; font-weight: 600; }
 .lider { font-size: 0.75rem; background: #f0b64a; color: #241705; border-radius: 1rem; padding: 0.15rem 0.6rem; margin-left: 0.5rem; vertical-align: middle; }
 .funcao { margin: -0.25rem 0 0.75rem; color: #8fc2ff; font-size: 0.9rem; }
+.investir { border-color: #f0b64a; }
+.investir h3 { font-size: 0.9rem; margin: 0.75rem 0 0.25rem; color: #f0b64a; }
+.investir p { margin: 0.4rem 0; }
+.investir li strong { display: inline; }

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { Acao } from '../App'
 import { avaliar, comTotal, escalar, especie, metasDaVaga, monstroRef, normalizar, posicaoDoLider } from '../comparar'
+import { Investir } from './Investir'
 import { CAMPOS, type Dados, type Meta, type Monstro, type Time, type Vaga } from '../tipos'
 
 const porcento = new Set(['taxa_crit', 'dano_crit', 'precisao', 'resistencia'])
@@ -38,6 +39,8 @@ export function Comparar({ dados, acao }: { dados: Dados; acao: Acao }) {
           {dados.conteudos.map((c) => <option key={c.id} value={c.id}>{c.nome}</option>)}
         </select>
       </label>
+      <Investir conteudo={conteudo} monstros={dados.monstros} />
+
       <label>
         Time
         <select value={time.id} onChange={(e) => { setTime(e.target.value); localStorage.setItem('time', e.target.value) }}>

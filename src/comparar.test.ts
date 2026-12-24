@@ -1,7 +1,8 @@
 import sqlite3InitModule from '@sqlite.org/sqlite-wasm'
 import { beforeAll, describe, expect, it } from 'vitest'
-import { aplica, avaliar, escalar, metasDaVaga, monstroRef, normalizar, posicaoDoLider } from './comparar'
+import { aFaltar, aplica, avaliar, escalar, metasDaVaga, monstroRef, normalizar, posicaoDoLider } from './comparar'
 import { carregar, conferirBanco, criarEsquema, nomearCopias, salvarMonstro, semear, substituirMonstros, validarMonstro } from './db/repo'
+import investirJson from './investir.json'
 import metasJson from './metas.json'
 import regrasJson from './regras.json'
 import { CAMPOS_NUMERICOS, type Dados, type Monstro } from './tipos'
@@ -160,6 +161,16 @@ describe('minhas regras', () => {
     expect(lider('dragoes_b12', 'dragoes_b12_meu')).toBe('Verdehile')
     expect(lider('toa', 'toa_meu')).toBe('Tyron')
     expect(lider('punisher_b12', 'punisher_b12_meu')).toBeNull()
+  })
+  it('indica quem runar', () => {
+    const c = dados.conteudos.find((x) => x.id === 'toa')!
+    const runar = aFaltar(c.times.find((t) => t.id === 'toa_meu')!, meus, c.regras)
+    expect(runar.map((r) => [r.monstro.nome, r.faltas.map((f) => f.campo)])).toEqual([['Verdehile', ['vel_total', 'hp']]])
+  })
+  it('todo monstro indicado diz como conseguir', () => {
+    const indicados = Object.values(investirJson.conteudos).flat().map((i) => i.monstro)
+    expect(indicados.filter((n) => !(n in investirJson.monstros))).toEqual([])
+    expect(Object.keys(investirJson.conteudos)).toEqual(dados.conteudos.map((c) => c.id))
   })
   it('nomeia os dois Kro como A e B', () => {
     const db = novoBanco()

@@ -112,3 +112,17 @@ export function posicaoDoLider(time: Time, escalado: Map<number, Monstro>): numb
     return time.membros.find((v) => v.opcoes.includes('Veromos'))?.posicao
   return time.membros.find((v) => v.lider)?.posicao
 }
+
+/** Owned monsters of a team that are below some goal, and by how much. */
+export function aFaltar(time: Time, monstros: Monstro[], regras: Record<string, Meta[]>) {
+  const escalado = escalar(time, monstros)
+  return time.membros.flatMap((vaga) => {
+    const monstro = escalado.get(vaga.posicao)
+    if (!monstro) return []
+    const faltas = metasDaVaga(time, vaga, regras, monstro.nome).flatMap((meta) => {
+      const r = avaliar(meta, monstro)
+      return r.status === 'falta' ? [{ campo: meta.campo, falta: r.falta }] : []
+    })
+    return faltas.length ? [{ monstro, faltas }] : []
+  })
+}
