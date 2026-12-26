@@ -71,6 +71,7 @@ const metodos: Record<string, (arg: any) => unknown> = {
   adicionarMonstros: (lista) => repo.adicionarMonstros(db, lista),
   paraSincronizar: () => repo.paraSincronizar(db),
   aplicarSync: (registros) => repo.aplicarSync(db, registros),
+  salvarGuia: ({ chave, valor }) => repo.salvarGuia(db, chave, valor),
   salvarPapel: ({ chave, papel }) => repo.salvarPapel(db, chave, papel),
   exportar: () => pool.exportFile(ARQUIVO),
   importar: importarBanco,

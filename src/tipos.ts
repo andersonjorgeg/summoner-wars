@@ -68,5 +68,7 @@ export type Dados = {
   conteudos: Conteudo[]
   obter: Obter[]
   papeis: Record<string, string>
+  /** Cleared floors (andar:x) and ticked steps (feito:x). */
+  guia: Record<string, string>
   atualizadoEm: string
 }

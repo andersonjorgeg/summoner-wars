@@ -175,6 +175,7 @@ export function carregar(db: Banco): Dados {
     papeis: Object.fromEntries(
       Object.entries(config).filter(([k]) => k.startsWith('papel:')).map(([k, v]) => [k.slice(6), v]),
     ),
+    guia: Object.fromEntries(Object.entries(config).filter(([k]) => k.startsWith('andar:') || k.startsWith('feito:'))),
     atualizadoEm: config.metas_atualizado_em ?? '',
   }
 }
@@ -319,4 +320,9 @@ export function conferirBanco(db: Banco) {
   const colunas = new Set(linhas(db, 'PRAGMA table_info(monstros)').map((r) => r.name))
   if (!TABELAS.every((t) => tabelas.has(t)) || !['id', 'nome', 'runas', ...CAMPOS_NUMERICOS].every((c) => colunas.has(c)))
     throw new Error('Este arquivo não é um backup do SW Runas.')
+}
+
+export function salvarGuia(db: Banco, chave: string, valor: string) {
+  if (!/^(andar|feito):\w+$/.test(chave)) throw new Error('Item do guia inválido.')
+  db.exec({ sql: 'INSERT OR REPLACE INTO config VALUES (?, ?)', bind: [chave, valor] })
 }

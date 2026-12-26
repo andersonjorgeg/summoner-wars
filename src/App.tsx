@@ -2,17 +2,18 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { chamar } from './db/cliente'
 import { Backup } from './telas/Backup'
 import { Comparar } from './telas/Comparar'
+import { Guia } from './telas/Guia'
 import { Mobs } from './telas/Mobs'
 import { Monstros } from './telas/Monstros'
 import type { Dados } from './tipos'
 
-const ABAS = { comparar: 'Comparar', monstros: 'Monstros', mobs: 'Mobs', backup: 'Backup' } as const
+const ABAS = { guia: 'Guia', comparar: 'Comparar', monstros: 'Monstros', mobs: 'Mobs', backup: 'Backup' } as const
 
 export type Acao = (metodo: string, arg?: unknown) => Promise<boolean>
 
 export function App() {
   const [dados, setDados] = useState<Dados>()
-  const [aba, setAba] = useState<keyof typeof ABAS>('comparar')
+  const [aba, setAba] = useState<keyof typeof ABAS>('guia')
   const [erro, setErro] = useState('')
   const [persistente, setPersistente] = useState<boolean>()
 
@@ -87,6 +88,7 @@ export function App() {
         <h1>SW Runas</h1>
         {erro && <p className="erro" role="alert">{erro}</p>}
         {servidor && <p className="nota">{servidor}</p>}
+        {aba === 'guia' && <Guia dados={dados} acao={acao} />}
         {aba === 'comparar' && <Comparar dados={dados} acao={acao} />}
         {aba === 'monstros' && <Monstros monstros={dados.monstros} acao={acao} />}
         {aba === 'mobs' && <Mobs obter={dados.obter} monstros={dados.monstros} acao={acao} />}

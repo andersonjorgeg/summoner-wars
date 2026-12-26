@@ -5,6 +5,8 @@ import { carregar, conferirBanco, criarEsquema, nomearCopias, salvarMonstro, sem
 import investirJson from './investir.json'
 import mobsJson from './mobs.json'
 import fichasJson from './fichas.json'
+import { passos } from './guia'
+import { salvarGuia } from './db/repo'
 import { alterar, mesclar, ver, type Armazenamento, type Banco as Nuvem } from '../api/monstros'
 import { fichaDe, FRAQUEZAS, quemFaz } from './funcoes'
 import metasJson from './metas.json'
@@ -331,5 +333,20 @@ describe('fichas', () => {
     expect(['USAR', 'INVESTIR', 'GUARDAR', 'FOOD'].map(total)).toEqual([16, 3, 61, 4])
     expect(f.Sath.passiva).toBeNull()
     expect(f.Sath.habilidades).toHaveLength(3)
+  })
+})
+
+describe('guia', () => {
+  it('segue os andares, os status e o que foi marcado', () => {
+    const db = novoBanco()
+    semear(db, metasJson, regrasJson)
+    salvarMonstro(db, monstro('Lushen', { taxa_crit: 69 }))
+    const feito = () => Object.fromEntries(passos(carregar(db)).map((p) => [p.id, p.feito]))
+    expect(feito()).toMatchObject({ colleen40: false, necropole_10: false, lushen: false, necropole_metas: false })
+    salvarGuia(db, 'andar:necropole', '10')
+    salvarGuia(db, 'feito:colleen40', '1')
+    salvarMonstro(db, { ...carregar(db).monstros[0], taxa_crit: 75 })
+    expect(feito()).toMatchObject({ colleen40: true, necropole_10: true, necropole_11: false, lushen: true })
+    expect(() => salvarGuia(db, 'papel:x', '1')).toThrow()
   })
 })
