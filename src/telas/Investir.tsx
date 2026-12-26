@@ -23,6 +23,13 @@ export function Investir({ conteudo, monstros, obter }: { conteudo: Conteudo; mo
   return (
     <article className="investir">
       <h2>Onde investir</h2>
+      <h3>Sua ordem</h3>
+      <ol>
+        {investir.ordem.map((o) => (
+          <li key={o}>{o}</li>
+        ))}
+      </ol>
+      <p className="nota">{investir.depois}</p>
       {runar.length > 0 && (
         <>
           <h3>Runar (você já tem)</h3>

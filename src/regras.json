@@ -56,6 +56,10 @@
   "sug": {
    "nome": "Sugestão do Claude, sem número em guia",
    "url": null
+  },
+  "meu": {
+   "nome": "Sua meta (26/12/2026)",
+   "url": ""
   }
  },
  "conteudos": [
@@ -371,9 +375,9 @@
     "Loren",
     "Fran",
     "Kro A",
-    "Verdehile"
+    "Colleen"
    ],
-   "nota": "Time improvisado: os dos guias usam Abigail, Raoq, Astar, Shamann e Seren. Colleen (vários golpes, cura e bloqueio de cura) é boa candidata se chegar a 6 estrelas.",
+   "nota": "Time improvisado: os dos guias usam Abigail, Raoq, Astar, Shamann e Seren. Colleen entrou no lugar do Verdehile: a barra de ataque dele não funciona aqui.",
    "fontes_chefe": [
     "nec_chefe"
    ],
@@ -393,6 +397,12 @@
        "valor": 100,
        "fonte": "sug",
        "tipo": "sugestao"
+      },
+      {
+       "campo": "precisao",
+       "valor": 45,
+       "fonte": "meu",
+       "tipo": "recomendado"
       }
      ]
     },
@@ -451,8 +461,8 @@
      ]
     },
     {
-     "monstro": "Verdehile",
-     "ajuda": "2 golpes por ataque; o bônus de barra não funciona aqui",
+     "monstro": "Colleen",
+     "ajuda": "Vários golpes, cura e bloqueio de cura",
      "metas": [
       {
        "campo": "hp",
@@ -461,10 +471,10 @@
        "tipo": "sugestao"
       },
       {
-       "campo": "taxa_crit",
-       "valor": 100,
-       "fonte": "verde",
-       "tipo": "guia"
+       "campo": "precisao",
+       "valor": 45,
+       "fonte": "meu",
+       "tipo": "recomendado"
       }
      ]
     }
@@ -1043,18 +1053,6 @@
   }
  ],
  "reservas": [
-  {
-   "monstro": "Colleen",
-   "ajuda": "Necrópole: vários golpes, cura e bloqueio de cura",
-   "metas": [
-    {
-     "campo": "hp",
-     "valor": 19000,
-     "fonte": "sug",
-     "tipo": "sugestao"
-    }
-   ]
-  },
   {
    "monstro": "Sath",
    "ajuda": "Necrópole: bloqueia cura e causa dano contínuo",

@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import type { Acao } from '../App'
+import { CLASSES, Etiqueta, Ficha, fichas } from './Ficha'
 import { CAMPOS, CAMPOS_NUMERICOS, type Campo, type Monstro } from '../tipos'
 
 const vazio = () => ({ nome: '', runas: '', ...Object.fromEntries(CAMPOS_NUMERICOS.map((c) => [c, null])) }) as Monstro
@@ -7,11 +8,14 @@ const vazio = () => ({ nome: '', runas: '', ...Object.fromEntries(CAMPOS_NUMERIC
 export function Monstros({ monstros, acao }: { monstros: Monstro[]; acao: Acao }) {
   const [editando, setEditando] = useState<Monstro>()
   const [busca, setBusca] = useState('')
+  const [classe, setClasse] = useState('')
 
   if (editando)
     return <Formulario inicial={editando} acao={acao} fechar={() => setEditando(undefined)} />
 
-  const lista = monstros.filter((m) => m.nome.toLowerCase().includes(busca.toLowerCase()))
+  const lista = monstros.filter(
+    (m) => m.nome.toLowerCase().includes(busca.toLowerCase()) && (!classe || fichas[m.nome]?.classe === classe),
+  )
   return (
     <>
       <button className="principal" onClick={() => setEditando(vazio())}>Cadastrar monstro</button>
@@ -19,6 +23,19 @@ export function Monstros({ monstros, acao }: { monstros: Monstro[]; acao: Acao }
         <label>
           Buscar ({monstros.length} cadastrados)
           <input type="search" value={busca} onChange={(e) => setBusca(e.target.value)} />
+        </label>
+      )}
+      {monstros.length > 0 && (
+        <label>
+          Classificação
+          <select value={classe} onChange={(e) => setClasse(e.target.value)}>
+            <option value="">Todas</option>
+            {CLASSES.map((c) => (
+              <option key={c} value={c}>
+                {c} ({monstros.filter((m) => fichas[m.nome]?.classe === c).length})
+              </option>
+            ))}
+          </select>
         </label>
       )}
       {monstros.length === 0 && <p>Nenhum monstro ainda. Cadastre aqui ou importe um arquivo na aba Backup.</p>}
@@ -29,6 +46,7 @@ export function Monstros({ monstros, acao }: { monstros: Monstro[]; acao: Acao }
             vel {m.vel_total ?? '?'}{m.vel_base != null && m.vel_bonus != null && ` (${m.vel_base}+${m.vel_bonus})`} · HP {m.hp ?? '?'} ·
             ATK {m.atk ?? '?'} · DEF {m.def ?? '?'}
           </span>
+          <Etiqueta nome={m.nome} />
         </button>
       ))}
     </>
@@ -62,6 +80,7 @@ function Formulario({ inicial, acao, fechar }: { inicial: Monstro; acao: Acao; f
   return (
     <form onSubmit={salvar}>
       <h2>{inicial.id == null ? 'Novo monstro' : `Editar ${inicial.nome}`}</h2>
+      <Ficha nome={inicial.nome} />
       <label>
         Nome
         <input required value={m.nome} onChange={(e) => setM({ ...m, nome: e.target.value })} />

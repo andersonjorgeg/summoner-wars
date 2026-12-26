@@ -4,6 +4,7 @@ import { aFaltar, aplica, avaliar, editarStatus, progresso, pronto, escalar, met
 import { carregar, conferirBanco, criarEsquema, nomearCopias, salvarMonstro, semear, substituirMonstros, validarMonstro, consegui, semearObter, adicionarMonstros, paraSincronizar, aplicarSync, excluirMonstro } from './db/repo'
 import investirJson from './investir.json'
 import mobsJson from './mobs.json'
+import fichasJson from './fichas.json'
 import { alterar, mesclar, ver, type Armazenamento, type Banco as Nuvem } from '../api/monstros'
 import { fichaDe, FRAQUEZAS, quemFaz } from './funcoes'
 import metasJson from './metas.json'
@@ -152,7 +153,7 @@ describe('minhas regras', () => {
   it('todo time tem 5 e as reservas ficam no conteúdo certo', () => {
     for (const c of dados.conteudos) expect(c.times.find((t) => t.id === `${c.id}_meu`)!.membros).toHaveLength(5)
     const reservas = dados.conteudos.map((c) => c.times.find((t) => t.id === `${c.id}_reservas`)?.membros.map((v) => v.opcoes[0]))
-    expect(reservas.filter(Boolean)).toEqual([['Colleen', 'Sath'], ['Kaki'], ['Lushen', 'Shannon']])
+    expect(reservas.filter(Boolean)).toEqual([['Sath'], ['Kaki'], ['Lushen', 'Shannon']])
   })
   it('marca o líder de cada time', () => {
     const lider = (conteudoId: string, timeId: string) => {
@@ -320,5 +321,15 @@ describe('servidor', () => {
     await new Promise((r) => setTimeout(r, 5))
     await post(a, { restaurar: 'v0' })
     expect(await nomes(a)).toEqual([['Fran', 100]])
+  })
+})
+
+describe('fichas', () => {
+  const f = fichasJson as Record<string, { classe: string; habilidades: string[]; passiva: string | null }>
+  it('classifica os 84 e corrige o Sath', () => {
+    const total = (c: string) => Object.values(f).filter((x) => x.classe === c).length
+    expect(['USAR', 'INVESTIR', 'GUARDAR', 'FOOD'].map(total)).toEqual([16, 3, 61, 4])
+    expect(f.Sath.passiva).toBeNull()
+    expect(f.Sath.habilidades).toHaveLength(3)
   })
 })

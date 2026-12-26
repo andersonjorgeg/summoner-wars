@@ -1,0 +1,1415 @@
+{
+ "Cão Infernal (Lv.1)": {
+  "classe": "FOOD",
+  "motivo": "Cópia extra 2★",
+  "estrelas": 2,
+  "parado": true,
+  "despertado": "Sieq",
+  "habilidades": [
+   "Bite: morde o inimigo e recupera 30% do dano causado",
+   "Double Attack: morde o inimigo continuamente para causar grande dano (CD 3 turnos)",
+   "Begin Hunt: aumenta o Poder de Ataque e a Taxa Crítica de todos os aliados por 3 turnos (CD 5 turnos)"
+  ],
+  "passiva": null,
+  "lider": null,
+  "desperta": "Vira Sieq; ganha habilidade nova: Begin Hunt",
+  "2a": "Tem 2A disponível (nome mantém Sieq); muda: Bite; Double Attack",
+  "fonte": "https://swarfarm.com/api/v2/monsters/2933/"
+ },
+ "Cavaleiro Vagante": {
+  "classe": "FOOD",
+  "motivo": "Pouco uso na sua conta",
+  "estrelas": 2,
+  "parado": true,
+  "despertado": "Roid",
+  "habilidades": [
+   "Slash Rocks: golpeia com uma espada gigante, causando dano e com 40% de chance de diminuir a Defesa do alvo por 2 turnos; dano maior conforme seu HP MÁX",
+   "Slash Waves: ataca um inimigo com a espada 2 vezes; cada ataque tem 50% de chance de diminuir o Poder de Ataque do alvo por 2 turnos; dano maior conforme seu HP MÁX (CD 4 turnos)",
+   "Slash Wind: ataca o inimigo com um corte rapidíssimo, fazendo a Barra de Ataque do alvo cair a 0 e provocando-o de forma irresistível por 1 turno; dano maior conforme seu HP MÁX (CD 5 turnos)"
+  ],
+  "passiva": null,
+  "lider": null,
+  "desperta": "Vira Roid; ganha habilidade nova: Slash Wind",
+  "2a": "Tem 2A disponível (nome mantém Roid); muda: Slash Rocks; Slash Waves vira Slash Waves (Passive); Slash Wind vira Slash Wind (Passive)",
+  "fonte": "https://swarfarm.com/api/v2/monsters/1903/"
+ },
+ "Konamiya": {
+  "classe": "GUARDAR",
+  "motivo": "Reserva",
+  "estrelas": 2,
+  "parado": false,
+  "despertado": "Konamiya",
+  "habilidades": [
+   "Onslaught: ataca o inimigo em velocidade extrema; 24% de chance de atordoar",
+   "Resurge: enche a Barra de Ataque de um aliado alvo e aumenta o Poder de Ataque dele por 1 turno (CD 4 turnos)",
+   "Peace: remove todos os efeitos prejudiciais de todos os aliados e recupera 15% do HP de cada um (CD 5 turnos)"
+  ],
+  "passiva": null,
+  "lider": null,
+  "desperta": "Vira Konamiya; ganha habilidade nova: Peace",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/56/"
+ },
+ "Salamandra": {
+  "classe": "FOOD",
+  "motivo": "Pouco uso na sua conta",
+  "estrelas": 3,
+  "parado": true,
+  "despertado": "Krakdon",
+  "habilidades": [
+   "Flame Shock: ataca o inimigo com 50% de chance de diminuir o Poder de Ataque dele por 2 turnos",
+   "Stomp: causa dano ao inimigo e atordoa o alvo por 1 turno; dano aumenta conforme sua Defesa (CD 3 turnos)",
+   "Earthquake: ataca todos os inimigos com um terremoto poderoso e diminui a Barra de Ataque de cada um em 50%; dano maior conforme sua Defesa (CD 6 turnos)"
+  ],
+  "passiva": null,
+  "lider": null,
+  "desperta": "Vira Krakdon; fortalece a habilidade Stomp",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/216/"
+ },
+ "Amazona": {
+  "classe": "GUARDAR",
+  "motivo": "Reserva",
+  "estrelas": 3,
+  "parado": false,
+  "despertado": "Mara",
+  "habilidades": [
+   "Accurate Shot: ataca com precisão, com +30% de chance de Acerto Crítico; dano proporcional ao HP MÁX do inimigo",
+   "Poison Arrow: dispara duas flechas mágicas, cada acerto com 40% de chance de perturbar a recuperação de HP do inimigo por 2 turnos; se o inimigo morrer com esta habilidade, não pode ser revivido (CD 4 turnos)",
+   "Soul Crush: perturba a recuperação de HP por 2 turnos com flechas que destroem a alma do inimigo; se o inimigo morrer com esta habilidade, não pode ser revivido (CD 4 turnos)"
+  ],
+  "passiva": null,
+  "lider": "Poder de Ataque +21% (Guilda)",
+  "desperta": "Vira Mara; desbloqueia habilidade de líder: aumenta o ATQ dos aliados em conteúdo de Guilda em 21%",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/460/"
+ },
+ "Cavaleiro Pinguim": {
+  "classe": "GUARDAR",
+  "motivo": "Reserva",
+  "estrelas": 3,
+  "parado": false,
+  "despertado": "Dona",
+  "habilidades": [
+   "Honorable Attack: avança para atacar, com 20% de chance de atordoar o inimigo por 1 turno",
+   "Start Battle: ataca um inimigo 2 vezes com um avanço rápido, cada ataque diminuindo a Velocidade de Ataque e a Defesa por 2 turnos (CD 3 turnos)",
+   "Ready to Attack: remove todos os efeitos prejudiciais de todos os aliados e aumenta a Barra de Ataque em pelo menos 15%, mais 5% adicionais por efeito prejudicial removido (CD 4 turnos)"
+  ],
+  "passiva": null,
+  "lider": "HP +30% (monstros de Luz)",
+  "desperta": "Vira Dona; ganha habilidade nova: Ready to Attack",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/450/"
+ },
+ "Guarda Élfico": {
+  "classe": "GUARDAR",
+  "motivo": "Reserva",
+  "estrelas": 3,
+  "parado": false,
+  "despertado": "Lucien",
+  "habilidades": [
+   "Strafe: dispara 2 tiros rapidamente e pode disparar um tiro adicional por chance; a chance do tiro adicional é igual à sua Taxa Crítica",
+   "Ankle Shot: ataca um inimigo com 80% de chance de atordoá-lo por 1 turno; se o alvo for atordoado, você ganha outro turno instantaneamente (CD 4 turnos)",
+   "Steady Shot: mira um alvo para causar dano substancial; se o inimigo estiver congelado, atordoado ou dormindo, o dano aumenta 50% (CD 5 turnos)"
+  ],
+  "passiva": null,
+  "lider": "Velocidade de Ataque +15% (geral)",
+  "desperta": "Vira Lucien; desbloqueia habilidade de líder: aumenta a VEL dos aliados em 15%",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/973/"
+ },
+ "Ramahan": {
+  "classe": "GUARDAR",
+  "motivo": "Reserva",
+  "estrelas": 3,
+  "parado": false,
+  "despertado": "Ramahan",
+  "habilidades": [
+   "Scratch: ataca o inimigo com garras afiadíssimas e diminui a Defesa por 2 turnos; dano maior conforme sua Defesa",
+   "Seize: ataca o inimigo e remove todos os efeitos benéficos do alvo; dano maior conforme sua Defesa (CD 3 turnos)",
+   "Smother: causa dano proporcional à sua Defesa ao inimigo alvo; se o alvo morrer, você ganha outro turno instantaneamente; o dano também aumenta conforme o HP do inimigo diminui (CD 4 turnos)"
+  ],
+  "passiva": null,
+  "lider": "Velocidade de Ataque +23% (monstros de Vento)",
+  "desperta": "Vira Ramahan; ganha habilidade nova: Smother",
+  "2a": "Já é 2A (nome mantém Ramahan); no 2A mudou: Scratch; Seize",
+  "fonte": "https://swarfarm.com/api/v2/monsters/1298/",
+  "aviso": "A planilha descreve a versão 2A: confira no jogo."
+ },
+ "Lutador Neostone (Trevas)": {
+  "classe": "GUARDAR",
+  "motivo": "4★: não usar como material",
+  "estrelas": 4,
+  "parado": true,
+  "despertado": "Karl",
+  "habilidades": [
+   "Combat Knife: golpeia com uma adaga, atacando o inimigo 2 vezes e em seguida aumentando seu Poder de Ataque por 2 turnos",
+   "Relentless Strike: aumenta sua Taxa Crítica por 2 turnos e ataca instantaneamente um inimigo com um golpe poderoso; recupera seu HP em 30% do dano causado; este ataque não será Glancing Hit (CD 3 turnos)",
+   "Piercing Dagger: ataca o inimigo com Acerto Crítico garantido, causando dano que ignora todos os efeitos benéficos que reduzem o dano recebido; ignora todos os efeitos que resistem à morte (CD 5 turnos)"
+  ],
+  "passiva": null,
+  "lider": "Poder de Ataque +25% (geral)",
+  "desperta": "Vira Karl; desbloqueia habilidade de líder: aumenta o ATQ dos aliados em 25%",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/903/"
+ },
+ "Guarda Élfico (Trevas)": {
+  "classe": "GUARDAR",
+  "motivo": "4★: não usar como material",
+  "estrelas": 4,
+  "parado": true,
+  "despertado": "Isillen",
+  "habilidades": [
+   "Strafe: dispara 2 tiros rapidamente e pode disparar um tiro adicional por chance, igual à sua Taxa Crítica; cada ataque tem 30% de chance de diminuir a Velocidade de Ataque do inimigo por 2 turnos",
+   "Arrow Storm: ataca inimigos aleatórios 4 vezes; cada ataque tem 75% de chance de causar Dano Contínuo por 2 turnos; diminui o tempo de recarga de [Arrow Storm] em 1 turno sempre que você ataca um inimigo sob Dano Contínuo (CD 4 turnos)"
+  ],
+  "passiva": "Supportive Fire(Passive): dá fogo de cobertura para aliados sob ataque 3 vezes e inflige Dano Contínuo por 1 turno; o dano é baseado no seu Poder de Ataque contra os inimigos que atacam seus aliados [Efeito Automático]",
+  "lider": "Poder de Ataque +20% (geral)",
+  "desperta": "Vira Isillen; fortalece a habilidade Strafe",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/974/"
+ },
+ "Guerreiro Gigante (Trevas)": {
+  "classe": "GUARDAR",
+  "motivo": "4★: não usar como material",
+  "estrelas": 4,
+  "parado": true,
+  "despertado": "Trasar",
+  "habilidades": [
+   "Iron Throw: ataca o inimigo com 50% de chance de reduzir a Barra de Ataque em 30%",
+   "Atlas Stone: joga a arma para o céu e compartilha dano com todos os inimigos na quantidade do seu HP MÁX no seu próximo turno; este ataque não pode ser contra-atacado (CD 6 turnos)"
+  ],
+  "passiva": "Weight of Death (Passive): sem a arma na mão, você não pode contra-atacar nem atacar junto com outros aliados, mas anula todo o dano recebido que poderia te matar e ganha outro turno instantaneamente; além disso, aumenta o dano de [Atlas Stone] em 15% sempre que um aliado ou inimigo morre, até 30% [Efeito Automático]",
+  "lider": "HP +22% (geral)",
+  "desperta": "Vira Trasar; +25% de RES",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/1238/"
+ },
+ "Silfo": {
+  "classe": "GUARDAR",
+  "motivo": "4★: não usar como material",
+  "estrelas": 4,
+  "parado": true,
+  "despertado": "Shimitae",
+  "habilidades": [
+   "Spirit Throw: joga um pequeno espírito no inimigo, com 75% de chance de diminuir a Barra de Ataque dele em 30%",
+   "Cyclone: ataca todos os inimigos 3 vezes com um ciclone; cada golpe tem 40% de chance de aumentar a chance de o inimigo acertar Glancing Hit por 2 turnos; dano aumenta conforme a Velocidade de Ataque (CD 4 turnos)",
+   "Airbender: cria um furacão ao redor do inimigo para remover todos os efeitos benéficos e absorve 50% da Barra de Ataque; dano +30% se o inimigo não tinha efeitos benéficos (CD 5 turnos)"
+  ],
+  "passiva": null,
+  "lider": "Velocidade de Ataque +24% (Arena)",
+  "desperta": "Vira Shimitae; fortalece a habilidade Cyclone",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/549/"
+ },
+ "Súcubo": {
+  "classe": "GUARDAR",
+  "motivo": "4★: não usar como material",
+  "estrelas": 4,
+  "parado": true,
+  "despertado": "Selena",
+  "habilidades": [
+   "Dreamy Invitation: ataca sem acordar o inimigo que está dormindo; 50% de chance de pôr o alvo para dormir por 1 turno; recupera 50% da Barra de Ataque se o inimigo dormir após o ataque",
+   "Strike of Rejection: ataca sem acordar o inimigo que está dormindo; perturba a recuperação de HP do alvo por 2 turnos e põe o inimigo para dormir por 1 turno; dano +50% se o alvo estiver dormindo (CD 4 turnos)",
+   "Blooming Nightmare: ataca sem acordar o inimigo que está dormindo; ataca alvos aleatórios 5 vezes; põe para dormir por 1 turno quem não está dormindo e aumenta a duração do Sono de quem está dormindo em 1 turno cada, até 3 turnos (CD 5 turnos)"
+  ],
+  "passiva": null,
+  "lider": "Resistência +40% (Arena)",
+  "desperta": "Vira Selena; desbloqueia habilidade de líder: aumenta a RES dos aliados na Arena em 40%",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/806/"
+ },
+ "Cavaleiro da Morte": {
+  "classe": "GUARDAR",
+  "motivo": "4★: não usar como material",
+  "estrelas": 4,
+  "parado": true,
+  "despertado": "Briand",
+  "habilidades": [
+   "Deadly Blow: 50% de chance de perturbar a recuperação de HP do alvo por 2 turnos, com um ataque cujo dano aumenta conforme seu HP MÁX",
+   "Deadly Wave: ataca todos os inimigos com dano proporcional ao seu HP MÁX e 75% de chance de diminuir o Poder de Ataque deles por 2 turnos; além disso, recupera o HP dos 2 aliados com menor proporção de HP em 15% do seu HP MÁX (CD 3 turnos)",
+   "Supply: revive um aliado morto e iguala a proporção de HP de todos os aliados; além disso, recupera o HP de todos os aliados em 15% por 2 turnos (CD 7 turnos)"
+  ],
+  "passiva": null,
+  "lider": "Resistência +30% (geral)",
+  "desperta": "Vira Briand; +15 de VEL",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/524/"
+ },
+ "Sereia": {
+  "classe": "GUARDAR",
+  "motivo": "4★: não usar como material",
+  "estrelas": 4,
+  "parado": true,
+  "despertado": "Cichlid",
+  "habilidades": [
+   "Mana Bubble: estoura uma bolha de mana que causa dano a um inimigo, com 50% de chance de remover um efeito benéfico; dano aumenta conforme seu HP MÁX",
+   "Air Shield: remove todos os efeitos prejudiciais do aliado alvo e cria um escudo proporcional a 25% do seu HP MÁX por 3 turnos (CD 4 turnos)",
+   "Crushed Hopes: ataca o inimigo alvo 3 vezes, sempre com vantagem de atributo; o 1º ataque remove 1 efeito benéfico, o 2º tem 80% de chance de diminuir a Defesa por 2 turnos e o 3º tem 80% de chance de aumentar o tempo de recarga das habilidades em 2 turnos (CD 4 turnos)"
+  ],
+  "passiva": null,
+  "lider": "Precisão +30% (geral)",
+  "desperta": "Vira Cichlid; +15 de VEL",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/837/"
+ },
+ "Assassina": {
+  "classe": "GUARDAR",
+  "motivo": "4★: não usar como material",
+  "estrelas": 4,
+  "parado": true,
+  "despertado": "Tanya",
+  "habilidades": [
+   "Expose Weakness: ataca um inimigo procurando sua fraqueza, com 50% de chance de diminuir a Defesa dele por 2 turnos",
+   "Capture Opportunity: aumenta seu Poder de Ataque e sua Taxa Crítica por 2 turnos e te concede outro turno instantaneamente (CD 5 turnos)",
+   "Shadow Assault: ataca o inimigo; se o alvo morrer, ataca outro inimigo na pior condição de HP com +30% de dano, com um ataque que não será Glancing Hit (CD 5 turnos)"
+  ],
+  "passiva": null,
+  "lider": "Taxa Crítica +19% (geral)",
+  "desperta": "Vira Tanya; +15% de Taxa Crít.",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/869/"
+ },
+ "Lutador Neostone": {
+  "classe": "GUARDAR",
+  "motivo": "4★: não usar como material",
+  "estrelas": 4,
+  "parado": true,
+  "despertado": "Logan",
+  "habilidades": [
+   "Combat Knife: golpeia com uma adaga, atacando o inimigo 2 vezes e em seguida aumentando seu Poder de Ataque por 2 turnos",
+   "Sharp Strike: ataca o inimigo deixando um Efeito de Marca (Branding) por 1 turno; se for Acerto Crítico, também diminui a Defesa do inimigo por 2 turnos; ganha outro turno instantaneamente se o HP do alvo ficar abaixo de 50% após o ataque (CD 4 turnos)",
+   "Push Through: ataca o inimigo 2 vezes com Acerto Crítico sempre; cada acerto diminui a Velocidade de Ataque por 3 turnos e a Barra de Ataque em 75%; ganha um turno instantaneamente se a Barra de Ataque do inimigo for esgotada por este ataque (CD 5 turnos)"
+  ],
+  "passiva": null,
+  "lider": "Poder de Ataque +33% (Guilda)",
+  "desperta": "Vira Logan; desbloqueia habilidade de líder: aumenta o ATQ dos aliados em conteúdo de Guilda em 33%",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/899/"
+ },
+ "Mago dos Dados": {
+  "classe": "GUARDAR",
+  "motivo": "4★: não usar como material",
+  "estrelas": 4,
+  "parado": true,
+  "despertado": "Morris",
+  "habilidades": [
+   "Roll Dice: rola 2 dados para atacar o inimigo alvo 2 vezes e concede um efeito conforme cada número obtido, por 2 turnos: 4: Irrecuperável, 5: Diminuir DEF, 6: chance aumentada de acertar Glancing Hit; se os números forem iguais, ganha outro turno instantaneamente",
+   "Unlucky 7: rola 2 dados para atacar todos os inimigos; se a soma for maior que 7, atordoa por 1 turno, e se for menor que 7, diminui a Velocidade de Ataque por 2 turnos; se os números forem iguais, ganha outro turno instantaneamente (CD 4 turnos)"
+  ],
+  "passiva": "To Live or To Die (Passive): rola 2 dados todo turno para recuperar seu HP e revive 1 aliado morto se os números forem iguais; quanto maior a soma, mais HP você recupera e mais HP o aliado revivido terá; quanto menor a soma, maior o aumento da Barra de Ataque do aliado revivido [Efeito Automático]",
+  "lider": "Velocidade de Ataque +24% (Guilda)",
+  "desperta": "Vira Morris; desbloqueia habilidade de líder: aumenta a VEL dos aliados em conteúdo de Guilda em 24%",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/1020/"
+ },
+ "Elementalista da Ordem Mágica": {
+  "classe": "GUARDAR",
+  "motivo": "Boa: Bloqueio de cura e dano contínuo",
+  "estrelas": 4,
+  "parado": true,
+  "despertado": "Nobella",
+  "habilidades": [
+   "Elemental Throw: ataca o inimigo com 20% de chance de remover 1 efeito benéfico e 50% de chance de perturbar a recuperação de HP dele por 2 turnos",
+   "Elemental Fragment: ataca o inimigo 2 vezes; cada acerto tem 80% de chance de infligir Dano Contínuo por 2 turnos e 80% de chance de impedir o inimigo de remover efeitos prejudiciais por 2 turnos (CD 4 turnos)",
+   "Spiritual Thunder: ataca todos os inimigos de 2 a 4 vezes para infligir Dano Contínuo por 2 turnos; aumenta sua Barra de Ataque em 10% proporcionalmente ao número de Danos Contínuos infligidos por este ataque (CD 5 turnos)"
+  ],
+  "passiva": null,
+  "lider": "Precisão +35% (geral)",
+  "desperta": "Vira Nobella; desbloqueia habilidade de líder: aumenta a Precisão dos aliados em 35%",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/2450/"
+ },
+ "Sílfide": {
+  "classe": "GUARDAR",
+  "motivo": "4★: não usar como material",
+  "estrelas": 4,
+  "parado": true,
+  "despertado": "Fria",
+  "habilidades": [
+   "Fiery Cut: corta o inimigo com uma lâmina afiada, com 30% de chance de infligir Dano Contínuo por 3 turnos",
+   "Fiery Tornado: ataca todos os inimigos com um tornado de fogo, com dano proporcional ao seu HP MÁX, e recupera o HP de todos os aliados em 25% (CD 3 turnos)"
+  ],
+  "passiva": "Sacrifice(Passive): no momento da morte, sacrifica-se para remover todos os efeitos prejudiciais e recuperar totalmente o HP de todos os aliados; além disso, diminui em 20% os efeitos de habilidades que diminuem a Barra de Ataque dos seus aliados [Efeito Automático] (CD 10 turnos)",
+  "lider": "Resistência +50% (monstros de Fogo)",
+  "desperta": "Vira Fria; fortalece a habilidade Sacrifice(Passive)",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/262/"
+ },
+ "Ninja": {
+  "classe": "GUARDAR",
+  "motivo": "4★: não usar como material",
+  "estrelas": 4,
+  "parado": true,
+  "despertado": "Garo",
+  "habilidades": [
+   "Ninja Stars: ataca 1 inimigo e aplica Dano Contínuo por 1 turno; o dano aumenta conforme sua Velocidade de Ataque.",
+   "Dragon Attack: ataca 1 inimigo 2 vezes; cada golpe tem 50% de chance de atordoar (CD 3 turnos)."
+  ],
+  "passiva": "Narrow Escape (Passive): anula 1 dano fatal e aumenta sua Barra de Ataque em 50%; ativa só 1 vez entre seus turnos. [Efeito Automático]",
+  "lider": "Velocidade de Ataque +30% para aliados de Fogo",
+  "desperta": "Vira Garo; desbloqueia habilidade de líder: aumenta a VEL dos aliados de Fogo em 30%",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/246/"
+ },
+ "Ladrão Fantasma": {
+  "classe": "GUARDAR",
+  "motivo": "4★: não usar como material",
+  "estrelas": 4,
+  "parado": true,
+  "despertado": "Jean",
+  "habilidades": [
+   "Scene of the Crime: ataca 1 inimigo com +30% de Taxa Crítica e tem 20% de chance de atordoar por 1 turno.",
+   "Surprise Visit: ataca com +30% de Taxa Crítica e atordoa se o ataque for Acerto Crítico; o dano ignora efeitos benéficos que reduzem o dano recebido (CD 3 turnos)."
+  ],
+  "passiva": "Quality of Phantom (Passive): aumenta sua Barra de Ataque em 50% quando o alvo é derrotado ou atordoado após um ataque; causa +100% de dano se o HP do inimigo for maior que o seu. [Efeito Automático]",
+  "lider": "Resistência +40% na Arena",
+  "desperta": "Vira Jean; desbloqueia habilidade de líder: aumenta a RES dos aliados na Arena em 40%",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/248/"
+ },
+ "Garota Kung Fu": {
+  "classe": "GUARDAR",
+  "motivo": "4★: não usar como material",
+  "estrelas": 4,
+  "parado": true,
+  "despertado": "Hong Hua",
+  "habilidades": [
+   "Energy Ball: ataca 1 inimigo e tem 50% de chance de reduzir a Defesa por 1 turno; 30% de chance de ativar Twist Kick em sequência.",
+   "Twist Kick: ataca o alvo, tem 80% de chance de reduzir a Barra de Ataque em 50% e reduz a Velocidade de Ataque por 2 turnos; se a Barra de Ataque esvaziar, atordoa por 1 turno; 20% de chance de ativar Fire Dragon Attack em sequência (CD 4 turnos).",
+   "Fire Dragon Attack: ataca o alvo e mais 3 vezes aleatoriamente, provocando por 1 turno em cada ataque; cada ataque tem 50% de chance de aumentar em 1 turno a duração de efeito prejudicial no inimigo; contra-ataca com 25% de chance quando atacada enquanto em recarga (CD 5 turnos)."
+  ],
+  "passiva": null,
+  "lider": "Poder de Ataque +33% na Arena",
+  "desperta": "Vira Hong Hua; ganha habilidade nova: Twist Kick",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/240/"
+ },
+ "Bombardeiro Kobold": {
+  "classe": "GUARDAR",
+  "motivo": "4★: não usar como material",
+  "estrelas": 4,
+  "parado": true,
+  "despertado": "Zibrolta",
+  "habilidades": [
+   "Firecracker: ataca 1 inimigo 3 vezes; o último golpe tem 25% de chance de instalar uma bomba que detona após 2 turnos.",
+   "Multi-Firecracker: ataca todos os inimigos 3 vezes; cada golpe tem 35% de chance de aplicar Dano Contínuo por 2 turnos; reduz a recarga de Multi-Firecracker em 1 turno sempre que aplicar Dano Contínuo (CD 4 turnos).",
+   "Meteor Bomb: ataca os inimigos aleatoriamente 4 vezes; cada ataque aplica Dano Contínuo por 2 turnos; detona imediatamente as bombas se o inimigo tiver bombas (CD 5 turnos)."
+  ],
+  "passiva": null,
+  "lider": "Precisão +50% para aliados de Fogo",
+  "desperta": "Vira Zibrolta; ganha habilidade nova: Meteor Bomb",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/238/"
+ },
+ "Dançarina Celestial": {
+  "classe": "GUARDAR",
+  "motivo": "4★: não usar como material",
+  "estrelas": 4,
+  "parado": true,
+  "despertado": "Hwahee",
+  "habilidades": [
+   "Graceful Touch: ataca 1 inimigo e tem 30% de chance de aumentar a chance de ele causar Glancing Hit (acerto de raspão) por 2 turnos.",
+   "Amuse: recupera o HP de todos os aliados e aumenta o Poder de Ataque deles por 3 turnos; a cura é proporcional ao Poder de Ataque (CD 4 turnos).",
+   "Pride Will Fall: ataca os inimigos aleatoriamente, cada ataque tem 30% de chance de reduzir a Defesa por 2 turnos, e aumenta o Poder de Ataque de todos os aliados por 2 turnos; aumenta a Barra de Ataque de todos os aliados em 10% cada vez que atacar um inimigo com Defesa reduzida (CD 5 turnos)."
+  ],
+  "passiva": null,
+  "lider": "Poder de Ataque +33% na Guilda",
+  "desperta": "Vira Hwahee; fortalece a habilidade Amuse",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/256/"
+ },
+ "Sereia (Fogo)": {
+  "classe": "GUARDAR",
+  "motivo": "4★: não usar como material",
+  "estrelas": 4,
+  "parado": true,
+  "despertado": "Platy",
+  "habilidades": [
+   "Mana Bubble: causa dano a 1 inimigo e remove 1 efeito benéfico; o dano aumenta conforme seu HP MÁX.",
+   "Grant Life: recupera HP e Barra de Ataque do aliado alvo em 40% cada; se usada em aliado morto, revive com 40% de HP e 40% de Barra de Ataque, mas adiciona 2 turnos de recarga (CD 4 turnos).",
+   "Burning Hearts: ataca 1 inimigo, com 80% de chance para cada efeito de atordoar por 1 turno e colocar todas as habilidades do alvo em recarga máxima; se seu HP estiver em 50% ou menos, atordoa por 2 turnos (CD 4 turnos)."
+  ],
+  "passiva": null,
+  "lider": "Velocidade de Ataque +24% na Guilda",
+  "desperta": "Vira Platy; fortalece a habilidade Mana Bubble",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/835/"
+ },
+ "Agente Neostone": {
+  "classe": "GUARDAR",
+  "motivo": "4★: não usar como material",
+  "estrelas": 4,
+  "parado": true,
+  "despertado": "Lisa",
+  "habilidades": [
+   "Preemptive Strike: ataca 1 inimigo 2 vezes; cada golpe tem 25% de chance de aumentar a chance de Glancing Hit do inimigo por 2 turnos.",
+   "Cutting Magic: ataca 1 inimigo e remove todos os efeitos benéficos do alvo; se remover 2 ou mais, aumenta a Barra de Ataque de todos os aliados em 20% cada (CD 4 turnos).",
+   "Attack Command: remove todos os efeitos prejudiciais de todos os aliados e ataca o alvo junto com 2 outros aliados; se não houver efeito prejudicial para remover, recupera o HP de todos os aliados em 15% (CD 5 turnos)."
+  ],
+  "passiva": null,
+  "lider": "Taxa Crítica +24% na Guilda",
+  "desperta": "Vira Lisa; desbloqueia habilidade de líder: aumenta a Taxa Crít. dos aliados em conteúdo de Guilda em 24%",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/875/"
+ },
+ "Maga da Harpa (Fogo)": {
+  "classe": "GUARDAR",
+  "motivo": "4★: não usar como material",
+  "estrelas": 4,
+  "parado": true,
+  "despertado": "Harmonia",
+  "habilidades": [
+   "Tempting Dream: ataca o alvo, com 10% de chance de aplicar Sono por 1 turno e 30% de chance de absorver 15% da Barra de Ataque; o dano aumenta conforme sua Velocidade de Ataque.",
+   "Healing Music: remove os efeitos prejudiciais de 1 aliado alvo, recupera o HP de todos os aliados em 20% cada e concede imunidade por 1 turno (CD 4 turnos).",
+   "Unwanted Harmony: iguala o HP do inimigo alvo (exceto Chefe) ao do aliado com menor HP; reduz o HP do inimigo alvo em 15% e recupera o HP do aliado alvo em 15% (CD 6 turnos)."
+  ],
+  "passiva": null,
+  "lider": "HP +33% na Guilda",
+  "desperta": "Vira Harmonia; +25% de RES",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/1029/"
+ },
+ "Gárgula (Fogo)": {
+  "classe": "GUARDAR",
+  "motivo": "4★: não usar como material",
+  "estrelas": 4,
+  "parado": true,
+  "despertado": "Kunite",
+  "habilidades": [
+   "Stone Claws: ataca 1 inimigo com dano que aumenta conforme sua Defesa e tem 30% de chance de atordoar por 1 turno; aumenta sua Defesa em 30% (acumula até 5 vezes).",
+   "Destructive Claws: causa dano proporcional à sua Defesa, destrói o HP do alvo pela quantidade de dano causado e provoca por 1 turno; depois vira pedra/estátua até o início do próximo turno (CD 5 turnos)."
+  ],
+  "passiva": "Statue of Protection (Passive): no início da batalha, ou se seu turno terminar com HP de 70% ou mais, vira pedra/estátua até o início do próximo turno; o dano recebido pelos aliados é reduzido gradualmente se o aliado for atacado com múltiplos golpes enquanto você estiver como estátua; não acumula com outros efeitos de redução de dano. [Efeito Automático]",
+  "lider": "HP +40% para aliados de Fogo",
+  "desperta": "Vira Kunite; desbloqueia habilidade de líder: aumenta o HP dos aliados de Fogo em 40%",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/1319/"
+ },
+ "Mestra da Cítara": {
+  "classe": "GUARDAR",
+  "motivo": "Cópia repetida: usar só como skill-up da outra",
+  "estrelas": 4,
+  "parado": true,
+  "despertado": "Hongyeon",
+  "habilidades": [
+   "Flower Blooming Song: ataca 1 inimigo e tem 50% de chance de aumentar a chance de Glancing Hit dele por 2 turnos.",
+   "Melody of Resentment: toca uma canção até o início do próximo turno: o inimigo que tiver um turno perde 5% de HP e tem 75% de chance de ter o Poder de Ataque reduzido por 1 turno; enquanto toca, você fica imune a efeitos incapacitantes, sua Velocidade de Ataque cai pela metade e você não pode atacar junto nem contra-atacar (CD 4 turnos).",
+   "Millennium Melody: aumenta a Barra de Ataque de todos os aliados, exceto você, em 15% cada e toca uma canção até o início do próximo turno: o aliado que tiver um turno recupera 15% de HP e tem o Poder de Ataque aumentado por 1 turno; enquanto toca, você fica imune a efeitos incapacitantes, sua Velocidade de Ataque cai pela metade e você não pode atacar junto nem contra-atacar (CD 5 turnos)."
+  ],
+  "passiva": null,
+  "lider": "HP +33% na Guilda",
+  "desperta": "Vira Hongyeon; desbloqueia habilidade de líder: aumenta o HP dos aliados em conteúdo de Guilda em 33%",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/1619/"
+ },
+ "Mestre do Veneno": {
+  "classe": "GUARDAR",
+  "motivo": "4★: não usar como material",
+  "estrelas": 4,
+  "parado": true,
+  "despertado": "Todd",
+  "habilidades": [
+   "Concussive Shot: ataca 1 inimigo e tem 30% de chance de atordoar por 1 turno.",
+   "Poison Shot Fire: ataca 1 inimigo, com 75% de chance de remover todos os efeitos benéficos do alvo e 75% de chance de aplicar 2 Danos Contínuos por 2 turnos (CD 4 turnos).",
+   "Fight Poison with Poison: remove o Dano Contínuo de todos os aliados e ataca todos os inimigos; aplica Dano Contínuo no inimigo igual ao número de Danos Contínuos removidos, por 2 turnos (CD 5 turnos)."
+  ],
+  "passiva": null,
+  "lider": "Precisão +40% na Masmorra",
+  "desperta": "Vira Todd; desbloqueia habilidade de líder: aumenta a Precisão dos aliados nas Masmorras em 40%",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/1700/"
+ },
+ "Dançarina das Lâminas": {
+  "classe": "GUARDAR",
+  "motivo": "4★: não usar como material",
+  "estrelas": 4,
+  "parado": true,
+  "despertado": "Berenice",
+  "habilidades": [
+   "Reverse Turn: ataca 1 inimigo e tem 50% de chance de reduzir a Barra de Ataque em 30%.",
+   "Crescent Blade: ataca todos os inimigos 2 vezes; cada golpe tem 50% de chance de reduzir a Velocidade de Ataque por 2 turnos (CD 4 turnos).",
+   "Full Moon: aumenta a Barra de Ataque de todos os aliados em 30% e aumenta a Velocidade de Ataque e a Taxa Crítica por 2 turnos cada (CD 5 turnos)."
+  ],
+  "passiva": null,
+  "lider": "Velocidade de Ataque +24% na Guilda",
+  "desperta": "Vira Berenice; +25% de Precisão",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/1710/"
+ },
+ "Ferreira de Runa (Fogo)": {
+  "classe": "GUARDAR",
+  "motivo": "4★: não usar como material",
+  "estrelas": 4,
+  "parado": true,
+  "despertado": "Miriam",
+  "habilidades": [
+   "Power Swing: ataca 1 inimigo e tem 30% de chance de atordoar por 1 turno.",
+   "Beneficial Hammering: aumenta Poder de Ataque e Defesa de todos os aliados por 2 turnos; se GREAT ativar, com 30% de chance, aumenta Poder de Ataque e Defesa por 3 turnos e cria em todos os aliados um escudo que absorve dano por 3 turnos; o escudo é proporcional ao seu nível (CD 5 turnos)."
+  ],
+  "passiva": "Blacksmith's Technique (Passive): aumenta em 35% os efeitos de aumento de Poder de Ataque, Defesa e Velocidade de Ataque que os aliados recebem; efeitos da mesma habilidade não acumulam entre si. [Efeito Automático]",
+  "lider": "Defesa +40% para aliados de Fogo",
+  "desperta": "Vira Miriam; desbloqueia habilidade de líder: aumenta a DEF dos aliados de Fogo em 40%",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/1897/"
+ },
+ "Cavaleiro Chocolate": {
+  "classe": "GUARDAR",
+  "motivo": "4★: não usar como material",
+  "estrelas": 4,
+  "parado": true,
+  "despertado": "Pavé",
+  "habilidades": [
+   "Bitter Strike: ataca 1 inimigo e tem 50% de chance de reduzir a Barra de Ataque em 30%.",
+   "More Cacao: ao aumentar o teor de cacau, Bitter Strike passa a atacar todos os inimigos e você fica imune a efeitos incapacitantes; More Cacao é dispensado quando você recebe, no total, dano igual a 50% do seu HP MÁX (CD 5 turnos)."
+  ],
+  "passiva": "Dark Chocolate (Passive): ataca adicionalmente se seu HP estiver em 70% ou mais ao atacar um inimigo no seu turno. [Efeito Automático]",
+  "lider": "Poder de Ataque +25% (geral)",
+  "desperta": "Vira Pavé; desbloqueia habilidade de líder: aumenta o ATQ dos aliados em 25%",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/2052/"
+ },
+ "Rainha dos Mercenários": {
+  "classe": "GUARDAR",
+  "motivo": "4★: não usar como material",
+  "estrelas": 4,
+  "parado": true,
+  "despertado": "Solveig",
+  "habilidades": [
+   "Amputate: ataca 1 inimigo 2 vezes; cada golpe tem 20% de chance de reduzir a Defesa por 2 turnos.",
+   "Axe Technique of the Mercenary Queen: ataca 1 inimigo 2 vezes; o 1º golpe aplica Marca (Branding) por 1 turno com 100% de chance e atordoa por 1 turno com 50% de chance; o 2º golpe tem 50% de chance de absorver 30% da Barra de Ataque (CD 4 turnos)."
+  ],
+  "passiva": "Innate Physical (Passive): recupera 20% do seu HP a cada turno; se tiver recebido menos de 20% do seu HP MÁX em dano no turno anterior, o dano causado neste turno aumenta em 100%. [Efeito Automático]",
+  "lider": "Velocidade de Ataque +28% na Guilda",
+  "desperta": "Vira Solveig; desbloqueia habilidade de líder: aumenta a VEL dos aliados em conteúdo de Guilda em 28%",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/2193/"
+ },
+ "Undine": {
+  "classe": "GUARDAR",
+  "motivo": "4★: não usar como material",
+  "estrelas": 4,
+  "parado": true,
+  "despertado": "Mikene",
+  "habilidades": [
+   "Ice Drop: ataca 1 inimigo e tem 35% de chance de congelar por 1 turno; a chance sobe para 100% se o HP do inimigo estiver melhor que o seu.",
+   "Aqua Frenzy: ataca todos os inimigos e tem 50% de chance de aumentar a chance de Glancing Hit deles por 2 turnos; também cura o aliado com menor HP em 35% (CD 4 turnos).",
+   "Revive: revive 1 aliado morto com 40% de HP e concede imunidade por 1 turno; se usada em aliado vivo, concede Proteção da Alma (Soul Protection) por 3 turnos; reduz a recarga de Revive em 2 turnos sempre que um aliado for derrotado (CD 7 turnos)."
+  ],
+  "passiva": null,
+  "lider": "Defesa +40% para aliados de Água",
+  "desperta": "Vira Mikene; fortalece a habilidade Ice Drop",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/623/"
+ },
+ "Súcubo (Água)": {
+  "classe": "GUARDAR",
+  "motivo": "4★: não usar como material",
+  "estrelas": 4,
+  "parado": true,
+  "despertado": "Izaria",
+  "habilidades": [
+   "Dreamy Invitation: ataca sem acordar inimigo em Sono; 50% de chance de aplicar Sono por 1 turno; se o inimigo dormir após o ataque, recupera 50% da Barra de Ataque.",
+   "Strike of Rejection: ataca sem acordar inimigo em Sono; bloqueia a recuperação de HP do alvo por 2 turnos e aplica Sono por 1 turno; +50% de dano se o alvo estiver dormindo (CD 4 turnos).",
+   "Parting Gift: ataca sem acordar inimigo em Sono; ataca o alvo 4 vezes, recupera HP igual a 50% do dano causado e absorve 25% da Barra de Ataque do inimigo; aplica Sono por 2 turnos quando a Barra de Ataque do inimigo esvaziar (CD 5 turnos)."
+  ],
+  "passiva": null,
+  "lider": "Velocidade de Ataque +24% na Arena",
+  "desperta": "Vira Izaria; desbloqueia habilidade de líder: aumenta a VEL dos aliados na Arena em 24%",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/615/"
+ },
+ "Curinga": {
+  "classe": "GUARDAR",
+  "motivo": "4★: não usar como material",
+  "estrelas": 4,
+  "parado": true,
+  "despertado": "Sian",
+  "habilidades": [
+   "Flying Cards: ataca 1 inimigo e tem 70% de chance de bloquear a recuperação de HP dele por 2 turnos.",
+   "Surprise Bomb: instala uma bomba em todos os inimigos, que detona após 2 turnos; esta habilidade recebe +50% de Precisão adicional (CD 5 turnos)."
+  ],
+  "passiva": "Revival Magic (Passive): ao morrer, revive com 25% de HP, invencibilidade e imunidade por 1 turno (CD 8 turnos). [Efeito Automático]",
+  "lider": "HP +33% na Masmorra",
+  "desperta": "Vira Sian; ganha habilidade nova: Revival Magic (Passive)",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/593/"
+ },
+ "Vampiro": {
+  "classe": "GUARDAR",
+  "motivo": "4★: não usar como material",
+  "estrelas": 4,
+  "parado": true,
+  "despertado": "Liesel",
+  "habilidades": [
+   "Vampire Bat: ataca 2 vezes e recupera HP igual a 30% do dano causado.",
+   "Weaken: ataca 1 inimigo 2 vezes; cada golpe tem 50% de chance de reduzir o Poder de Ataque por 2 turnos, reduzir a Velocidade de Ataque por 2 turnos e bloquear o alvo de receber efeitos benéficos por 2 turnos (CD 4 turnos).",
+   "Killing Wave: ataca todos os inimigos 5 vezes, sempre com Acerto Crítico em monstros de Fogo; cada ataque reduz a Barra de Ataque em 20% e tem 30% de chance de reduzir a Defesa por 2 turnos; o dano aumenta conforme o HP do inimigo diminui (CD 5 turnos)."
+  ],
+  "passiva": null,
+  "lider": "HP +38% na Masmorra",
+  "desperta": "Vira Liesel; ganha habilidade nova: Killing Wave",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/625/"
+ },
+ "Capitão Pirata": {
+  "classe": "GUARDAR",
+  "motivo": "Boa: Ataque do time + quebra de defesa",
+  "estrelas": 4,
+  "parado": true,
+  "despertado": "Galleon",
+  "habilidades": [
+   "Backspin Slash: ataca 1 inimigo e tem 75% de chance de reduzir a Defesa por 1 turno.",
+   "Pirate's Strike: ataca 1 inimigo, absorve 30% da Barra de Ataque e aplica Marca (Branding) por 1 turno (CD 3 turnos).",
+   "Time to Loot: aumenta o Poder de Ataque de todos os aliados por 2 turnos e, ao mesmo tempo, tem 75% de chance de reduzir a Defesa do inimigo por 2 turnos (CD 5 turnos)."
+  ],
+  "passiva": null,
+  "lider": "Velocidade de Ataque +24% na Guilda",
+  "desperta": "Vira Galleon; ganha habilidade nova: Pirate's Strike",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/825/"
+ },
+ "Taoísta": {
+  "classe": "GUARDAR",
+  "motivo": "4★: não usar como material",
+  "estrelas": 4,
+  "parado": true,
+  "despertado": "Gildong",
+  "habilidades": [
+   "Fake Attack: ataca 1 inimigo e reduz o Ataque dele por 1 turno; se for crítico, aumenta a chance de ele dar golpe de raspão (Glancing Hit) por 1 turno",
+   "Angry Wave: ataca todos os inimigos 2 vezes; cada hit tem 50% de chance de reduzir a Velocidade de Ataque por 2 turnos; se o inimigo já estiver com redução de Velocidade de Ataque, atordoa por 1 turno (CD 4 turnos)",
+   "Destruct Evil: ataca 1 inimigo 4 vezes; cada hit tem 35% de chance de remover 1 efeito benéfico e reduzir a Defesa por 2 turnos; depois aumenta a barra de ataque de todos os aliados em 20% (CD 4 turnos)"
+  ],
+  "passiva": null,
+  "lider": "Ataque +22% (geral)",
+  "desperta": "Vira Gildong; +25% de Precisão",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/621/"
+ },
+ "Assassina (Água)": {
+  "classe": "GUARDAR",
+  "motivo": "4★: não usar como material",
+  "estrelas": 4,
+  "parado": true,
+  "despertado": "Stella",
+  "habilidades": [
+   "Expose Weakness: ataca 1 inimigo; 50% de chance de reduzir a Defesa dele por 2 turnos",
+   "Death Verdict: ataca 1 inimigo 2 vezes; cada hit tem 75% de chance de aplicar Marca (Brand) e Silêncio por 2 turnos (CD 4 turnos)",
+   "Blade Dance of the Reaper: ataca 1 inimigo e absorve 15% da barra de ataque dele por ataque; o número de hits sobe até 7 conforme sua Velocidade de Ataque; o CD não ativa se o inimigo for derrotado (CD 6 turnos)"
+  ],
+  "passiva": null,
+  "lider": "Ataque +25% (geral)",
+  "desperta": "Vira Stella; +25% de Precisão",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/867/"
+ },
+ "Maga da Harpa": {
+  "classe": "GUARDAR",
+  "motivo": "4★: não usar como material",
+  "estrelas": 4,
+  "parado": true,
+  "despertado": "Sonnet",
+  "habilidades": [
+   "Tempting Dream: ataca 1 inimigo; 10% de chance de colocar pra dormir por 1 turno e 30% de chance de absorver 15% da barra de ataque; o dano aumenta conforme sua Velocidade de Ataque",
+   "Nightmare Melody: todos os inimigos: 60% de chance de dormir por 1 turno e 60% de chance de 2 Danos Contínuos por 2 turnos; bloqueia por 1 turno a remoção de efeitos prejudiciais de inimigos que já estavam dormindo (CD 4 turnos)",
+   "Distorted Healing Music: ataca todos os inimigos, coloca pra dormir por 2 turnos e cria escudo de 30% do seu HP máximo em todos os aliados por 3 turnos; o dano aumenta conforme seu HP máximo (CD 6 turnos)"
+  ],
+  "passiva": null,
+  "lider": "Resistência +40% (Guilda)",
+  "desperta": "Vira Sonnet; +25% de Precisão",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/1028/"
+ },
+ "Dançarina Chakram": {
+  "classe": "GUARDAR",
+  "motivo": "Boa: Dano (Talia), a 4★ nova que eu subiria primeiro",
+  "estrelas": 4,
+  "parado": true,
+  "despertado": "Talia",
+  "habilidades": [
+   "Crescent Moon Slash: ataca 1 inimigo 2 vezes, com dano que aumenta conforme o HP do inimigo diminui; se houver uma Guerreira Bumerangue no time aliado, uma Dançarina Chakram ataca junto com ela no turno dela",
+   "Spirit Focus: remove todos os efeitos prejudiciais de si mesma e aumenta seu Ataque por 2 turnos; ganha outro turno imediatamente (CD 5 turnos)",
+   "Deadly Dance: ataca 1 inimigo 2 vezes; dano +50% em inimigo com metade ou menos de HP; o dano da Guerreira Bumerangue no alvo aumenta 50% quando atacam juntas (CD 5 turnos)"
+  ],
+  "passiva": null,
+  "lider": "Taxa Crítica +24% (Masmorra)",
+  "desperta": "Vira Talia; desbloqueia habilidade de líder: aumenta a Taxa Crít. dos aliados nas Masmorras em 24%",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/1174/"
+ },
+ "Dríade (Lv.1)": {
+  "classe": "GUARDAR",
+  "motivo": "4★: não usar como material",
+  "estrelas": 4,
+  "parado": true,
+  "despertado": "Herne",
+  "habilidades": [
+   "Flower Growing: ataca 1 inimigo; 50% de chance de absorver 15% da barra de ataque",
+   "Honey Bee Friends: transfere todos os efeitos prejudiciais dos aliados para o inimigo alvo; depois recupera 15% do HP de todos os aliados (CD 4 turnos)",
+   "Tree of Loss: ataca 1 inimigo, reduz a barra de ataque em 70%, reduz a Defesa por 3 turnos e aplica Oblívio por 3 turnos (habilidades passivas não ativam em Oblívio) (CD 5 turnos)"
+  ],
+  "passiva": null,
+  "lider": "Defesa +33% (Guilda)",
+  "desperta": "Vira Herne; desbloqueia habilidade de líder: aumenta a DEF dos aliados em conteúdo de Guilda em 33%",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/1194/"
+ },
+ "Gárgula": {
+  "classe": "GUARDAR",
+  "motivo": "4★: não usar como material",
+  "estrelas": 4,
+  "parado": true,
+  "despertado": "Tanzaite",
+  "habilidades": [
+   "Stone Claws: ataca 1 inimigo com dano conforme sua Defesa; 30% de chance de atordoar por 1 turno; aumenta sua Defesa em 30% (acumula até 5 vezes)",
+   "Earth Strike: dano em todos os inimigos conforme sua Defesa; 80% de chance em cada um de provocar por 1 turno; depois vira estátua de pedra até o início do próximo turno (CD 4 turnos)"
+  ],
+  "passiva": "Statue of Robust (Passive): no início da batalha ou se terminar o turno com menos de 70% de HP, vira estátua de pedra até o início do próximo turno; quem atacar você nessa forma tem o Ataque reduzido por 2 turnos [Efeito Automático]",
+  "lider": "HP +40% (monstros de Água)",
+  "desperta": "Vira Tanzaite; desbloqueia habilidade de líder: aumenta o HP dos aliados de Água em 40%",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/1318/"
+ },
+ "Espadachim do Dragão Azul": {
+  "classe": "GUARDAR",
+  "motivo": "4★: não usar como material",
+  "estrelas": 4,
+  "parado": true,
+  "despertado": "Azure Dragon Swordsman",
+  "habilidades": [
+   "Dragon Slash: ataca 1 inimigo; 50% de chance de aumentar a chance de ele dar golpe de raspão (Glancing Hit) por 2 turnos; dano +50% se todas as suas habilidades estiverem em CD",
+   "Azure Dragon Blade Dance: ataca todos os inimigos; 50% de chance de reduzir a Velocidade de Ataque por 2 turnos e aumenta em 1 turno a duração dos efeitos prejudiciais neles (CD 4 turnos)",
+   "Water Dragon Surge: ataca todos os inimigos e Congela por 1 turno; causa dano adicional mais 2 vezes a alvos com efeitos prejudiciais e aplica Dano Contínuo neles por 3 turnos (CD 5 turnos)"
+  ],
+  "passiva": null,
+  "lider": "Defesa +28% (geral)",
+  "desperta": "Já vem despertado (não existe forma não despertada); nome Azure Dragon Swordsman; habilidade de líder de DEF +28% dos aliados",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/2687/"
+ },
+ "Hórus": {
+  "classe": "GUARDAR",
+  "motivo": "Reserva",
+  "estrelas": 4,
+  "parado": true,
+  "despertado": "Imesety",
+  "habilidades": [
+   "Overpower: dano em 1 inimigo; 50% de chance de reduzir a barra de ataque dele em 30%",
+   "Desert Wind: ataca todos os inimigos, reduzindo 30% da barra de ataque deles e, com 50% de chance, a Velocidade de Ataque por 2 turnos; o dano aumenta conforme sua Velocidade de Ataque (CD 4 turnos)",
+   "Marching Shout: aumenta a Defesa e a Taxa Crítica de todos os aliados por 2 turnos e enche totalmente a barra de ataque do aliado alvo (CD 6 turnos)"
+  ],
+  "passiva": null,
+  "lider": "Taxa Crítica +24% (Arena)",
+  "desperta": "Vira Imesety; desbloqueia habilidade de líder: aumenta a Taxa Crít. dos aliados na Arena em 24%",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/932/"
+ },
+ "Dançarina Celestial (Vento)": {
+  "classe": "GUARDAR",
+  "motivo": "Boa: Ótima cura (Chasun)",
+  "estrelas": 4,
+  "parado": true,
+  "despertado": "Chasun",
+  "habilidades": [
+   "Graceful Touch: ataca 1 inimigo; 30% de chance de aumentar a chance de ele dar golpe de raspão (Glancing Hit) por 2 turnos",
+   "Amuse: recupera o HP de todos os aliados em 20% do seu HP máximo e aumenta o Ataque deles por 2 turnos; aliados com HP cheio ganham Imunidade por 2 turnos (CD 4 turnos)",
+   "Fallen Blossoms: equilibra o HP e a barra de ataque do aliado alvo e o seu HP para um valor maior que antes (CD 5 turnos)"
+  ],
+  "passiva": null,
+  "lider": "HP +33% (Guilda)",
+  "desperta": "Vira Chasun; fortalece a habilidade Amuse",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/546/"
+ },
+ "Rainha dos Mercenários (Vento)": {
+  "classe": "GUARDAR",
+  "motivo": "Reserva",
+  "estrelas": 4,
+  "parado": true,
+  "despertado": "Astrid",
+  "habilidades": [
+   "Amputate: ataca 1 inimigo 2 vezes; cada hit tem 20% de chance de reduzir a Defesa por 2 turnos",
+   "Axe Strike: ataca 1 inimigo 3 vezes; cada hit tem 50% de chance de aplicar Dano Contínuo por 2 turnos e reduzir a barra de ataque em 20% (CD 4 turnos)",
+   "Stormy Axe: ataca 1 inimigo 3 vezes, cada hit aplicando Dano Contínuo por 2 turnos, e ataca mais 1 vez explodindo o Dano Contínuo do alvo, causando adicionalmente o dano correspondente (CD 4 turnos)"
+  ],
+  "passiva": null,
+  "lider": "Precisão +48% (Guilda)",
+  "desperta": "Vira Astrid; desbloqueia habilidade de líder: aumenta a Precisão dos aliados em conteúdo de Guilda em 48%",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/2194/"
+ },
+ "Mestra da Cítara (Lv.17)": {
+  "classe": "GUARDAR",
+  "motivo": "Reserva",
+  "estrelas": 4,
+  "parado": true,
+  "despertado": "Hongyeon",
+  "habilidades": [
+   "Flower Blooming Song: ataca 1 inimigo e tem 50% de chance de aumentar a chance de Glancing Hit dele por 2 turnos.",
+   "Melody of Resentment: toca uma canção até o início do próximo turno: o inimigo que tiver um turno perde 5% de HP e tem 75% de chance de ter o Poder de Ataque reduzido por 1 turno; enquanto toca, você fica imune a efeitos incapacitantes, sua Velocidade de Ataque cai pela metade e você não pode atacar junto nem contra-atacar (CD 4 turnos).",
+   "Millennium Melody: aumenta a Barra de Ataque de todos os aliados, exceto você, em 15% cada e toca uma canção até o início do próximo turno: o aliado que tiver um turno recupera 15% de HP e tem o Poder de Ataque aumentado por 1 turno; enquanto toca, você fica imune a efeitos incapacitantes, sua Velocidade de Ataque cai pela metade e você não pode atacar junto nem contra-atacar (CD 5 turnos)."
+  ],
+  "passiva": null,
+  "lider": "HP +33% na Guilda",
+  "desperta": "Vira Hongyeon; desbloqueia habilidade de líder: aumenta o HP dos aliados em conteúdo de Guilda em 33%",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/1619/"
+ },
+ "Cão Infernal": {
+  "classe": "GUARDAR",
+  "motivo": "Reserva",
+  "estrelas": 4,
+  "parado": false,
+  "despertado": "Sieq",
+  "habilidades": [
+   "Bite: morde o inimigo e recupera 30% do dano causado",
+   "Double Attack: morde o inimigo continuamente para causar grande dano (CD 3 turnos)",
+   "Begin Hunt: aumenta o Poder de Ataque e a Taxa Crítica de todos os aliados por 3 turnos (CD 5 turnos)"
+  ],
+  "passiva": null,
+  "lider": null,
+  "desperta": "Vira Sieq; ganha habilidade nova: Begin Hunt",
+  "2a": "Tem 2A disponível (nome mantém Sieq); muda: Bite; Double Attack",
+  "fonte": "https://swarfarm.com/api/v2/monsters/2933/"
+ },
+ "Homem Lagarto": {
+  "classe": "GUARDAR",
+  "motivo": "Boa: Bloqueia bônus (Fortaleza)",
+  "estrelas": 4,
+  "parado": false,
+  "despertado": "Igmanodon",
+  "habilidades": [
+   "Poisonous Teeth: ataca 1 inimigo 2 vezes; cada hit tem 15% de chance de reduzir a Defesa e aplicar Dano Contínuo por 2 turnos; o Ataque aumenta conforme a Defesa",
+   "Destructive Blow: ataca 1 inimigo com dano maior quanto menor seu HP; 75% de chance de bloquear efeitos benéficos nele por 2 turnos; o dano aumenta conforme sua Defesa (CD 3 turnos)"
+  ],
+  "passiva": "Brutal Skin (Passive): reduz em 50% a chance de receber golpe crítico; quem atacar você não pode receber efeitos benéficos por 1 turno [Efeito Automático]",
+  "lider": null,
+  "desperta": "Vira Igmanodon; +15% de Taxa Crít.",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/204/"
+ },
+ "Garuda": {
+  "classe": "GUARDAR",
+  "motivo": "Boa: Revive e enche barra",
+  "estrelas": 4,
+  "parado": false,
+  "despertado": "Teon",
+  "habilidades": [
+   "Onslaught: ataca 1 inimigo; 24% de chance de atordoar (duração não indicada na fonte)",
+   "Resurge: enche a barra de ataque de 1 aliado alvo e aumenta o Ataque dele por 1 turno (CD 4 turnos)",
+   "Light of Recovery: revive 1 aliado morto e recupera 20% do HP de todos os aliados; se nenhum aliado for revivido, o CD diminui em 2 turnos (CD 7 turnos)"
+  ],
+  "passiva": null,
+  "lider": "HP +17% (Masmorra)",
+  "desperta": "Vira Teon; desbloqueia habilidade de líder: aumenta o HP dos aliados nas Masmorras em 17%",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/420/"
+ },
+ "Guerreiro Gigante": {
+  "classe": "GUARDAR",
+  "motivo": "Boa: Já runado",
+  "estrelas": 4,
+  "parado": false,
+  "despertado": "Skogul",
+  "habilidades": [
+   "Iron Throw: ataca 1 inimigo; 50% de chance de reduzir a barra de ataque em 30%",
+   "Atlas Stone: joga a arma pro céu e, no seu próximo turno, divide entre todos os inimigos dano equivalente ao seu HP máximo; esse ataque não pode ser contra-atacado (CD 6 turnos)"
+  ],
+  "passiva": "Weight of Survival (Passive): enquanto a arma não estiver na sua mão, você não contra-ataca nem ataca junto com outros aliados, mas sua Defesa aumenta 50%; também reduz o tempo de CD quando você é atacado [Efeito Automático]",
+  "lider": "Defesa +22% (geral)",
+  "desperta": "Vira Skogul; +25% de RES",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/1236/"
+ },
+ "Ferreira de Runa (Vento)": {
+  "classe": "GUARDAR",
+  "motivo": "Reserva",
+  "estrelas": 4,
+  "parado": false,
+  "despertado": "Celine",
+  "habilidades": [
+   "Power Swing: ataca 1 inimigo; 30% de chance de atordoar por 1 turno",
+   "Beneficial Hammering: aumenta o Ataque e a Defesa de todos os aliados por 2 turnos; se GREAT ativar (30% de chance), o aumento de Ataque e Defesa dura 3 turnos e cria escudo que absorve dano por 3 turnos em todos os aliados, com valor proporcional ao seu nível (CD 5 turnos)"
+  ],
+  "passiva": "Customization (Passive): aliados com efeito de aumento de Ataque têm 50% de chance de reduzir a Defesa do inimigo por 1 turno ao atacar; aliados com efeito de aumento de Defesa têm 50% de chance de reduzir o Ataque do inimigo por 1 turno ao serem atacados [Efeito Automático]",
+  "lider": "Defesa +40% (monstros de Vento)",
+  "desperta": "Vira Celine; desbloqueia habilidade de líder: aumenta a DEF dos aliados de Vento em 40%",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/1898/"
+ },
+ "Asura": {
+  "classe": "GUARDAR",
+  "motivo": "Reserva",
+  "estrelas": 4,
+  "parado": false,
+  "despertado": "Usha",
+  "habilidades": [
+   "Brutal Fists: ataca 1 inimigo 3 vezes; cada hit tem 15% de chance de aplicar Marca (Brand) por 2 turnos; ataca mais 1 vez se seu Ataque for maior que o do alvo",
+   "God's Weapon: ataca todos os inimigos 2 a 3 vezes; cada hit tem 50% de chance de aplicar Dano Contínuo por 2 turnos (CD 4 turnos)",
+   "Barrage of Madness: ataca todos os inimigos 3 a 5 vezes e absorve 20% da barra de ataque de cada um; quanto mais efeitos prejudiciais no alvo, maior a chance de mais hits (CD 5 turnos)"
+  ],
+  "passiva": null,
+  "lider": null,
+  "desperta": "Vira Usha; +25% de Precisão",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/2219/"
+ },
+ "Dríade": {
+  "classe": "USAR",
+  "motivo": "Tira efeitos e quebra defesa (runada)",
+  "estrelas": 4,
+  "parado": false,
+  "despertado": "Herne",
+  "habilidades": [
+   "Flower Growing: ataca 1 inimigo; 50% de chance de absorver 15% da barra de ataque",
+   "Honey Bee Friends: transfere todos os efeitos prejudiciais dos aliados para o inimigo alvo; depois recupera 15% do HP de todos os aliados (CD 4 turnos)",
+   "Tree of Loss: ataca 1 inimigo, reduz a barra de ataque em 70%, reduz a Defesa por 3 turnos e aplica Oblívio por 3 turnos (habilidades passivas não ativam em Oblívio) (CD 5 turnos)"
+  ],
+  "passiva": null,
+  "lider": "Defesa +33% (Guilda)",
+  "desperta": "Vira Herne; desbloqueia habilidade de líder: aumenta a DEF dos aliados em conteúdo de Guilda em 33%",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/1194/"
+ },
+ "Lulu": {
+  "classe": "GUARDAR",
+  "motivo": "Boa: Cura e limpeza, já runada",
+  "estrelas": 4,
+  "parado": false,
+  "despertado": "Lulu",
+  "habilidades": [
+   "Attack!: ataca 1 inimigo e recupera 15% do HP do aliado com menor proporção de HP",
+   "Heal!: remove todos os efeitos prejudiciais do aliado alvo e recupera 20% do seu HP e do HP do alvo (CD 4 turnos)",
+   "Remove! Heal!: remove 2 efeitos prejudiciais de todos os aliados e recupera 20% do HP de todos os aliados; concede Imunidade por 2 turnos aos aliados que não tinham efeitos prejudiciais (CD 5 turnos)"
+  ],
+  "passiva": null,
+  "lider": null,
+  "desperta": "Vira Lulu; ganha habilidade nova: Remove! Heal!",
+  "2a": "Já é 2A (nome mantém Lulu); no 2A mudou: Attack!; Heal!; Remove! Heal!",
+  "fonte": "https://swarfarm.com/api/v2/monsters/1756/",
+  "aviso": "A planilha descreve a versão 2A: confira no jogo."
+ },
+ "Dama Infernal": {
+  "classe": "GUARDAR",
+  "motivo": "Boa em área, depois dos três primeiros",
+  "estrelas": 5,
+  "parado": false,
+  "despertado": "Asima",
+  "habilidades": [
+   "Wound: ataca 1 inimigo; 50% de chance de aplicar Dano Contínuo por 2 turnos",
+   "Gouge: ataca todos os inimigos 3 vezes; cada hit tem 35% de chance de aplicar Dano Contínuo por 1 turno; dano +50% contra inimigos com efeitos prejudiciais (CD 3 turnos)",
+   "Crumble: ataca todos os inimigos 3 vezes para reduzir a Defesa e aplicar Dano Contínuo por 2 turnos; depois do ataque, aumenta sua barra de ataque em 10% por Dano Contínuo nos inimigos (CD 5 turnos)"
+  ],
+  "passiva": null,
+  "lider": "Precisão +55% (Arena)",
+  "desperta": "Vira Asima; +25% de Precisão",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/705/"
+ },
+ "Dragão": {
+  "classe": "INVESTIR",
+  "motivo": "2º dos 5★ novos (Zaiross)",
+  "estrelas": 5,
+  "parado": false,
+  "despertado": "Zaiross",
+  "habilidades": [
+   "Fire Bolt: atira uma flecha de fogo em 1 inimigo; o dano aumenta 10% por efeito prejudicial",
+   "Rain of Fire: queima os inimigos 3 a 5 vezes; cada hit tem 35% de chance de aplicar Dano Contínuo por 3 turnos e 10% de chance de aumentar em 1 turno o CD das habilidades do inimigo (CD 4 turnos)",
+   "Fiery Breath: ataca todos os inimigos e coloca as habilidades deles no CD máximo; se o alvo não for chefe, aumenta o CD em 1 turno além do máximo; se o Ataque do inimigo for metade ou menos do seu, o ataque sempre é crítico e o dano nele aumenta 50% (CD 6 turnos)"
+  ],
+  "passiva": null,
+  "lider": "Ataque +33% (geral)",
+  "desperta": "Vira Zaiross; +15% de Taxa Crít.",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/274/"
+ },
+ "Menina Oculta": {
+  "classe": "INVESTIR",
+  "motivo": "1º dos 5★ novos (Rica)",
+  "estrelas": 5,
+  "parado": false,
+  "despertado": "Rica",
+  "habilidades": [
+   "Help Me, Teddy: invoca um ursinho pra atacar 1 inimigo; 15% de chance de forçar sono por 1 turno; se o inimigo dormir, ganha outro turno, até 2 turnos",
+   "Toy Knight: invoca um cavaleiro boneco e ataca todos os inimigos; 50% de chance em cada um de atordoar por 1 turno e reduzir a Velocidade de Ataque por 2 turnos (CD 3 turnos)",
+   "Fire Guardian Angel: ataca todos os inimigos 3 vezes; cada hit reduz a Velocidade de Ataque e aplica Dano Contínuo por 3 turnos (CD 5 turnos)"
+  ],
+  "passiva": null,
+  "lider": "Taxa Crítica +38% (monstros de Fogo)",
+  "desperta": "Vira Rica; +25% de Precisão",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/284/"
+ },
+ "Anjos Gêmeos": {
+  "classe": "INVESTIR",
+  "motivo": "3º dos 5★ novos",
+  "estrelas": 5,
+  "parado": false,
+  "despertado": "Karuel and Lanoah",
+  "habilidades": [
+   "Horn of Charge: aumenta a barra de ataque do aliado alvo em 12%",
+   "Horn of Cheer: concede Imunidade a todos os aliados por 2 turnos (CD 5 turnos)",
+   "Horn of Festival: reduz em 1 turno o CD das habilidades de todos os aliados e aumenta seu Ataque por 1 turno (CD 5 turnos)"
+  ],
+  "passiva": null,
+  "lider": "Resistência +41% (geral)",
+  "desperta": "Vira Karuel and Lanoah; +15% de Taxa Crít.",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/2346/"
+ },
+ "Golem": {
+  "classe": "GUARDAR",
+  "motivo": "Reserva",
+  "estrelas": 5,
+  "parado": false,
+  "despertado": "Kugo",
+  "habilidades": [
+   "Impact: onda de choque no inimigo, 25% de chance de atordoar e 10% de provocar; dano escala com a Defesa",
+   "Lava Blow: ataca todos os inimigos, dano proporcional à Defesa e dano contínuo por 3 turnos (CD 4 turnos)"
+  ],
+  "passiva": "Barrier (Passive): reduz o dano recebido em 40% quando o HP cai abaixo de 50%",
+  "lider": null,
+  "desperta": "Vira Kugo; +25% de Precisão",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/186/"
+ },
+ "Guarda Macaron": {
+  "classe": "GUARDAR",
+  "motivo": "Suporte de defesa, depois dos três primeiros",
+  "estrelas": 5,
+  "parado": false,
+  "despertado": "Jade",
+  "habilidades": [
+   "Macaron Boomerang: ataca o inimigo, 40% de chance de reduzir a Defesa por 2 turnos; dano escala com a Defesa",
+   "Crash! Macaron: defende o aliado com menor HP por 3 turnos e avança no alvo, com dano que escala com a Defesa e atordoamento por 1 turno (CD 4 turnos)",
+   "Sweet Shout: escudo proporcional à Defesa em todos os aliados por 3 turnos, aumenta a Defesa deles por 3 turnos e reduz o CD das habilidades de todos os aliados em 1 turno (CD 4 turnos)"
+  ],
+  "passiva": null,
+  "lider": "Defesa +50% (monstros de Vento)",
+  "desperta": "Vira Jade; +25% de RES",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/2033/"
+ },
+ "Icares": {
+  "classe": "USAR",
+  "motivo": "Resistente, dano e cura",
+  "estrelas": 6,
+  "parado": false,
+  "despertado": "Icares",
+  "habilidades": [
+   "Dark Cut: corta o inimigo, 30% de chance de dano contínuo por 3 turnos",
+   "Dark Twister: ataca todos os inimigos, dano proporcional ao HP máximo e recupera 25% do HP de todos os aliados (CD 3 turnos)",
+   "Dark Recovery: rouba vida do inimigo equivalente a 50% do seu HP máximo; ganha outro turno se o inimigo morrer (CD 6 turnos)"
+  ],
+  "passiva": null,
+  "lider": "Resistência +50% (monstros de Trevas)",
+  "desperta": "Vira Icares; fortalece a habilidade Dark Recovery",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/759/"
+ },
+ "Colleen": {
+  "classe": "USAR",
+  "motivo": "Time da Necrópole",
+  "estrelas": 6,
+  "parado": false,
+  "despertado": "Colleen",
+  "habilidades": [
+   "Blackout Kick: ataca o inimigo 2 vezes, cada golpe com 70% de chance de reduzir o Ataque por 2 turnos",
+   "Deadly Dart: ataca o inimigo 3 vezes; cada golpe perturba a recuperação de HP por 2 turnos e tem 30% de chance de aplicar Marca (Branding) por 2 turnos (CD 3 turnos)",
+   "Fiery Dance: recupera 30% do HP de todos os aliados e aumenta o Ataque deles por 3 turnos; depois, aumenta em 15% a barra de ataque dos aliados com HP cheio (CD 3 turnos)"
+  ],
+  "passiva": null,
+  "lider": null,
+  "desperta": "Vira Colleen; ganha habilidade nova: Fiery Dance",
+  "2a": "Já é 2A (nome mantém Colleen); no 2A mudou: Blackout Kick; Deadly Dart; Fiery Dance",
+  "fonte": "https://swarfarm.com/api/v2/monsters/2540/",
+  "aviso": "A planilha descreve a versão 2A: confira no jogo."
+ },
+ "Veromos": {
+  "classe": "USAR",
+  "motivo": "Segurança e controle",
+  "estrelas": 6,
+  "parado": false,
+  "despertado": "Veromos",
+  "habilidades": [
+   "Mega Smash: ataca o inimigo, 50% de chance de dano contínuo por 2 turnos; dano aumenta com a Velocidade de Ataque",
+   "Super Crush: ataca todos os inimigos, dano proporcional ao HP máximo deles e 40% de chance de atordoar por 1 turno; nos inimigos não atordoados, 100% de chance de reduzir a barra de ataque em 70% (CD 4 turnos)"
+  ],
+  "passiva": "Conversion of Magic (Passive): a cada turno remove 1 efeito prejudicial (exceto incapacidade) de todos os aliados, que recuperam 5% do HP por efeito removido; sua barra de ataque aumenta 15% por efeito prejudicial restante no aliado após atacar a cada turno",
+  "lider": "HP +33% (geral)",
+  "desperta": "Vira Veromos; +25% de Precisão",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/774/"
+ },
+ "Eirgar": {
+  "classe": "USAR",
+  "motivo": "Time da Necrópole",
+  "estrelas": 6,
+  "parado": false,
+  "despertado": "Eirgar",
+  "habilidades": [
+   "Vampire Bat: ataca 2 vezes e recupera HP igual a 30% do dano causado",
+   "Weaken: ataca o inimigo 3 vezes; cada ataque tem 75% de chance de reduzir o Ataque, reduzir a Velocidade de Ataque e bloquear efeitos benéficos por 2 turnos (CD 4 turnos)",
+   "Blood Contract: concede a todos os aliados o efeito Vampiro (curam 20% do dano causado) por 3 turnos e aumenta o Ataque deles por 3 turnos; ganha outro turno imediatamente (CD 6 turnos)"
+  ],
+  "passiva": null,
+  "lider": "Ataque +38% (masmorra)",
+  "desperta": "Vira Eirgar; fortalece a habilidade Weaken",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/1280/"
+ },
+ "Kro B": {
+  "classe": "USAR",
+  "motivo": "Dano contra chefes",
+  "estrelas": 6,
+  "parado": false,
+  "despertado": "Kro",
+  "habilidades": [
+   "Scratch: ataca o inimigo, 80% de chance de reduzir a Defesa por 2 turnos e 80% de dano contínuo por 3 turnos",
+   "Team Up: ataca um inimigo junto com outro aliado; dano +20% por efeito prejudicial no inimigo, valendo também para o aliado que ataca junto (CD 3 turnos)",
+   "Scar: ataca o inimigo e aplica Marca (Branding) por 2 turnos; dano +50% por efeito prejudicial no inimigo (CD 3 turnos)"
+  ],
+  "passiva": null,
+  "lider": null,
+  "desperta": "Vira Kro; fortalece a habilidade Scratch",
+  "2a": "Já é 2A (nome mantém Kro); no 2A mudou: Scratch; Team Up; Scar",
+  "fonte": "https://swarfarm.com/api/v2/monsters/1300/",
+  "aviso": "A planilha descreve a versão 2A: confira no jogo."
+ },
+ "Kro A": {
+  "classe": "USAR",
+  "motivo": "Dano contra chefes",
+  "estrelas": 6,
+  "parado": false,
+  "despertado": "Kro",
+  "habilidades": [
+   "Scratch: ataca o inimigo, 80% de chance de reduzir a Defesa por 2 turnos e 80% de dano contínuo por 3 turnos",
+   "Team Up: ataca um inimigo junto com outro aliado; dano +20% por efeito prejudicial no inimigo, valendo também para o aliado que ataca junto (CD 3 turnos)",
+   "Scar: ataca o inimigo e aplica Marca (Branding) por 2 turnos; dano +50% por efeito prejudicial no inimigo (CD 3 turnos)"
+  ],
+  "passiva": null,
+  "lider": null,
+  "desperta": "Vira Kro; fortalece a habilidade Scratch",
+  "2a": "Já é 2A (nome mantém Kro); no 2A mudou: Scratch; Team Up; Scar",
+  "fonte": "https://swarfarm.com/api/v2/monsters/1300/",
+  "aviso": "A planilha descreve a versão 2A: confira no jogo."
+ },
+ "Fran": {
+  "classe": "USAR",
+  "motivo": "Time da Necrópole",
+  "estrelas": 6,
+  "parado": false,
+  "despertado": "Fran",
+  "habilidades": [
+   "Light Hurricane: ataca o inimigo 3 vezes; cada ataque tem 20% de chance de reduzir o Ataque por 2 turnos e reduzir a barra de ataque em 10%",
+   "Purify: remove todos os efeitos prejudiciais do aliado alvo e recupera o HP dele, com cura proporcional ao Ataque (CD 3 turnos)",
+   "Fairy's Blessing: recupera o HP de todos os aliados, aumenta o Ataque e concede imunidade por 2 turnos; cura proporcional ao Ataque (CD 5 turnos)"
+  ],
+  "passiva": null,
+  "lider": "Velocidade de Ataque +10% (geral)",
+  "desperta": "Vira Fran; fortalece a habilidade Light Hurricane",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/418/"
+ },
+ "Loren": {
+  "classe": "USAR",
+  "motivo": "Time da Necrópole",
+  "estrelas": 6,
+  "parado": false,
+  "despertado": "Loren",
+  "habilidades": [
+   "Cross Fire: dispara 3 projéteis, cada um com 30% de chance de reduzir a Velocidade de Ataque por 2 turnos",
+   "Silver-plated Bullet: ataca o inimigo 2 vezes; cada ataque tem 60% de chance de remover 1 efeito benéfico e perturbar a recuperação de HP por 2 turnos (CD 4 turnos)"
+  ],
+  "passiva": "Chaser (Passive): cada ataque reduz a barra de ataque do inimigo em 20% e tem 75% de chance de reduzir a Defesa dele por 1 turno",
+  "lider": "Ataque +18% (geral)",
+  "desperta": "Vira Loren; +25% de Precisão",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/410/"
+ },
+ "Lushen": {
+  "classe": "USAR",
+  "motivo": "Dano em área; subir taxa crítica",
+  "estrelas": 6,
+  "parado": false,
+  "despertado": "Lushen",
+  "habilidades": [
+   "Flying Cards: ataca o inimigo, 70% de chance de perturbar a recuperação de HP por 2 turnos",
+   "Surprise Box: causa dano e aplica 1 efeito prejudicial aleatório em todos os inimigos: atordoamento por 1 turno, aumento da chance de golpe de raspão por 2 turnos ou redução da Velocidade de Ataque por 3 turnos (CD 4 turnos)",
+   "Amputation Magic: causa dano 3 vezes em todos os inimigos, ignorando a Defesa (CD 5 turnos)"
+  ],
+  "passiva": null,
+  "lider": "Ataque +33% (masmorra)",
+  "desperta": "Vira Lushen; ganha habilidade nova: Amputation Magic",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/526/"
+ },
+ "Mellia": {
+  "classe": "USAR",
+  "motivo": "Controle de barra",
+  "estrelas": 6,
+  "parado": false,
+  "despertado": "Mellia",
+  "habilidades": [
+   "Flower Growing: ataca um inimigo, 50% de chance de absorver 15% da barra de ataque",
+   "Earth Friends: ataca todos os inimigos, 50% de chance de reduzir a Velocidade de Ataque por 2 turnos e reduz a barra de ataque deles em 50% (CD 4 turnos)"
+  ],
+  "passiva": "Thorn Tree (Passive): todo ataque aplica dano contínuo por 2 turnos no alvo; se o alvo já tiver dano contínuo, aplica dano contínuo adicional por 2 turnos",
+  "lider": "HP +33% (guilda)",
+  "desperta": "Vira Mellia; desbloqueia habilidade de líder: aumenta o HP dos aliados em conteúdo de Guilda em 33%",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/1196/"
+ },
+ "Sagar": {
+  "classe": "USAR",
+  "motivo": "Tanque e quebra de defesa",
+  "estrelas": 6,
+  "parado": false,
+  "despertado": "Ritesh",
+  "habilidades": [
+   "Crushing Blow: ataque sempre crítico, 75% de chance de remover 1 efeito benéfico e 80% de provocar por 1 turno; dano aumenta com o HP máximo",
+   "Meditate: remove os efeitos prejudiciais de si e do aliado alvo e recupera o HP de ambos em 30% do seu HP máximo; se não houver efeito prejudicial para remover, reduz o CD de Meditate (CD 5 turnos)",
+   "Trick of Wind: ataca todos os inimigos, 75% de chance de reduzir a Defesa por 2 turnos, e aumenta a Defesa de todos os aliados por 2 turnos; dano proporcional ao HP máximo (CD 5 turnos)"
+  ],
+  "passiva": null,
+  "lider": "Defesa +33% (geral)",
+  "desperta": "Vira Ritesh; fortalece a habilidade Crushing Blow",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/561/"
+ },
+ "Shannon": {
+  "classe": "USAR",
+  "motivo": "Time da Necrópole",
+  "estrelas": 6,
+  "parado": false,
+  "despertado": "Shannon",
+  "habilidades": [
+   "Spirit Ball: ataca o inimigo, 75% de chance de aumentar a chance de golpe de raspão dele por 2 turnos e absorve 15% da barra de ataque",
+   "Decelerate: ataca todos os inimigos e reduz a Velocidade de Ataque deles por 2 turnos; 80% de chance de absorver 20% da barra de ataque (CD 3 turnos)",
+   "Pep Talk: aumenta o Ataque e a Defesa de todos os aliados por 3 turnos (CD 4 turnos)"
+  ],
+  "passiva": null,
+  "lider": null,
+  "desperta": "Vira Shannon; ganha habilidade nova: Pep Talk",
+  "2a": "Já é 2A (nome mantém Shannon); no 2A mudou: Spirit Ball; Decelerate",
+  "fonte": "https://swarfarm.com/api/v2/monsters/1288/",
+  "aviso": "A planilha descreve a versão 2A: confira no jogo."
+ },
+ "Sath": {
+  "classe": "GUARDAR",
+  "motivo": "Dano contínuo; falta taxa crítica",
+  "estrelas": 6,
+  "parado": false,
+  "despertado": "Sath",
+  "habilidades": [
+   "Joga de novo se o inimigo morrer.",
+   "(4t) Dano em todos. Crítico garantido em quem tem 30% de HP ou menos.",
+   "(5t) Aplica dano contínuo nos inimigos e atrapalha a cura deles por 3 turnos."
+  ],
+  "passiva": null,
+  "lider": "Ataque +30% (monstros de Fogo)",
+  "desperta": "Vira Sath; desbloqueia habilidade de líder: aumenta o ATQ dos aliados de Fogo em 30%",
+  "2a": "Tem 2A, que você ainda não tem.",
+  "fonte": "https://swarfarm.com/api/v2/monsters/1762/",
+  "aviso": "Primeiro despertar (o seu), do seu arquivo de habilidades."
+ },
+ "Verdehile": {
+  "classe": "USAR",
+  "motivo": "Barra de ataque para o time",
+  "estrelas": 6,
+  "parado": false,
+  "despertado": "Verdehile",
+  "habilidades": [
+   "Vampire Bat: ataca 2 vezes e recupera HP igual a 30% do dano causado",
+   "Noble Agreement: dois golpes fortes, com bônus de 30% de taxa crítica (CD 3 turnos)"
+  ],
+  "passiva": "Boiling Blood (Passive): seus acertos críticos aumentam a barra de ataque de todos os aliados em 20%; sem efeito em aliados com efeitos de habilidade similares",
+  "lider": "Velocidade de Ataque +28% (masmorra)",
+  "desperta": "Vira Verdehile; ganha habilidade nova: Boiling Blood (Passive)",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/266/"
+ },
+ "Kaki": {
+  "classe": "GUARDAR",
+  "motivo": "Sem runas; nunca dá crítico",
+  "estrelas": 6,
+  "parado": false,
+  "despertado": "Kaki",
+  "habilidades": [
+   "Ghost Slash: ataca o inimigo 2 vezes, recupera HP igual a 30% do dano causado e cada golpe tem 20% de chance de reduzir a Defesa do alvo por 2 turnos",
+   "Blade Slaughter: ataca todos os inimigos e, se um inimigo for derrotado, concede Endure a si por 1 turno (CD 4 turnos)"
+  ],
+  "passiva": "Forestall (Passive): no início da batalha, aumenta sua Defesa em 20% do Ataque; ao atacar no seu turno, causa dano adicional proporcional à Defesa; seus ataques não causam acerto crítico",
+  "lider": null,
+  "desperta": "Vira Kaki; +15 de VEL",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/1813/"
+ },
+ "Tyron": {
+  "classe": "USAR",
+  "motivo": "Controle para a Torre",
+  "estrelas": 6,
+  "parado": false,
+  "despertado": "Tyron",
+  "habilidades": [
+   "Spirit Throw: ataca o inimigo, 75% de chance de reduzir a barra de ataque em 30%",
+   "Cyclone: ataca todos os inimigos 2 vezes; cada ataque tem 40% de chance de aumentar a chance de golpe de raspão por 2 turnos e reduz a barra de ataque em 75% se o alvo estiver sob redução de Velocidade de Ataque (CD 4 turnos)",
+   "Hailstorm: ataca todos os inimigos, reduz a Velocidade de Ataque por 2 turnos e congela por 1 turno (CD 5 turnos)"
+  ],
+  "passiva": null,
+  "lider": "Velocidade de Ataque +19% (geral)",
+  "desperta": "Vira Tyron; fortalece a habilidade Cyclone",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/617/"
+ },
+ "Lapis": {
+  "classe": "USAR",
+  "motivo": "Dano e quebra de defesa",
+  "estrelas": 6,
+  "parado": false,
+  "despertado": "Lapis",
+  "habilidades": [
+   "Blade Surge: ataca o alvo 2 vezes e, no 3º ataque, ataca todos os inimigos com golpe mais forte; cada golpe tem 50% de chance de reduzir a barra de ataque em 25%",
+   "Magic Shot: dispara 4 balas mágicas que buscam inimigos com menor proporção de HP; cada uma tem 70% de chance de reduzir a Defesa do alvo por 2 turnos (CD 3 turnos)",
+   "Retrieve Magic: rouba o poder mágico de todos os inimigos, recupera HP conforme o dano causado e absorve 25% da barra de ataque deles (CD 3 turnos)"
+  ],
+  "passiva": null,
+  "lider": "Ataque +25% (geral)",
+  "desperta": "Vira Lapis; fortalece a habilidade Blade Surge",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/854/"
+ },
+ "Taor": {
+  "classe": "GUARDAR",
+  "motivo": "Bom, mas sem runas",
+  "estrelas": 6,
+  "parado": false,
+  "despertado": "Taor",
+  "habilidades": [
+   "Trample: ataca o inimigo e aplica dano contínuo por 1 turno; dano aumenta conforme o HP do inimigo diminui",
+   "Squall: dano maior quanto maior a Velocidade de Ataque; se causar acerto crítico, aumenta sua Velocidade de Ataque por 2 turnos; sempre crítico se a Velocidade de Ataque do alvo for menor que a sua (CD 3 turnos)",
+   "Crush: ataque sempre crítico que congela o alvo por 1 turno garantido; depois ataca os outros inimigos com 60% do dano inicial, reduzindo a Velocidade de Ataque deles por 3 turnos, e reduz a barra de ataque de todos os inimigos em 100% (CD 5 turnos)"
+  ],
+  "passiva": null,
+  "lider": "HP +50% (monstros de Água)",
+  "desperta": "Vira Taor; +25% de Precisão",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/631/"
+ },
+ "Golem (Lv.22)": {
+  "classe": "FOOD",
+  "motivo": "Cópia extra; serve de skill-up do outro Golem",
+  "estrelas": 3,
+  "parado": true,
+  "despertado": "Kugo",
+  "habilidades": [
+   "Impact: onda de choque no inimigo, 25% de chance de atordoar e 10% de provocar; dano escala com a Defesa",
+   "Lava Blow: ataca todos os inimigos, dano proporcional à Defesa e dano contínuo por 3 turnos (CD 4 turnos)"
+  ],
+  "passiva": "Barrier (Passive): reduz o dano recebido em 40% quando o HP cai abaixo de 50%",
+  "lider": null,
+  "desperta": "Vira Kugo; +25% de Precisão",
+  "2a": "não tem",
+  "fonte": "https://swarfarm.com/api/v2/monsters/186/"
+ }
+}
