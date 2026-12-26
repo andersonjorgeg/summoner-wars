@@ -11,7 +11,7 @@ export default defineConfig({
       // A new version takes over on the next cold start, never in the middle of editing.
       registerType: 'prompt',
       injectRegister: 'script-defer',
-      workbox: { globPatterns: ['**/*.{js,mjs,css,html,wasm,png}'], maximumFileSizeToCacheInBytes: 5_000_000 },
+      workbox: { globPatterns: ['**/*.{js,mjs,css,html,wasm,png}'], maximumFileSizeToCacheInBytes: 5_000_000, navigateFallbackDenylist: [/^\/api\//] },
       manifest: {
         name: 'SW Runas',
         short_name: 'SW Runas',

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { chamar } from './db/cliente'
 import { Backup } from './telas/Backup'
 import { Comparar } from './telas/Comparar'
@@ -18,10 +18,39 @@ export function App() {
 
   const recarregar = useCallback(async () => setDados(await chamar<Dados>('carregar')), [])
 
-  useEffect(() => {
-    recarregar().catch((e) => setErro(e.message))
-    navigator.storage?.persist?.().then(setPersistente, () => setPersistente(false))
+  const [servidor, setServidor] = useState('')
+  const fila = useRef(Promise.resolve())
+
+  /** Sends this phone's monsters and takes what is newer on the server. One run at a time. */
+  const sincronizar = useCallback(() => {
+    fila.current = fila.current.then(async () => {
+      try {
+        const monstros = await chamar<unknown[]>('paraSincronizar')
+        const r = await fetch('/api/monstros', { method: 'POST', body: JSON.stringify({ monstros }) })
+        const corpo = await r.json()
+        if (!r.ok) return setServidor(`Não salvou no servidor: ${corpo.erro}`)
+        if (await chamar<boolean>('aplicarSync', corpo.registros)) await recarregar()
+        setServidor(`Salvo no servidor às ${new Date().toLocaleTimeString('pt-BR')}.`)
+      } catch {
+        setServidor('Sem servidor agora: está salvo só no celular.')
+      }
+    })
   }, [recarregar])
+
+  useEffect(() => {
+    const voltar = () => document.visibilityState === 'visible' && sincronizar()
+    addEventListener('online', voltar)
+    document.addEventListener('visibilitychange', voltar)
+    return () => {
+      removeEventListener('online', voltar)
+      document.removeEventListener('visibilitychange', voltar)
+    }
+  }, [sincronizar])
+
+  useEffect(() => {
+    recarregar().then(sincronizar, (e) => setErro(e.message))
+    navigator.storage?.persist?.().then(setPersistente, () => setPersistente(false))
+  }, [recarregar, sincronizar])
 
   /** Runs a database change and reloads; resolves false (and shows why) if it failed. */
   const acao: Acao = async (metodo, arg) => {
@@ -29,6 +58,7 @@ export function App() {
       await chamar(metodo, arg)
       await recarregar()
       setErro('')
+      sincronizar()
       return true
     } catch (e) {
       setErro((e as Error).message)
@@ -56,6 +86,7 @@ export function App() {
       <main>
         <h1>SW Runas</h1>
         {erro && <p className="erro" role="alert">{erro}</p>}
+        {servidor && <p className="nota">{servidor}</p>}
         {aba === 'comparar' && <Comparar dados={dados} acao={acao} />}
         {aba === 'monstros' && <Monstros monstros={dados.monstros} acao={acao} />}
         {aba === 'mobs' && <Mobs obter={dados.obter} monstros={dados.monstros} acao={acao} />}

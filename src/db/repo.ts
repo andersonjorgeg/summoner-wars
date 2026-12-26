@@ -32,6 +32,11 @@ export function criarEsquema(db: Banco) {
       tipo TEXT NOT NULL, fonte TEXT NOT NULL, PRIMARY KEY (conteudo_id, monstro, campo));
     CREATE TABLE IF NOT EXISTS obter (nome TEXT PRIMARY KEY, grupo TEXT NOT NULL, como TEXT NOT NULL, ordem INTEGER);
   `)
+  const colunas = new Set(linhas(db, 'PRAGMA table_info(monstros)').map((r) => r.name))
+  for (const c of CAMPOS_NUMERICOS) if (!colunas.has(c)) db.exec(`ALTER TABLE monstros ADD COLUMN ${c} INTEGER`)
+  // When each monster last changed, for syncing with the server.
+  if (!colunas.has('alterado_em')) db.exec('ALTER TABLE monstros ADD COLUMN alterado_em INTEGER')
+  db.exec('CREATE TABLE IF NOT EXISTS excluidos (chave TEXT PRIMARY KEY, nome TEXT NOT NULL, ts INTEGER NOT NULL)')
   if (!linhas(db, 'PRAGMA table_info(conteudos)').some((c) => c.name === 'chefe')) db.exec('ALTER TABLE conteudos ADD COLUMN chefe TEXT')
 }
 
@@ -186,18 +191,96 @@ export function validarMonstro(m: any): Monstro {
   return comTotal(limpo)
 }
 
-export function salvarMonstro(db: Banco, monstro: Monstro) {
-  const limpo = validarMonstro(monstro)
-  if (monstro.id == null) return inserir(db, 'monstros', limpo)
-  const colunas = Object.keys(limpo)
+/** Monsters keyed as the server keys them: normalized name plus position among namesakes. */
+function porChave(db: Banco) {
+  const vezes = new Map<string, number>()
+  return new Map<string, any>(linhas(db, 'SELECT * FROM monstros ORDER BY id').map((m) => {
+    const nome = normalizar(m.nome)
+    vezes.set(nome, (vezes.get(nome) ?? 0) + 1)
+    return [`${nome}#${vezes.get(nome)}`, m]
+  }))
+}
+
+/** Records what disappeared since `antes`, so the server drops it too. */
+function marcarExcluidos(db: Banco, antes: Map<string, any>) {
+  const agora = Date.now()
+  const atuais = porChave(db)
+  for (const [chave, m] of antes)
+    if (!atuais.has(chave)) db.exec({ sql: 'INSERT OR REPLACE INTO excluidos VALUES (?, ?, ?)', bind: [chave, m.nome, agora] })
+  for (const chave of atuais.keys()) db.exec({ sql: 'DELETE FROM excluidos WHERE chave = ?', bind: [chave] })
+}
+
+function atualizar(db: Banco, id: number, dados: Record<string, unknown>) {
   db.exec({
-    sql: `UPDATE monstros SET ${colunas.map((c) => `${c} = ?`).join(', ')} WHERE id = ?`,
-    bind: [...Object.values(limpo), monstro.id],
+    sql: `UPDATE monstros SET ${Object.keys(dados).map((c) => `${c} = ?`).join(', ')} WHERE id = ?`,
+    bind: [...Object.values(dados), id],
   })
 }
 
+export function salvarMonstro(db: Banco, monstro: Monstro) {
+  const limpo = { ...validarMonstro(monstro), alterado_em: Date.now() }
+  const antes = porChave(db)
+  if (monstro.id == null) inserir(db, 'monstros', limpo)
+  else atualizar(db, monstro.id, limpo)
+  marcarExcluidos(db, antes)
+}
+
 export function excluirMonstro(db: Banco, id: number) {
+  const antes = porChave(db)
   db.exec({ sql: 'DELETE FROM monstros WHERE id = ?', bind: [id] })
+  // Namesakes change position, so they are sent again.
+  db.exec({ sql: 'UPDATE monstros SET alterado_em = ? WHERE nome = ?', bind: [Date.now(), [...antes.values()].find((m) => m.id === id)?.nome ?? ''] })
+  marcarExcluidos(db, antes)
+}
+
+/** Replaces the whole monster list; validates everything before deleting anything. */
+export function substituirMonstros(db: Banco, lista: unknown) {
+  if (!Array.isArray(lista) || !lista.length) throw new Error('O arquivo não tem uma lista de monstros.')
+  const limpos = lista.map(validarMonstro)
+  const antes = porChave(db)
+  db.transaction(() => {
+    db.exec('DELETE FROM monstros')
+    for (const m of limpos) inserir(db, 'monstros', { ...m, alterado_em: Date.now() })
+    marcarExcluidos(db, antes)
+  })
+}
+
+export function paraSincronizar(db: Banco) {
+  const monstros = [...porChave(db)].map(([chave, { id, alterado_em, ...m }]) => ({ ...m, chave, ts: alterado_em ?? 0 }))
+  return [...monstros, ...linhas(db, 'SELECT * FROM excluidos').map((e) => ({ ...e, excluido: true }))]
+}
+
+/** Applies what the server has that is newer than this phone. Returns whether anything changed. */
+export function aplicarSync(db: Banco, registros: any[]) {
+  let mudou = false
+  db.transaction(() => {
+    const locais = porChave(db)
+    for (const r of registros) {
+      const local = locais.get(r.chave)
+      if (r.excluido) {
+        if (local && (local.alterado_em ?? 0) <= r.ts) {
+          db.exec({ sql: 'DELETE FROM monstros WHERE id = ?', bind: [local.id] })
+          db.exec({ sql: 'INSERT OR REPLACE INTO excluidos VALUES (?, ?, ?)', bind: [r.chave, r.nome, r.ts] })
+          mudou = true
+        }
+        continue
+      }
+      if (local ? r.ts <= (local.alterado_em ?? 0) : linhas(db, 'SELECT 1 FROM excluidos WHERE chave = ? AND ts >= ?', [r.chave, r.ts]).length)
+        continue
+      const limpo = { ...validarMonstro(r), alterado_em: r.ts }
+      if (local) atualizar(db, local.id, limpo)
+      else inserir(db, 'monstros', limpo)
+      db.exec({ sql: 'DELETE FROM excluidos WHERE chave = ?', bind: [r.chave] })
+      mudou = true
+    }
+  })
+  return mudou
+}
+
+/** A restored backup is the newest change there is. */
+export function marcarTudoAlterado(db: Banco) {
+  db.exec({ sql: 'UPDATE monstros SET alterado_em = ?', bind: [Date.now()] })
+  db.exec('DELETE FROM excluidos')
 }
 
 /** Where to get each missing monster, with the game's names filled in from the texts file. */
@@ -215,23 +298,13 @@ export function consegui(db: Banco, nome: string) {
     salvarMonstro(db, { nome, runas: '' } as Monstro)
 }
 
-/** Replaces the whole monster list; validates everything before deleting anything. */
-export function substituirMonstros(db: Banco, lista: unknown) {
-  if (!Array.isArray(lista) || !lista.length) throw new Error('O arquivo não tem uma lista de monstros.')
-  const limpos = lista.map(validarMonstro)
-  db.transaction(() => {
-    db.exec('DELETE FROM monstros')
-    for (const m of limpos) inserir(db, 'monstros', m)
-  })
-}
-
 /** Adds only names not yet registered: nothing is removed or changed. */
 export function adicionarMonstros(db: Banco, lista: unknown) {
   if (!Array.isArray(lista) || !lista.length) throw new Error('O arquivo não tem uma lista de monstros.')
   const limpos = lista.map(validarMonstro)
   db.transaction(() => {
     const nomes = new Set(linhas(db, 'SELECT nome FROM monstros').map((m) => normalizar(m.nome)))
-    for (const m of limpos) if (!nomes.has(normalizar(m.nome))) inserir(db, 'monstros', m)
+    for (const m of limpos) if (!nomes.has(normalizar(m.nome))) inserir(db, 'monstros', { ...m, alterado_em: Date.now() })
   })
 }
 

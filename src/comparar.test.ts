@@ -1,9 +1,10 @@
 import sqlite3InitModule from '@sqlite.org/sqlite-wasm'
 import { beforeAll, describe, expect, it } from 'vitest'
 import { aFaltar, aplica, avaliar, editarStatus, progresso, pronto, escalar, metasDaVaga, monstroRef, normalizar, posicaoDoLider } from './comparar'
-import { carregar, conferirBanco, criarEsquema, nomearCopias, salvarMonstro, semear, substituirMonstros, validarMonstro, consegui, semearObter, adicionarMonstros } from './db/repo'
+import { carregar, conferirBanco, criarEsquema, nomearCopias, salvarMonstro, semear, substituirMonstros, validarMonstro, consegui, semearObter, adicionarMonstros, paraSincronizar, aplicarSync, excluirMonstro } from './db/repo'
 import investirJson from './investir.json'
 import mobsJson from './mobs.json'
+import { alterar, mesclar, ver, type Armazenamento, type Banco as Nuvem } from '../api/monstros'
 import { fichaDe, FRAQUEZAS, quemFaz } from './funcoes'
 import metasJson from './metas.json'
 import regrasJson from './regras.json'
@@ -260,5 +261,64 @@ describe('funções contra o chefe', () => {
   it('acha a ficha das cópias do Kro e separa os de mesmo nome', () => {
     expect(fichaDe('Kro B')?.elemento).toBe('Trevas')
     expect([fichaDe('Guarda Élfico')?.elemento, fichaDe('Guarda Élfico (Trevas)')?.elemento]).toEqual(['Luz', 'Trevas'])
+  })
+})
+
+describe('servidor', () => {
+  const memoria = () => {
+    let dados: { banco: Nuvem; etag: string } | null = null
+    const historico: Nuvem[] = []
+    const a: Armazenamento = {
+      ler: async () => dados,
+      gravar: async (banco, etag) => {
+        if (etag !== dados?.etag) throw new Error('mudou')
+        dados = { banco, etag: String(Math.random()) }
+      },
+      arquivar: async (b) => void historico.push(b),
+      versoes: async () => historico.map((_, i) => `v${i}`).reverse(),
+      versao: async (n) => historico[Number(n.slice(1))] ?? null,
+    }
+    return a
+  }
+  const post = async (a: Armazenamento, corpo: unknown) =>
+    (await alterar(a, new Request('http://x/api/monstros', { method: 'POST', body: JSON.stringify(corpo) }))).json()
+  const nomes = async (a: Armazenamento) => ((await (await ver(a)).json()).monstros as any[]).map((m) => [m.nome, m.hp])
+  const sincronizar = async (db: any, a: Armazenamento) => aplicarSync(db, (await post(a, { monstros: paraSincronizar(db) })).registros)
+
+  it('a mais nova vence e campo não enviado fica', () => {
+    const um = mesclar({}, [{ nome: 'Kro A', hp: 100, atk: 5, ts: 10 }]).banco
+    expect(mesclar(um, [{ nome: 'kro a', hp: 90, ts: 9 }]).mudou).toBe(false)
+    expect(mesclar(um, [{ nome: 'Kro A', hp: 200 }]).banco['kro a#1']).toMatchObject({ hp: 200, atk: 5 })
+  })
+  it('recusa valores inválidos', () => {
+    for (const ruim of [[{ nome: '' }], [{ nome: 'X', hp: -1 }], [{ nome: 'X', hp: '10' }], 'x'])
+      expect(() => mesclar({}, ruim)).toThrow()
+  })
+  it('a IA altera e o celular recebe; excluir no celular chega ao servidor', async () => {
+    const a = memoria()
+    const db = novoBanco()
+    salvarMonstro(db, monstro('Fran', { hp: 100 }))
+    salvarMonstro(db, monstro('Loren', { hp: 50 }))
+    await sincronizar(db, a)
+    await new Promise((r) => setTimeout(r, 5))
+    await post(a, { monstros: [{ nome: 'Fran', hp: 200 }, { nome: 'Raoq', hp: 1 }] })
+    expect(await sincronizar(db, a)).toBe(true)
+    expect(carregar(db).monstros.map((m) => [m.nome, m.hp])).toEqual([['Fran', 200], ['Loren', 50], ['Raoq', 1]])
+    await new Promise((r) => setTimeout(r, 5))
+    excluirMonstro(db, carregar(db).monstros.find((m) => m.nome === 'Loren')!.id!)
+    await sincronizar(db, a)
+    expect(await nomes(a)).toEqual([['Fran', 200], ['Raoq', 1]])
+    const outro = novoBanco()
+    await sincronizar(outro, a)
+    expect(carregar(outro).monstros.map((m) => m.nome)).toEqual(['Fran', 'Raoq'])
+  })
+  it('desfaz para uma versão anterior', async () => {
+    const a = memoria()
+    await post(a, { monstros: [{ nome: 'Fran', hp: 100 }] })
+    await new Promise((r) => setTimeout(r, 5))
+    await post(a, { monstros: [{ nome: 'Fran', hp: 1 }, { nome: 'Lixo' }] })
+    await new Promise((r) => setTimeout(r, 5))
+    await post(a, { restaurar: 'v0' })
+    expect(await nomes(a)).toEqual([['Fran', 100]])
   })
 })

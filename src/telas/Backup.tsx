@@ -1,6 +1,7 @@
 import { useState, type ChangeEvent } from 'react'
 import type { Acao } from '../App'
 import { chamar } from '../db/cliente'
+import { Servidor } from './Servidor'
 
 export function Backup({ acao, persistente }: { acao: Acao; persistente?: boolean }) {
   const [aviso, setAviso] = useState('')
@@ -45,6 +46,7 @@ export function Backup({ acao, persistente }: { acao: Acao; persistente?: boolea
 
   return (
     <>
+      <Servidor acao={acao} />
       <h2>Backup do banco</h2>
       <button className="principal" onClick={exportar}>Exportar banco</button>
       <label>

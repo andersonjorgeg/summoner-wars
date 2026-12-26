@@ -50,6 +50,7 @@ async function importarBanco(bytes: Uint8Array) {
     abrir()
     repo.conferirBanco(db)
     preparar()
+    repo.marcarTudoAlterado(db)
   } catch (e) {
     db?.close()
     await pool.importDb(ARQUIVO, anterior)
@@ -68,6 +69,8 @@ const metodos: Record<string, (arg: any) => unknown> = {
   },
   consegui: (nome) => repo.consegui(db, nome),
   adicionarMonstros: (lista) => repo.adicionarMonstros(db, lista),
+  paraSincronizar: () => repo.paraSincronizar(db),
+  aplicarSync: (registros) => repo.aplicarSync(db, registros),
   salvarPapel: ({ chave, papel }) => repo.salvarPapel(db, chave, papel),
   exportar: () => pool.exportFile(ARQUIVO),
   importar: importarBanco,

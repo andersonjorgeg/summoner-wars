@@ -36,3 +36,7 @@ O quadro **Onde investir** usa `src/investir.json` (quem conseguir e como).
 
 A tela **Mobs** usa `src/mobs.json`; os nomes de mapas, lojas e pergaminhos ficam em `src/textos.json`.
 A lista de quem faz cada função usa `src/habilidades.json` e `src/funcoes.ts`.
+
+## Servidor
+
+Os monstros são sincronizados em `/api/monstros` (Vercel Blob privado, loja `sw-runas-dados`). O endereço é público, sem chave: qualquer um lê e escreve. As últimas 100 versões ficam guardadas para desfazer (aba Backup).
