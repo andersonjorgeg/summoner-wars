@@ -35,3 +35,4 @@ Duas cópias chamadas "Kro" são renomeadas para "Kro A" e "Kro B".
 O quadro **Onde investir** usa `src/investir.json` (quem conseguir e como).
 
 A tela **Mobs** usa `src/mobs.json`; os nomes de mapas, lojas e pergaminhos ficam em `src/textos.json`.
+A lista de quem faz cada função usa `src/habilidades.json` e `src/funcoes.ts`.

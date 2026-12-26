@@ -1,0 +1,1018 @@
+{
+ "Verdehile": {
+  "elemento": "Fogo",
+  "antigo": false,
+  "funcoes": {
+   "golpes": [
+    "1",
+    "2"
+   ],
+   "barra_time": [
+    "3"
+   ]
+  }
+ },
+ "Veromos": {
+  "elemento": "Trevas",
+  "antigo": false,
+  "funcoes": {
+   "controle": [
+    "2"
+   ],
+   "barra": [
+    "2"
+   ],
+   "limpeza": [
+    "3"
+   ],
+   "cura": [
+    "3"
+   ]
+  }
+ },
+ "Loren": {
+  "elemento": "Luz",
+  "antigo": false,
+  "funcoes": {
+   "golpes": [
+    "1",
+    "2"
+   ],
+   "controle": [
+    "1"
+   ],
+   "tirar_bonus": [
+    "2"
+   ],
+   "bloqueio_cura": [
+    "2"
+   ],
+   "barra": [
+    "3"
+   ],
+   "quebra_def": [
+    "3"
+   ]
+  }
+ },
+ "Fran": {
+  "elemento": "Luz",
+  "antigo": false,
+  "funcoes": {
+   "golpes": [
+    "1"
+   ],
+   "quebra_atk": [
+    "1"
+   ],
+   "barra": [
+    "1"
+   ],
+   "limpeza": [
+    "2"
+   ],
+   "cura": [
+    "2",
+    "3"
+   ],
+   "aumento_atk": [
+    "3"
+   ],
+   "buffs": [
+    "3"
+   ]
+  }
+ },
+ "Shannon": {
+  "elemento": "Vento",
+  "antigo": false,
+  "funcoes": {
+   "barra": [
+    "1",
+    "2"
+   ],
+   "controle": [
+    "2"
+   ],
+   "aumento_atk": [
+    "3"
+   ],
+   "aumento_def": [
+    "3"
+   ],
+   "buffs": [
+    "3"
+   ]
+  }
+ },
+ "Eirgar": {
+  "elemento": "Trevas",
+  "antigo": false,
+  "funcoes": {
+   "golpes": [
+    "1",
+    "2"
+   ],
+   "quebra_atk": [
+    "2"
+   ],
+   "controle": [
+    "2"
+   ],
+   "bloqueio_bonus": [
+    "2"
+   ],
+   "aumento_atk": [
+    "3"
+   ],
+   "cura": [
+    "3"
+   ],
+   "buffs": [
+    "3"
+   ]
+  }
+ },
+ "Kro": {
+  "elemento": "Trevas",
+  "antigo": false,
+  "funcoes": {
+   "quebra_def": [
+    "1"
+   ]
+  }
+ },
+ "Tyron": {
+  "elemento": "Água",
+  "antigo": false,
+  "funcoes": {
+   "barra": [
+    "1",
+    "2"
+   ],
+   "golpes": [
+    "2"
+   ],
+   "controle": [
+    "3"
+   ]
+  }
+ },
+ "Icares": {
+  "elemento": "Trevas",
+  "antigo": false,
+  "funcoes": {
+   "cura": [
+    "2"
+   ]
+  }
+ },
+ "Lushen": {
+  "elemento": "Vento",
+  "antigo": false,
+  "funcoes": {
+   "bloqueio_cura": [
+    "1"
+   ],
+   "controle": [
+    "2"
+   ]
+  }
+ },
+ "Kaki": {
+  "elemento": "Fogo",
+  "antigo": false,
+  "funcoes": {
+   "golpes": [
+    "1"
+   ],
+   "quebra_def": [
+    "1"
+   ]
+  }
+ },
+ "Sath": {
+  "elemento": "Fogo",
+  "antigo": true,
+  "funcoes": {
+   "bloqueio_cura": [
+    "3"
+   ]
+  }
+ },
+ "Sagar": {
+  "elemento": "Vento",
+  "antigo": false,
+  "funcoes": {
+   "quebra_def": [
+    "2"
+   ],
+   "tirar_bonus": [
+    "3"
+   ],
+   "barra": [
+    "3"
+   ]
+  }
+ },
+ "Mellia": {
+  "elemento": "Vento",
+  "antigo": false,
+  "funcoes": {
+   "barra": [
+    "1",
+    "2"
+   ],
+   "controle": [
+    "2"
+   ]
+  }
+ },
+ "Lapis": {
+  "elemento": "Água",
+  "antigo": false,
+  "funcoes": {
+   "golpes": [
+    "1",
+    "2"
+   ],
+   "barra": [
+    "1",
+    "3"
+   ],
+   "quebra_def": [
+    "2"
+   ]
+  }
+ },
+ "Taor": {
+  "elemento": "Água",
+  "antigo": false,
+  "funcoes": {
+   "controle": [
+    "3"
+   ],
+   "barra": [
+    "3"
+   ]
+  }
+ },
+ "Menina Oculta": {
+  "elemento": "Fogo",
+  "antigo": false,
+  "funcoes": {
+   "controle": [
+    "2",
+    "3"
+   ],
+   "golpes": [
+    "3"
+   ]
+  }
+ },
+ "Dragão": {
+  "elemento": "Fogo",
+  "antigo": false,
+  "funcoes": {
+   "golpes": [
+    "2"
+   ]
+  }
+ },
+ "Anjos Gêmeos": {
+  "elemento": "Fogo",
+  "antigo": false,
+  "funcoes": {
+   "barra_time": [
+    "Karuel 1"
+   ],
+   "buffs": [
+    "Karuel 2"
+   ],
+   "barra": [
+    "Lanoah 1"
+   ],
+   "golpes": [
+    "Lanoah 2",
+    "Lanoah 3"
+   ]
+  }
+ },
+ "Guarda Macaron": {
+  "elemento": "Vento",
+  "antigo": false,
+  "funcoes": {
+   "quebra_def": [
+    "1"
+   ],
+   "controle": [
+    "2"
+   ],
+   "aumento_def": [
+    "3"
+   ],
+   "buffs": [
+    "3"
+   ]
+  }
+ },
+ "Dama Infernal": {
+  "elemento": "Luz",
+  "antigo": false,
+  "funcoes": {
+   "golpes": [
+    "2",
+    "3"
+   ],
+   "quebra_def": [
+    "3"
+   ]
+  }
+ },
+ "Dançarina Celestial": {
+  "elemento": "Fogo",
+  "antigo": false,
+  "funcoes": {
+   "cura": [
+    "2"
+   ],
+   "aumento_atk": [
+    "2",
+    "3"
+   ],
+   "buffs": [
+    "2"
+   ],
+   "golpes": [
+    "3"
+   ],
+   "quebra_def": [
+    "3"
+   ]
+  }
+ },
+ "Mestra da Cítara": {
+  "elemento": "Fogo",
+  "antigo": false,
+  "funcoes": {
+   "quebra_atk": [
+    "2"
+   ],
+   "barra_time": [
+    "3"
+   ],
+   "cura": [
+    "3"
+   ],
+   "aumento_atk": [
+    "3"
+   ],
+   "buffs": [
+    "3"
+   ]
+  }
+ },
+ "Mestre do Veneno": {
+  "elemento": "Fogo",
+  "antigo": false,
+  "funcoes": {
+   "controle": [
+    "1"
+   ],
+   "tirar_bonus": [
+    "2"
+   ],
+   "limpeza": [
+    "3"
+   ]
+  }
+ },
+ "Rainha dos Mercenários": {
+  "elemento": "Fogo",
+  "antigo": false,
+  "funcoes": {
+   "golpes": [
+    "1"
+   ],
+   "quebra_def": [
+    "1"
+   ],
+   "controle": [
+    "2"
+   ],
+   "barra": [
+    "2"
+   ]
+  }
+ },
+ "Sílfide": {
+  "elemento": "Fogo",
+  "antigo": true,
+  "funcoes": {
+   "cura": [
+    "2",
+    "3"
+   ],
+   "limpeza": [
+    "3"
+   ]
+  }
+ },
+ "Ladrão Fantasma": {
+  "elemento": "Fogo",
+  "antigo": false,
+  "funcoes": {
+   "controle": [
+    "1",
+    "2"
+   ]
+  }
+ },
+ "Garota Kung Fu": {
+  "elemento": "Fogo",
+  "antigo": false,
+  "funcoes": {
+   "quebra_def": [
+    "1"
+   ],
+   "barra": [
+    "2"
+   ],
+   "controle": [
+    "2"
+   ],
+   "golpes": [
+    "3"
+   ]
+  }
+ },
+ "Bombardeiro Kobold": {
+  "elemento": "Fogo",
+  "antigo": true,
+  "funcoes": {
+   "golpes": [
+    "2",
+    "3"
+   ]
+  }
+ },
+ "Ninja": {
+  "elemento": "Fogo",
+  "antigo": true,
+  "funcoes": {
+   "golpes": [
+    "2"
+   ],
+   "controle": [
+    "2"
+   ]
+  }
+ },
+ "Dançarina das Lâminas": {
+  "elemento": "Fogo",
+  "antigo": false,
+  "funcoes": {
+   "barra": [
+    "1"
+   ],
+   "golpes": [
+    "2"
+   ],
+   "controle": [
+    "2"
+   ],
+   "barra_time": [
+    "3"
+   ],
+   "buffs": [
+    "3"
+   ]
+  }
+ },
+ "Ferreira de Runa (Fogo)": {
+  "elemento": "Fogo",
+  "antigo": true,
+  "funcoes": {
+   "controle": [
+    "1"
+   ],
+   "aumento_atk": [
+    "2"
+   ],
+   "aumento_def": [
+    "2"
+   ],
+   "buffs": [
+    "2"
+   ]
+  }
+ },
+ "Cavaleiro Chocolate": {
+  "elemento": "Fogo",
+  "antigo": true,
+  "funcoes": {
+   "barra": [
+    "1"
+   ]
+  }
+ },
+ "Cão Infernal": {
+  "elemento": "Fogo",
+  "antigo": true,
+  "funcoes": {
+   "golpes": [
+    "2"
+   ],
+   "aumento_atk": [
+    "3"
+   ],
+   "buffs": [
+    "3"
+   ]
+  }
+ },
+ "Colleen": {
+  "elemento": "Fogo",
+  "antigo": true,
+  "funcoes": {
+   "golpes": [
+    "1"
+   ],
+   "quebra_atk": [
+    "1"
+   ],
+   "bloqueio_cura": [
+    "2"
+   ],
+   "cura": [
+    "3"
+   ],
+   "aumento_atk": [
+    "3"
+   ],
+   "buffs": [
+    "3"
+   ]
+  }
+ },
+ "Homem Lagarto": {
+  "elemento": "Fogo",
+  "antigo": true,
+  "funcoes": {
+   "golpes": [
+    "1"
+   ],
+   "quebra_def": [
+    "1"
+   ],
+   "bloqueio_bonus": [
+    "2"
+   ]
+  }
+ },
+ "Golem": {
+  "elemento": "Fogo",
+  "antigo": true,
+  "funcoes": {
+   "controle": [
+    "1"
+   ]
+  }
+ },
+ "Dançarina Chakram": {
+  "elemento": "Água",
+  "antigo": false,
+  "funcoes": {
+   "golpes": [
+    "1",
+    "3"
+   ]
+  }
+ },
+ "Capitão Pirata": {
+  "elemento": "Água",
+  "antigo": false,
+  "funcoes": {
+   "quebra_def": [
+    "1",
+    "3"
+   ],
+   "barra": [
+    "2"
+   ],
+   "aumento_atk": [
+    "3"
+   ],
+   "buffs": [
+    "3"
+   ]
+  }
+ },
+ "Gárgula": {
+  "elemento": "Água",
+  "antigo": false,
+  "funcoes": {
+   "controle": [
+    "1"
+   ]
+  }
+ },
+ "Curinga": {
+  "elemento": "Água",
+  "antigo": false,
+  "funcoes": {
+   "bloqueio_cura": [
+    "1"
+   ],
+   "controle": [
+    "2"
+   ]
+  }
+ },
+ "Espadachim do Dragão Azul": {
+  "elemento": "Água",
+  "antigo": false,
+  "funcoes": {
+   "controle": [
+    "2",
+    "3"
+   ],
+   "golpes": [
+    "3"
+   ]
+  }
+ },
+ "Dríade": {
+  "elemento": "Água",
+  "antigo": false,
+  "funcoes": {
+   "barra": [
+    "1",
+    "3"
+   ],
+   "limpeza": [
+    "2"
+   ],
+   "cura": [
+    "2"
+   ],
+   "quebra_def": [
+    "3"
+   ]
+  }
+ },
+ "Lulu": {
+  "elemento": "Água",
+  "antigo": true,
+  "funcoes": {
+   "cura": [
+    "1",
+    "2",
+    "3"
+   ],
+   "limpeza": [
+    "2",
+    "3"
+   ],
+   "buffs": [
+    "3"
+   ]
+  }
+ },
+ "Konamiya": {
+  "elemento": "Água",
+  "antigo": true,
+  "funcoes": {
+   "controle": [
+    "1"
+   ],
+   "barra_time": [
+    "2"
+   ],
+   "aumento_atk": [
+    "2"
+   ],
+   "buffs": [
+    "2"
+   ],
+   "limpeza": [
+    "3"
+   ],
+   "cura": [
+    "3"
+   ]
+  }
+ },
+ "Elementalista da Ordem Mágica": {
+  "elemento": "Vento",
+  "antigo": false,
+  "funcoes": {
+   "tirar_bonus": [
+    "1"
+   ],
+   "bloqueio_cura": [
+    "1"
+   ],
+   "golpes": [
+    "2",
+    "3"
+   ]
+  }
+ },
+ "Hórus": {
+  "elemento": "Vento",
+  "antigo": false,
+  "funcoes": {
+   "barra": [
+    "1",
+    "2"
+   ],
+   "controle": [
+    "2"
+   ],
+   "aumento_def": [
+    "3"
+   ],
+   "buffs": [
+    "3"
+   ],
+   "barra_time": [
+    "3"
+   ]
+  }
+ },
+ "Lutador Neostone": {
+  "elemento": "Vento",
+  "antigo": false,
+  "funcoes": {
+   "golpes": [
+    "1",
+    "3"
+   ],
+   "quebra_def": [
+    "2"
+   ],
+   "barra": [
+    "3"
+   ]
+  }
+ },
+ "Mago dos Dados": {
+  "elemento": "Vento",
+  "antigo": false,
+  "funcoes": {
+   "bloqueio_cura": [
+    "1"
+   ],
+   "quebra_def": [
+    "1"
+   ],
+   "controle": [
+    "2"
+   ]
+  }
+ },
+ "Asura": {
+  "elemento": "Vento",
+  "antigo": false,
+  "funcoes": {
+   "golpes": [
+    "1",
+    "2",
+    "3"
+   ],
+   "barra": [
+    "3"
+   ]
+  }
+ },
+ "Silfo": {
+  "elemento": "Vento",
+  "antigo": true,
+  "funcoes": {
+   "golpes": [
+    "2"
+   ],
+   "tirar_bonus": [
+    "3"
+   ],
+   "barra": [
+    "3"
+   ]
+  }
+ },
+ "Súcubo": {
+  "elemento": "Vento",
+  "antigo": true,
+  "funcoes": {
+   "bloqueio_cura": [
+    "2"
+   ],
+   "golpes": [
+    "3"
+   ]
+  }
+ },
+ "Cavaleiro da Morte": {
+  "elemento": "Vento",
+  "antigo": true,
+  "funcoes": {
+   "bloqueio_cura": [
+    "1"
+   ],
+   "quebra_atk": [
+    "2"
+   ],
+   "cura": [
+    "3"
+   ]
+  }
+ },
+ "Sereia": {
+  "elemento": "Vento",
+  "antigo": true,
+  "funcoes": {
+   "tirar_bonus": [
+    "1",
+    "3"
+   ],
+   "limpeza": [
+    "2"
+   ],
+   "buffs": [
+    "2"
+   ],
+   "golpes": [
+    "3"
+   ],
+   "quebra_def": [
+    "3"
+   ]
+  }
+ },
+ "Assassina": {
+  "elemento": "Vento",
+  "antigo": true,
+  "funcoes": {
+   "quebra_def": [
+    "1"
+   ],
+   "bloqueio_cura": [
+    "3"
+   ]
+  }
+ },
+ "Ferreira de Runa (Vento)": {
+  "elemento": "Vento",
+  "antigo": true,
+  "funcoes": {
+   "controle": [
+    "1"
+   ],
+   "aumento_atk": [
+    "2"
+   ],
+   "aumento_def": [
+    "2"
+   ],
+   "buffs": [
+    "2"
+   ],
+   "quebra_def": [
+    "3"
+   ],
+   "quebra_atk": [
+    "3"
+   ]
+  }
+ },
+ "Guerreiro Gigante": {
+  "elemento": "Vento",
+  "antigo": true,
+  "funcoes": {
+   "barra": [
+    "1"
+   ]
+  }
+ },
+ "Ramahan": {
+  "elemento": "Vento",
+  "antigo": true,
+  "funcoes": {
+   "quebra_def": [
+    "1"
+   ],
+   "tirar_bonus": [
+    "2"
+   ]
+  }
+ },
+ "Cavaleiro Vagante": {
+  "elemento": "Vento",
+  "antigo": true,
+  "funcoes": {
+   "quebra_def": [
+    "1"
+   ],
+   "golpes": [
+    "2"
+   ],
+   "quebra_atk": [
+    "2"
+   ],
+   "barra": [
+    "3"
+   ]
+  }
+ },
+ "Garuda": {
+  "elemento": "Luz",
+  "antigo": true,
+  "funcoes": {
+   "controle": [
+    "1"
+   ],
+   "barra_time": [
+    "2"
+   ],
+   "aumento_atk": [
+    "2"
+   ],
+   "buffs": [
+    "2"
+   ],
+   "cura": [
+    "3"
+   ]
+  }
+ },
+ "Cavaleiro Pinguim": {
+  "elemento": "Luz",
+  "antigo": true,
+  "funcoes": {
+   "controle": [
+    "1",
+    "2"
+   ],
+   "golpes": [
+    "2"
+   ],
+   "quebra_def": [
+    "2"
+   ],
+   "limpeza": [
+    "3"
+   ],
+   "barra_time": [
+    "3"
+   ]
+  }
+ },
+ "Guarda Élfico": {
+  "elemento": "Luz",
+  "antigo": true,
+  "funcoes": {
+   "golpes": [
+    "1"
+   ],
+   "controle": [
+    "2"
+   ]
+  }
+ },
+ "Guarda Élfico (Trevas)": {
+  "elemento": "Trevas",
+  "antigo": true,
+  "funcoes": {
+   "golpes": [
+    "1",
+    "2"
+   ],
+   "controle": [
+    "1"
+   ]
+  }
+ },
+ "Guerreiro Gigante (Trevas)": {
+  "elemento": "Trevas",
+  "antigo": true,
+  "funcoes": {
+   "barra": [
+    "1"
+   ]
+  }
+ },
+ "Amazona": {
+  "elemento": "Trevas",
+  "antigo": true,
+  "funcoes": {
+   "golpes": [
+    "2"
+   ],
+   "bloqueio_cura": [
+    "2",
+    "3"
+   ]
+  }
+ }
+}

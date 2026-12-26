@@ -45,7 +45,9 @@ export function Comparar({ dados, acao }: { dados: Dados; acao: Acao }) {
           {dados.conteudos.map((c) => <option key={c.id} value={c.id}>{c.nome}</option>)}
         </select>
       </label>
-      {conteudo.chefe && meu && <Chefe chefe={conteudo.chefe} prontos={prontos} total={meu.membros.length} />}
+      {conteudo.chefe && meu && (
+        <Chefe conteudoId={conteudo.id} chefe={conteudo.chefe} prontos={prontos} monstros={dados.monstros} time={meu.membros.map((v) => v.opcoes[0])} />
+      )}
       <Investir conteudo={conteudo} monstros={dados.monstros} obter={dados.obter} />
 
       <label>

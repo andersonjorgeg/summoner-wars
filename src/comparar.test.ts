@@ -4,6 +4,7 @@ import { aFaltar, aplica, avaliar, editarStatus, progresso, pronto, escalar, met
 import { carregar, conferirBanco, criarEsquema, nomearCopias, salvarMonstro, semear, substituirMonstros, validarMonstro, consegui, semearObter, adicionarMonstros } from './db/repo'
 import investirJson from './investir.json'
 import mobsJson from './mobs.json'
+import { fichaDe, FRAQUEZAS, quemFaz } from './funcoes'
 import metasJson from './metas.json'
 import regrasJson from './regras.json'
 import { CAMPOS_NUMERICOS, type Dados, type Monstro } from './tipos'
@@ -242,5 +243,22 @@ describe('mobs', () => {
     criarEsquema(db)
     semear(db, metasJson, regrasJson)
     expect(carregar(db).monstros.map((m) => m.nome)).toEqual(['Fran'])
+  })
+})
+
+describe('funções contra o chefe', () => {
+  it('todo ponto fraco das regras é tratado', () => {
+    const fracos = regrasJson.conteudos.flatMap((c) => c.pontos_fracos)
+    expect(fracos.filter((f) => !(f in FRAQUEZAS))).toEqual([])
+  })
+  it('lista quem faz a função, com o time primeiro', () => {
+    const meus = [monstro('Homem Lagarto'), monstro('Eirgar'), monstro('Fran')]
+    expect(quemFaz('bloqueio_bonus', meus, ['Eirgar']).map((q) => [q.nome, q.noTime, q.habilidades])).toEqual([
+      ['Eirgar', true, '2'], ['Homem Lagarto', false, '2'],
+    ])
+  })
+  it('acha a ficha das cópias do Kro e separa os de mesmo nome', () => {
+    expect(fichaDe('Kro B')?.elemento).toBe('Trevas')
+    expect([fichaDe('Guarda Élfico')?.elemento, fichaDe('Guarda Élfico (Trevas)')?.elemento]).toEqual(['Luz', 'Trevas'])
   })
 })
