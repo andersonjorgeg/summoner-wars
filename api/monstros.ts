@@ -1,4 +1,4 @@
-import { del, get, list, put } from '@vercel/blob'
+import { BlobNotFoundError, del, get, head, list, put } from '@vercel/blob'
 
 // Public on purpose (the user's choice): anyone with the address may read and write.
 // Every change keeps the previous version so it can be undone.
@@ -123,17 +123,28 @@ export async function alterar(armazenamento: Armazenamento, pedido: Request) {
   } catch (e) {
     if (e instanceof Invalido) return json({ erro: e.message }, 400)
     console.error(e)
-    return json({ erro: 'Falha no servidor.' }, 500)
+    const { name, message } = e as Error
+    return json({ erro: `Falha ao gravar no servidor. ${name}: ${message}` }, 500)
   }
 }
 
 const ATUAL = 'dados.json'
 const PASTA = 'historico/'
 
+// The ETag comes from head(): the one on a download can differ from what `ifMatch` accepts
+// (large files are compressed on the way), which made every write fail.
+// head() goes first, so a change in between makes the write fail and retry, never overwrite.
 async function baixar(caminho: string) {
+  let etag: string
+  try {
+    etag = (await head(caminho)).etag
+  } catch (e) {
+    if (e instanceof BlobNotFoundError) return null
+    throw e
+  }
   const r = await get(caminho, { access: 'private', useCache: false })
   if (!r || r.statusCode !== 200) return null
-  return { banco: (await new Response(r.stream).json()) as Banco, etag: r.blob.etag }
+  return { banco: (await new Response(r.stream).json()) as Banco, etag }
 }
 const enviar = (caminho: string, banco: Banco, etag?: string) =>
   put(caminho, JSON.stringify(banco), {
