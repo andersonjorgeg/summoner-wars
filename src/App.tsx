@@ -15,6 +15,7 @@ export function App() {
   const [dados, setDados] = useState<Dados>()
   const [aba, setAba] = useState<keyof typeof ABAS>('guia')
   const [erro, setErro] = useState('')
+  const [menu, setMenu] = useState(false)
   const [persistente, setPersistente] = useState<boolean>()
 
   const recarregar = useCallback(async () => setDados(await chamar<Dados>('carregar')), [])
@@ -84,8 +85,30 @@ export function App() {
 
   return (
     <>
-      <main>
+      <header>
         <h1>SW Runas</h1>
+        <button aria-expanded={menu} aria-controls="menu" onClick={() => setMenu(!menu)}>
+          ☰ {ABAS[aba]}
+        </button>
+        {menu && (
+          <nav id="menu">
+            {Object.entries(ABAS).map(([id, nome]) => (
+              <button
+                key={id}
+                aria-current={aba === id ? 'page' : undefined}
+                onClick={() => {
+                  setAba(id as keyof typeof ABAS)
+                  setMenu(false)
+                  scrollTo(0, 0)
+                }}
+              >
+                {nome}
+              </button>
+            ))}
+          </nav>
+        )}
+      </header>
+      <main>
         {erro && <p className="erro" role="alert">{erro}</p>}
         {servidor && <p className="nota">{servidor}</p>}
         {aba === 'guia' && <Guia dados={dados} acao={acao} />}
@@ -94,13 +117,6 @@ export function App() {
         {aba === 'mobs' && <Mobs obter={dados.obter} monstros={dados.monstros} acao={acao} />}
         {aba === 'backup' && <Backup acao={acao} persistente={persistente} />}
       </main>
-      <nav>
-        {Object.entries(ABAS).map(([id, nome]) => (
-          <button key={id} aria-current={aba === id ? 'page' : undefined} onClick={() => setAba(id as keyof typeof ABAS)}>
-            {nome}
-          </button>
-        ))}
-      </nav>
     </>
   )
 }
