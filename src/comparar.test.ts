@@ -5,6 +5,7 @@ import { carregar, conferirBanco, criarEsquema, nomearCopias, salvarMonstro, sem
 import investirJson from './investir.json'
 import mobsJson from './mobs.json'
 import fichasJson from './fichas.json'
+import { INICIAIS, ler } from './diario'
 import { passos } from './guia'
 import { salvarGuia } from './db/repo'
 import { alterar, mesclar, ver, type Armazenamento, type Banco as Nuvem } from '../api/monstros'
@@ -348,5 +349,15 @@ describe('guia', () => {
     salvarMonstro(db, { ...carregar(db).monstros[0], taxa_crit: 75 })
     expect(feito()).toMatchObject({ colleen40: true, necropole_10: true, necropole_11: false, lushen: true })
     expect(() => salvarGuia(db, 'papel:x', '1')).toThrow()
+  })
+})
+
+describe('diário', () => {
+  it('desmarca em outro dia e mantém as tarefas do usuário', () => {
+    const salvo = JSON.stringify({ itens: ['a', 'b'], dia: '2026-12-27', feitos: ['a'] })
+    expect(ler(salvo, '2026-12-27').feitos).toEqual(['a'])
+    expect(ler(salvo, '2026-12-28')).toEqual({ itens: ['a', 'b'], dia: '2026-12-28', feitos: [] })
+    expect(ler(null, '2026-12-27').itens).toEqual(INICIAIS)
+    expect(ler('lixo', '2026-12-27').itens).toEqual(INICIAIS)
   })
 })
