@@ -79,7 +79,8 @@ export function Comparar({ dados, acao }: { dados: Dados; acao: Acao }) {
         <Cartao
           key={`${time.id}:${vaga.posicao}`}
           time={time}
-          regras={conteudo.regras}
+          // A community team comes without numbers: the user's goals are for their own team.
+          regras={time.id.endsWith('_comunidade') ? {} : conteudo.regras}
           vaga={vaga}
           lider={vaga.posicao === posicaoDoLider(time, escalado)}
           monstro={escalado.get(vaga.posicao)}

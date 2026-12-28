@@ -361,3 +361,16 @@ describe('diário', () => {
     expect(ler('lixo', '2026-12-27').itens).toEqual(INICIAIS)
   })
 })
+
+describe('equipe da comunidade', () => {
+  it('fica na Necrópole, com os cinco do jogo e sem metas próprias', () => {
+    const db = novoBanco()
+    semear(db, metasJson, regrasJson)
+    const t = carregar(db).conteudos.find((c) => c.id === 'necropole_b12')!.times[1]
+    expect(t.id).toBe('necropole_b12_comunidade')
+    expect(t.membros.map((v) => v.opcoes[0])).toEqual(['Lapis', 'Kro', 'Fran', 'Loren', 'Raoq'])
+    expect(t.membros.flatMap((v) => v.metas)).toEqual([])
+    const escalados = [...escalar(t, ['Lapis', 'Kro A', 'Fran', 'Loren', 'Raoq'].map((n, id) => ({ ...monstro(n), id }))).values()]
+    expect(escalados).toHaveLength(5)
+  })
+})

@@ -355,8 +355,8 @@
    "nome": "Necrópole (Necropolis Abyss)",
    "elemento_chefe": "Não confirmado",
    "pontos_fortes": [
-    "Barreira que anula de 4 a 7 ataques a cada turno",
-    "Prende seu monstro de maior ATQ no começo",
+    "Barreira que anula de 4 a 7 ataques a cada rodada",
+    "Prende quem causou mais dano e passa a controlar o monstro",
     "Cura 50% do dano que causa e ganha ATQ permanente",
     "Limita a velocidade e desativa efeitos de barra de ataque",
     "Revive com 50% de HP"
@@ -368,7 +368,8 @@
     "Aumento de ATQ"
    ],
    "evitar": [
-    "Apostar em velocidade ou em barra de ataque: ali não funcionam"
+    "Contar com efeitos de barra de ataque: ali não ativam",
+    "Deixar a luta se arrastar: o ataque dele sobe a cada vez"
    ],
    "time": [
     "Eirgar",
@@ -438,7 +439,7 @@
     },
     {
      "monstro": "Kro A",
-     "ajuda": "Dano e quebra de defesa. O chefe prende no começo quem tiver o maior ATQ do time",
+     "ajuda": "Dano e quebra de defesa. O chefe prende quem causar mais dano",
      "metas": [
       {
        "campo": "hp",
@@ -478,7 +479,33 @@
       }
      ]
     }
-   ]
+   ],
+   "comunidade": {
+    "nome": "Equipe sugerida pela comunidade (10F)",
+    "observacao": "Das Equipes Estratégicas do próprio jogo, andar 10, em 28/12/2026. O jogo não mostra os status nem as runas de quem usou.",
+    "membros": [
+     {
+      "monstro": "Lapis",
+      "ajuda": "Líder (ATQ +25%)"
+     },
+     {
+      "monstro": "Kro",
+      "ajuda": ""
+     },
+     {
+      "monstro": "Fran",
+      "ajuda": ""
+     },
+     {
+      "monstro": "Loren",
+      "ajuda": ""
+     },
+     {
+      "monstro": "Raoq",
+      "ajuda": ""
+     }
+    ]
+   }
   },
   {
    "id": "fortaleza_b12",
