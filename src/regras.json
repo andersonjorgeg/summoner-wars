@@ -482,27 +482,114 @@
    ],
    "comunidade": {
     "nome": "Equipe sugerida pela comunidade (10F)",
-    "observacao": "Das Equipes Estratégicas do próprio jogo, andar 10, em 28/12/2026. O jogo não mostra os status nem as runas de quem usou.",
+    "observacao": "Equipe das Equipes Estratégicas do próprio jogo, andar 10, em 28/12/2026. O jogo não mostra os status de quem usou: as metas são sugestão do app.",
     "membros": [
      {
       "monstro": "Lapis",
-      "ajuda": "Líder (ATQ +25%)"
+      "ajuda": "Líder (ATQ +25%)",
+      "metas": [
+       {
+        "campo": "hp",
+        "valor": 19000,
+        "op": "gte",
+        "tipo": "sugestao",
+        "fonte": "sug_comunidade"
+       },
+       {
+        "campo": "precisao",
+        "valor": 45,
+        "op": "gte",
+        "tipo": "sugestao",
+        "fonte": "sug_comunidade"
+       }
+      ]
      },
      {
       "monstro": "Kro",
-      "ajuda": ""
+      "ajuda": "",
+      "metas": [
+       {
+        "campo": "hp",
+        "valor": 19000,
+        "op": "gte",
+        "tipo": "sugestao",
+        "fonte": "sug_comunidade"
+       },
+       {
+        "campo": "taxa_crit",
+        "valor": 100,
+        "op": "gte",
+        "tipo": "sugestao",
+        "fonte": "sug_comunidade"
+       },
+       {
+        "campo": "precisao",
+        "valor": 45,
+        "op": "gte",
+        "tipo": "sugestao",
+        "fonte": "sug_comunidade"
+       }
+      ]
      },
      {
       "monstro": "Fran",
-      "ajuda": ""
+      "ajuda": "",
+      "metas": [
+       {
+        "campo": "hp",
+        "valor": 19000,
+        "op": "gte",
+        "tipo": "sugestao",
+        "fonte": "sug_comunidade"
+       }
+      ]
      },
      {
       "monstro": "Loren",
-      "ajuda": ""
+      "ajuda": "",
+      "metas": [
+       {
+        "campo": "hp",
+        "valor": 19000,
+        "op": "gte",
+        "tipo": "sugestao",
+        "fonte": "sug_comunidade"
+       },
+       {
+        "campo": "precisao",
+        "valor": 45,
+        "op": "gte",
+        "tipo": "sugestao",
+        "fonte": "sug_comunidade"
+       }
+      ]
      },
      {
       "monstro": "Raoq",
-      "ajuda": ""
+      "ajuda": "",
+      "metas": [
+       {
+        "campo": "hp",
+        "valor": 19000,
+        "op": "gte",
+        "tipo": "sugestao",
+        "fonte": "sug_comunidade"
+       },
+       {
+        "campo": "taxa_crit",
+        "valor": 100,
+        "op": "gte",
+        "tipo": "sugestao",
+        "fonte": "sug_comunidade"
+       },
+       {
+        "campo": "precisao",
+        "valor": 45,
+        "op": "gte",
+        "tipo": "sugestao",
+        "fonte": "sug_comunidade"
+       }
+      ]
      }
     ]
    }

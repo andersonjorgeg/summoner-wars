@@ -1014,5 +1014,17 @@
     "3"
    ]
   }
+ },
+ "Raoq": {
+  "elemento": "Fogo",
+  "antigo": false,
+  "funcoes": {
+   "quebra_def": [
+    "1"
+   ],
+   "golpes": [
+    "2"
+   ]
+  }
  }
 }

@@ -131,7 +131,7 @@ export function semear(db: Banco, json: any, regras?: any) {
       inserirTime(c.id, -2, { id: `${c.id}_meu`, nome: 'Meu time', observacao, membros: time }, [])
       if (c.comunidade) {
         const { nome, observacao, membros } = c.comunidade
-        inserirTime(c.id, -1.5, { id: `${c.id}_comunidade`, nome, observacao, membros: membros.map(membro) }, [])
+        inserirTime(c.id, -1.5, { id: `${c.id}_comunidade`, nome, observacao, membros: membros.map((x: any) => ({ ...membro(x), metas: x.metas })) }, [])
       }
       if (reservas.length)
         inserirTime(c.id, -1, { id: `${c.id}_reservas`, nome: 'Minhas reservas', avulsos: true, membros: reservas.map(membro) }, [])

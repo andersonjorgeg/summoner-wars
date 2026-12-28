@@ -1,9 +1,9 @@
 import dados from '../fichas.json'
 
 type Dados = {
-  classe: string; motivo: string; estrelas: number; parado: boolean; despertado: string | null
+  classe?: string; motivo?: string; estrelas: number; parado: boolean; despertado: string | null
   habilidades: string[]; passiva: string | null; lider: string | null; desperta: string | null
-  '2a': string | null; fonte: string; aviso?: string
+  '2a': string | null; fonte: string | null; aviso?: string
 }
 // Classification and skills come from the user's spreadsheets of 26/12/2026, keyed by monster name.
 export const fichas = dados as Record<string, Dados>
@@ -11,7 +11,7 @@ export const CLASSES = ['USAR', 'INVESTIR', 'GUARDAR', 'FOOD']
 
 export function Etiqueta({ nome }: { nome: string }) {
   const f = fichas[nome]
-  if (!f) return null
+  if (!f?.classe) return null
   return (
     <span>
       <b className={`classe ${f.classe.toLowerCase()}`}>{f.classe}</b> {f.motivo}
@@ -38,9 +38,11 @@ export function Ficha({ nome }: { nome: string }) {
         {f.lider && <p>Líder: {f.lider}</p>}
         {f.desperta && <p>Ao despertar: {f.desperta}</p>}
         {f['2a'] && <p>Segundo despertar: {f['2a']}</p>}
-        <p className="nota">
-          <a href={f.fonte} target="_blank" rel="noreferrer">Fonte</a> informada na sua planilha.
-        </p>
+        {f.fonte && (
+          <p className="nota">
+            <a href={f.fonte} target="_blank" rel="noreferrer">Fonte</a> informada na sua planilha.
+          </p>
+        )}
       </details>
     </article>
   )

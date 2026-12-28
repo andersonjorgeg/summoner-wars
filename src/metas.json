@@ -2,6 +2,7 @@
   "versao": 1,
   "atualizado_em": "2026-12-24",
   "fontes": {
+    "sug_comunidade": {"nome": "Sugestão do app", "data": "2026-12", "url": ""},
     "gig_speed": {"nome": "SW Starters - Speed Giants", "data": "2026-12", "url": "https://swstarters.com/guides/summoners-war-speed-giants-guide/"},
     "drag_speed": {"nome": "SW Starters - Speed Dragons", "data": "2026-12", "url": "https://swstarters.com/guides/summoners-war-speed-dragons-guide/"},
     "gig_drag": {"nome": "SW Starters - Giants e Dragons", "data": "2026-11", "url": "https://swstarters.com/guides/summoners-war-giants-dragons-team/"},

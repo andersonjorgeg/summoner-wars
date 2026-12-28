@@ -328,7 +328,7 @@ describe('servidor', () => {
 })
 
 describe('fichas', () => {
-  const f = fichasJson as Record<string, { classe: string; habilidades: string[]; passiva: string | null }>
+  const f = fichasJson as unknown as Record<string, { classe?: string; habilidades: string[]; passiva: string | null }>
   it('classifica os 84 e corrige o Sath', () => {
     const total = (c: string) => Object.values(f).filter((x) => x.classe === c).length
     expect(['USAR', 'INVESTIR', 'GUARDAR', 'FOOD'].map(total)).toEqual([16, 3, 61, 4])
@@ -363,13 +363,16 @@ describe('diário', () => {
 })
 
 describe('equipe da comunidade', () => {
-  it('fica na Necrópole, com os cinco do jogo e sem metas próprias', () => {
+  it('fica na Necrópole, com os cinco do jogo com metas próprias', () => {
     const db = novoBanco()
     semear(db, metasJson, regrasJson)
     const t = carregar(db).conteudos.find((c) => c.id === 'necropole_b12')!.times[1]
     expect(t.id).toBe('necropole_b12_comunidade')
     expect(t.membros.map((v) => v.opcoes[0])).toEqual(['Lapis', 'Kro', 'Fran', 'Loren', 'Raoq'])
-    expect(t.membros.flatMap((v) => v.metas)).toEqual([])
+    expect(t.membros.map((v) => v.metas.map((m) => `${m.campo}:${m.valor}`).sort().join())).toEqual([
+      'hp:19000,precisao:45', 'hp:19000,precisao:45,taxa_crit:100', 'hp:19000',
+      'hp:19000,precisao:45', 'hp:19000,precisao:45,taxa_crit:100',
+    ])
     const escalados = [...escalar(t, ['Lapis', 'Kro A', 'Fran', 'Loren', 'Raoq'].map((n, id) => ({ ...monstro(n), id }))).values()]
     expect(escalados).toHaveLength(5)
   })

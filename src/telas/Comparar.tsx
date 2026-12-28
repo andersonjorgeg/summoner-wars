@@ -72,7 +72,9 @@ export function Comparar({ dados, acao }: { dados: Dados; acao: Acao }) {
             pontos acima da tela de runas. O guia não diz se inclui torres e líder.
           </p>
         )}
-        <p>Metas vindas do seu arquivo de {dados.atualizadoEm.split('-').reverse().join('/')}; o app não as confere nos sites.</p>
+        {!time.id.endsWith('_comunidade') && (
+          <p>Metas vindas do seu arquivo de {dados.atualizadoEm.split('-').reverse().join('/')}; o app não as confere nos sites.</p>
+        )}
       </section>
 
       {time.membros.map((vaga) => (
