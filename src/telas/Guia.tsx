@@ -16,6 +16,7 @@ export function Guia({ dados, acao }: { dados: Dados; acao: Acao }) {
         {p.sugestao && ' (sugestão do app)'}
       </small>
       {!p.feito && p.faltas?.map((f) => <span key={f}>{f}</span>)}
+      {p.andar && !p.feito && <button onClick={() => salvar(`andar:${p.andar!.id}`, String(p.andar!.n))}>Consegui</button>}
       {p.manual && (
         <button onClick={() => salvar(`feito:${p.id}`, p.feito ? '' : '1')}>{p.feito ? 'Desmarcar' : 'Marcar como feito'}</button>
       )}

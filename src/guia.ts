@@ -13,7 +13,9 @@ export const ANDARES = [
   { id: 'toah', nome: 'Torre (Hard)', max: 100 },
 ]
 
-export type Passo = { id: string; texto: string; porque: string; faltas?: string[]; manual?: boolean; sugestao?: boolean; feito: boolean }
+export type Passo = { id: string; texto: string; porque: string; faltas?: string[]; manual?: boolean; sugestao?: boolean; feito: boolean
+  /** Set on floor steps: what "Consegui" records. */
+  andar?: { id: string; n: number } }
 
 export const andar = (guia: Dados['guia'], id: string) => guia[`andar:${id}`] ?? String(ANDARES.find((a) => a.id === id)?.inicial ?? '')
 
@@ -36,7 +38,7 @@ export function passos({ monstros, conteudos, guia }: Dados): Passo[] {
   const manual = (id: string, texto: string, porque: string): Passo => ({ id, texto, porque, manual: true, feito: guia[`feito:${id}`] === '1' })
   const necropole = (n: number): Passo => ({
     id: `necropole_${n}`, texto: `Vencer a Necrópole B${n}`, porque: 'Um andar por vez até o B12.',
-    sugestao: true, feito: Number(andar(guia, 'necropole')) >= n,
+    sugestao: true, feito: Number(andar(guia, 'necropole')) >= n, andar: { id: 'necropole', n },
   })
   const lushen = monstros.find((m) => normalizar(m.nome) === 'lushen')
 
